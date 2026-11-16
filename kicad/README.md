@@ -60,7 +60,7 @@ onto GPIO pins of a module of the other hand.
   keeps tracks, vias and copper pour out from under the antenna; the antenna position is UNCONFIRMED. Silkscreen and
   F.Fab mark the USB end with "USB" and two arrows, and label the power-row pads 5V, GND and 3V3 from inside the
   socket; the silkscreen also reads "POWER ROW RIGHT" between the rows and has a pin-1 corner mark by pad 1 (top
-  left). Used by the power-right boards: the printer station's `kicad/` board and the intake panel's `kicad/` and
+  left). Used by the power-right boards: the printer station's `kicad/` and `kicad-smt/` boards and the intake panel's `kicad/` and
   `kicad-smt/` boards.
 - `ESP32-C3_SuperMini_Socket_PowerLeft`: for power-left modules. The same pad positions, drill, outline, rule area
   and 3D models as `ESP32-C3_SuperMini_Socket`, with the numbering swapped between the rows: pads 9-16 (5V GND 3V3
@@ -81,8 +81,8 @@ onto GPIO pins of a module of the other hand.
   (UNCONFIRMED). Used by the intake panel board.
 - `SOT-23_BS170_Pinout`: the stock KiCad SOT-23 copper, with its pads numbered to match the BS170 symbol (pad 1
   drain, 2 gate, 3 source) instead of the SOT-23 package's pin 1-3 (gate, source, drain). A 2N7002 or AO3400A sits
-  on it with its package pin 1 on the pad numbered 2. Used by the intake panel's JLCPCB board for Q1 and Q2, so its
-  schematic keeps the BS170 symbol and wires the same pins as the through-hole board.
+  on it with its package pin 1 on the pad numbered 2. Used by the intake panel's JLCPCB board for Q1 and Q2 and the printer station's JLCPCB board for Q1, so their
+  schematics keep the BS170 symbol and wire the same pins as the through-hole boards.
 - The buzzer and the I2C modules use the stock 2.54 mm pin headers, whose pad 1-N order matches the symbols.
 - `ElectroCookie_Full`: the board as an outline, measured from the board. The origin is one corner, with x along the
   89 mm side.

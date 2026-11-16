@@ -56,7 +56,8 @@
     <part ref="RP1" name="100 kohm" kind="passive" qty="1" use="Q1 gate pull-down, buzzer silent during reset"/>
   </parts>
   <!-- Headers on the through-hole board: kicad/printer-station.kicad_pcb (C3 power-right) or
-       kicad-power-left/printer-station-power-left.kicad_pcb (C3 power-left), same connectors on both. Without the
+       kicad-power-left/printer-station-power-left.kicad_pcb (C3 power-left), and on the JLCPCB board
+       kicad-smt/printer-station-smt.kicad_pcb (C3 power-right), same connectors on all three. Without the
        board the reader is wired module to module, as the guide shows. U1 sits on two 1x8 female headers and is never
        soldered. -->
   <connectors>

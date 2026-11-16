@@ -11,9 +11,9 @@ parts, wiring, case, first flash and bench checks. The checked data for this dev
 [catalogue.xml](catalogue.xml), the parts to buy, with Amazon listing links, are in [bom.md](bom.md), and the
 circuit is the KiCad schematic in [kicad/](kicad/), exported as
 [images/schematic.svg](images/schematic.svg) and [images/schematic.pdf](images/schematic.pdf). The reader can be built
-on its own through-hole board (see "Board"), on an ElectroCookie protoboard (see "Protoboard build") or wired module to module (see "Wiring"). The board comes in two
+on its own board (see "Board"), on an ElectroCookie protoboard (see "Protoboard build") or wired module to module (see "Wiring"). The board comes in two
 layouts, one for each C3 pin order: check which module you have before you order one (see "Which C3 module do I
-have?").
+have?"). The power-right layout also comes as a JLCPCB assembly board (see "Board").
 
 ![Printer station schematic](images/schematic.svg)
 
@@ -26,13 +26,13 @@ have?").
 | U3 | SSD1306 OLED module, 128x64, I2C address 0x3C | 1 | Display |
 | SW1 | EC11 rotary encoder with push switch, 5 pins, switch legs separate from the common (see "Encoder") | 1 | Slot and printer knob |
 | BZ1 | 12085 magnetic passive buzzer, 12 x 8.5 mm, 42 Ω coil, 2 leads | 1 | Beeps |
-| Q1 | BS170 N-MOSFET (TO-92) | 1 | Buzzer switch, on the low side (see "Buzzer driver") |
-| RG1 | 220 Ω resistor, 1/4 W | 1 | Q1 gate resistor |
-| RP1 | 100 kΩ resistor, 1/4 W | 1 | Q1 gate pull-down: the buzzer stays silent while the C3 resets |
-| D1 | 1N4001 diode (DO-41) | 1 | Flyback diode across the buzzer coil |
+| Q1 | BS170 N-MOSFET (TO-92); the JLCPCB board carries an AO3400A (SOT-23) instead (see "Buzzer driver") | 1 | Buzzer switch, on the low side (see "Buzzer driver") |
+| RG1 | 220 Ω resistor, 1/4 W (0603 on the JLCPCB board) | 1 | Q1 gate resistor |
+| RP1 | 100 kΩ resistor, 1/4 W (0603 on the JLCPCB board) | 1 | Q1 gate pull-down: the buzzer stays silent while the C3 resets |
+| D1 | 1N4001 diode (DO-41); the JLCPCB board carries an M7 (SMA, 1 kV, 1 A) instead | 1 | Flyback diode across the buzzer coil |
 | J1-J4 | JST-XH (2.50 mm pitch) headers and plugs: 4-pin x2 (J1, J2), 5-pin x1 (J3), 2-pin x1 (J4) | 4 | Off-board connectors, board build only (the protoboard build solders the device wires straight to the board) |
 | U1 socket | Female pin headers, 2.54 mm, 8-pin | 2 | Socket for U1 on the board, board and protoboard builds |
-| PCB | Printer station through-hole board, 89 x 52 mm, 2 layers: the power-left or the power-right layout, to match U1 (see "Which C3 module do I have?") | 1 | Board build only |
+| PCB | Printer station through-hole board, 89 x 52 mm, 2 layers: the power-left or the power-right layout, to match U1 (see "Which C3 module do I have?"); or the JLCPCB assembly board, power-right only | 1 | Board build only |
 
 The datasheet limits for each active part, with their sources, are in [catalogue.xml](catalogue.xml) and in the
 schematic's symbol properties.
@@ -137,6 +137,13 @@ of 2.5 V or lower. Keep the same 220 Ω and 100 kΩ. Wire it by the adapter's G,
 order, and add it to the catalogue with its datasheet limits. The 2N7000 is not a fix here: its gate threshold and
 RDS(on) ratings are about the same as the BS170's.
 
+**AO3400A on the JLCPCB board.** The JLCPCB board carries an AO3400A (SOT-23, LCSC C20917) in place of the BS170: the
+schematic still names the BS170 as Q1's value, and only the JLCPCB board's Q1 footprint, part number and data change
+(see "Board"). Its SOT-23 footprint
+numbers the pads to the BS170's drain, gate and source, so the wiring is the same. Its LCSC listing gives VDS 30 V, ID
+5.7 A, a gate threshold of 1.45 V and RDS(on) 48 mΩ at VGS = 2.5 V, so unlike the BS170 it is specified below the C3's
+3.3 V gate. The bench check above still applies to it: nothing here has measured the buzzer on this board.
+
 ### Module pin orders
 
 Wire each module from its own silkscreen, not from this table. Pins are listed left to right, except U1, whose two
@@ -177,22 +184,36 @@ either, so check every module you buy.
 
 ## Board
 
-The board has two layouts, one for each C3 pin order. They share one schematic: `kicad/printer-station.kicad_sch`
-is the source of truth, and `kicad-power-left/printer-station-power-left.kicad_sch` is a copy of it that differs only
-in U1's footprint, so both boards wire the same pins to the same nets. The repository's CI checks that the two
-netlists match.
+The board comes in two variants with the same outline, holes and connectors, and the same pin-to-pin wiring:
 
-| Layout | KiCad board | For |
+- **Through-hole (DIY)**: order the bare board and solder the parts yourself, for either C3 pin order.
+- **JLCPCB assembly**, for a power-right C3 only: a second KiCad project whose schematic is a copy of the through-hole
+  one with surface-mount footprints and an LCSC part number on each board part. JLCPCB makes the board and fits the
+  buzzer driver, which is surface-mount (see "Ordering the JLCPCB board"); the end user fits the through-hole headers
+  and the U1 sockets. There is no power-left JLCPCB board: a power-left C3 takes the through-hole board.
+
+The through-hole board has two layouts, one for each C3 pin order, so there are three boards in all:
+
+| Board | KiCad board | For |
 |---|---|---|
-| Power-left | `kicad-power-left/printer-station-power-left.kicad_pcb` | Modules with 5V, GND and 3V3 on the left row (USB up, from above) |
-| Power-right | `kicad/printer-station.kicad_pcb` | Modules with 5V, GND and 3V3 on the right row (USB up, from above) |
+| Through-hole, power-left | `kicad-power-left/printer-station-power-left.kicad_pcb` | Modules with 5V, GND and 3V3 on the left row (USB up, from above) |
+| Through-hole, power-right | `kicad/printer-station.kicad_pcb` | Modules with 5V, GND and 3V3 on the right row (USB up, from above) |
+| JLCPCB, power-right | `kicad-smt/printer-station-smt.kicad_pcb` | Modules with 5V, GND and 3V3 on the right row |
 
-The two layouts have the same outline, holes, part positions and connectors. U1's pin numbering differs, and so does
-the copper routed around it: the tracks to U1, the vias and the ground pours. Every part on each is through-hole: the four JST-XH headers, the two female headers for U1, and the buzzer driver (Q1, RG1, RP1 and
-D1). With no surface-mount part to fit,
-an assembly order would add nothing, so there is no separate JLCPCB variant: order the board bare, from JLCPCB or any
-board maker that takes Gerbers (see "Ordering the board"). The end user fits the buzzer driver, the JST-XH
-headers and the U1 sockets (see "Assembly order").
+`kicad/printer-station.kicad_sch` is the source of truth. `kicad-power-left/printer-station-power-left.kicad_sch` is a
+copy of it that differs only in U1's footprint, and `kicad-smt/printer-station-smt.kicad_sch` is a copy that differs
+only in Q1, RG1, RP1 and D1: their footprints, LCSC and maker part numbers, and Q1's and D1's datasheet, description
+and limits (and D1's value, M7), and the schematic's text note on the buzzer driver, so all three boards wire the same pins to the same nets. The repository's CI checks that each copy's netlist matches the source's exactly, with no
+exceptions. The three boards have the same outline, holes and connectors, and the JLCPCB board has the same part
+positions as the power-right through-hole board apart from the buzzer driver (Q1, RG1, RP1 and D1), which is
+surface-mount and sits at the right of the board, near the right M3 hole. The two through-hole layouts also differ
+at U1: its pin numbering, and the copper routed around it (the tracks to U1, the vias and the ground pours).
+
+On the JLCPCB board the resistors are 0603, Q1 is an AO3400A in SOT-23 (see "Buzzer driver") and D1 is an M7 in an SMA
+package. The JST-XH headers (J1-J4) and the female headers for U1 stay through-hole on every board, so the boards take
+the same plugs and the same ESP32-C3. The end user fits the headers and the U1 sockets on any board: JLCPCB's
+assembly here is surface-mount only, so JLCPCB fits the SMD parts and the end user fits the rest. On the through-hole
+boards the end user fits the buzzer driver too (see "Assembly order").
 
 The board is 89 x 52 mm, the outline and hole pattern of the ElectroCookie full board, so it fits cases made for that
 board: M3 holes at (7.75, 26) and (81.25, 26), M2 holes at (5.375, 8.25), (83.625, 8.25), (5.375, 43.75) and
@@ -209,9 +230,22 @@ can't touch the pour.
 | 3D model | [board-tht-power-left.step](board/board-tht-power-left.step) | [board-tht-power-right.step](board/board-tht-power-right.step) |
 | Gerbers and drill files | [gerbers-tht-power-left.zip](board/gerbers-tht-power-left.zip) | [gerbers-tht-power-right.zip](board/gerbers-tht-power-right.zip) |
 
-Each zip holds the Gerbers and the drill files (plated and unplated holes in separate files). The files in the
-power-left zip are named `printer-station-power-left-*`, those in the power-right zip `printer-station-*`. The title
-block names the hand, and so does the silkscreen under the board's name.
+JLCPCB assembly board (power-right only):
+
+| View | Power-right board |
+|---|---|
+| Top | [board-smt-power-right-top.svg](board/board-smt-power-right-top.svg) |
+| Bottom (mirrored) | [board-smt-power-right-bottom.svg](board/board-smt-power-right-bottom.svg) |
+| Both, with the title block | [board-smt-power-right.pdf](board/board-smt-power-right.pdf) |
+| 3D model | [board-smt-power-right.step](board/board-smt-power-right.step) |
+| Gerbers and drill files | [gerbers-smt-power-right.zip](board/gerbers-smt-power-right.zip) |
+| Assembly files | [jlcpcb-bom-smt-power-right.csv](board/jlcpcb-bom-smt-power-right.csv), [jlcpcb-cpl-smt-power-right.csv](board/jlcpcb-cpl-smt-power-right.csv) |
+
+Each zip holds the Gerbers and the drill files (plated and unplated holes in separate files); the JLCPCB zip also
+holds the top paste layer for the stencil. The files in the power-left zip are named `printer-station-power-left-*`,
+those in the through-hole power-right zip `printer-station-*` and those in the JLCPCB zip `printer-station-smt-*`. The
+title block names the hand, and so does the silkscreen under the board's name; the through-hole boards read "THT rev A"
+there and the JLCPCB board "JLCPCB rev A".
 
 U1 plugs into two 1x8 female headers and is never soldered to the board. It sits at the board's left end with its
 USB-C facing off the short edge, so a cable reaches it in a case. The left M3 hole sits under the module, between its
@@ -250,7 +284,32 @@ to switch leg S2.
    headers are in JLCPCB's parts library, with the LCSC part numbers listed there, if you would rather order them with
    the board as loose parts.
 
+### Ordering the JLCPCB board
+
+For a power-right C3 only. A power-left C3 takes the through-hole board (see "Ordering the board").
+
+1. Check that your C3 module is power-right (see "Which C3 module do I have?"). On jlcpcb.com, upload
+   `board/gerbers-smt-power-right.zip`: 2 layers, 1.6 mm; JLCPCB reads the size from the Gerbers.
+2. Turn on assembly, top side. Every part in the BOM is surface-mount, so the economic assembly service is enough.
+3. Upload `board/jlcpcb-bom-smt-power-right.csv` and `board/jlcpcb-cpl-smt-power-right.csv`.
+4. Check each part in the placement preview against the silkscreen:
+   - D1: its cathode (the banded end) must be the end toward the top of the board, the 5V side, away from J4. A diode
+     turned round puts 5 V through it and Q1 whenever the buzzer is driven. The rotation in the CPL file is KiCad's,
+     and JLCPCB's convention for this package is UNCONFIRMED: neither of the two public KiCad rotation tables checked
+     has a correction for it, but correct it in the preview if the band shows elsewhere.
+   - Q1: the single drain pin points left, toward the BZ- track, and the gate and source pins point right. The CPL
+     gives Q1 a rotation of 0 where the KiCad board has 180. The 180° offset is the same correction the intake panel's
+     JLCPCB board uses for its SOT-23 parts, and the preview check settles it: correct the rotation if a part shows
+     otherwise.
+   - RG1 and RP1 are resistors with no polarity.
+5. The BOM lists only the four surface-mount parts JLCPCB solders: Q1, RG1, RP1 and D1. The JST-XH headers (J1-J4)
+   and the female headers for U1 are left for the end user (see "Assembly order"); U1 plugs in and is never soldered.
+   The modules and the harnesses are not part of the order; buy them from the [bill of materials](bom.md), which also
+   has every part number and its stock.
+
 ### Assembly order
+
+For the JLCPCB board, Q1, RG1, RP1 and D1 come fitted: skip step 2 and fit only the headers (steps 1 and 3).
 
 1. Solder the two 1x8 female headers. Plug U1 into them while soldering so the rows stay square and 15.24 mm apart,
    then take U1 out.
@@ -371,7 +430,8 @@ After that, updates go over Wi-Fi: publish a signed build, then hold the knob 4 
 - [ ] **Hold 4 s:** the reader checks for an update and installs a newer signed build, then restarts and keeps it.
 - [ ] The buzzer is silent when idle, including during reset and boot.
 - [ ] The beeps are clear and loud. If they are weak, Q1's drain-to-source voltage during a tone is measured, and the
-  BS170 swapped for a logic-level MOSFET if it reads well above 0.3 V (see "Buzzer driver").
+  BS170 swapped for a logic-level MOSFET if it reads well above 0.3 V (see "Buzzer driver"). The JLCPCB board has an
+  AO3400A in place of the BS170, so there the check is on the AO3400A.
 - [ ] USB current during a tag read is measured, and the 3V3 rail holds.
 - [ ] The build fits the case, with the USB-C plug, the OLED, the knob and the PN532 in place.
 
@@ -395,12 +455,16 @@ Values marked UNCONFIRMED in this guide, the catalogue or the schematic, and the
 - **SSD1306 current:** no datasheet limit; the OLED's 10 to 20 mA is an estimate.
 - **Buzzer:** no datasheet; its 3-12 V rating and 42 Ω coil come from the listing.
 - **BS170 at a 3.3 V gate:** whether it passes the buzzer's 119 mA peak (see "Buzzer driver").
+- **JLCPCB placement rotation of D1 and Q1:** whether the CPL rotations match JLCPCB's convention for the SMA and
+  SOT-23 packages (see "Ordering the JLCPCB board"), from the placement preview.
+- **M7 datasheet:** not read; its figures come from the LCSC listing (see the bill of materials).
+- **AO3400A datasheet:** not read; its figures come from the LCSC listing (see "Buzzer driver").
 - **Case fit** against this build.
 - **Antenna position** on the Super Mini: the board's keep-out assumes the antenna is at the end away from the
   USB socket.
 
 ## ERC notes
 
-`kicad-cli sch erc` reports 0 errors and 0 warnings on both schematics. `kicad-cli pcb drc --schematic-parity` on each
+`kicad-cli sch erc` reports 0 errors and 0 warnings on all three schematics. `kicad-cli pcb drc --schematic-parity` on each
 board reports 0 violations, 0 unconnected items and 0 parity issues. `tools/netlist_parity.py` finds the same 20 nets
-in both schematics.
+in all three schematics.

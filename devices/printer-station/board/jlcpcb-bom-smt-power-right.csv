@@ -1,0 +1,5 @@
+Comment,Designator,Footprint,LCSC
+"M7 rectifier diode, 1 kV 1 A, SMA, in place of the 1N4001",D1,D_SMA,C95872
+"AO3400A N-MOSFET, SOT-23, in place of the BS170",Q1,SOT-23_BS170_Pinout,C20917
+220 ohm 1% 0603,RG1,R_0603_1608Metric,C22962
+100k 1% 0603,RP1,R_0603_1608Metric,C25803
