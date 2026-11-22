@@ -13,7 +13,7 @@ Build order (lowest parts first). The numbers are the callouts on the drawing; w
 - Device wires 10-13, OLED: 10 GND in top − rail at number 6, 11 3V3 in I3, 12 SDA in B1, 13 SCL in B2. Solder each wire from the top, then tie the bundle to the board edge.
 - Device wires 14-18, encoder: 14 CLK in H5, 15 DT in H4, 16 GND in top − rail at number 8, 17 SW in H7, 18 3V3 in J3. Solder each wire from the top, then tie the bundle to the board edge.
 - Device wires 19-20, buzzer: 19 5V in top + rail at number 16, 20 BZ− in F14. Solder each wire from the top, then tie the bundle to the board edge.
-- Check with a meter: no short from 5V, 3V3 or SDA/SCL to GND. Then plug U1 in, USB-C toward the board edge as drawn, after checking it is a power-right module.
+- Check with a meter: no short from 5V, 3V3 or SDA/SCL to GND. Then plug U1 in, USB-C toward the board edge as drawn.
 
 | No. | Item | Holes |
 |---|---|---|

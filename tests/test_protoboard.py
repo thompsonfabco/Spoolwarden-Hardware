@@ -1,4 +1,5 @@
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -82,18 +83,19 @@ def test_part_not_placed_fails(tmp_path, capsys):
     assert "R2: in the netlist but neither placed nor listed as <offboard>" in out
 
 
-def c3(rows: tuple[str, str], usb_col_end: int) -> pb.Part:
-    """A power-left C3 with USB toward the column-30 end: power row in row rows[0]."""
+def c3(rows: tuple[str, str], usb_col: int) -> pb.Part:
+    """A C3 with USB toward the column-1 end (USB up is -x): power row (pads 9-16) in rows[0], GPIO row in rows[1]."""
     pins = {}
-    for pad, (_, side, i) in pb.C3_POWER_LEFT.items():
-        pins[pad] = f"{rows[0] if side == 'L' else rows[1]}{usb_col_end - i}"
-    return pb.Part("U1", "c3-supermini", "", pins, {"hand": "power-left"})
+    for pad, (_, row, i) in pb.C3_PINS.items():
+        pins[pad] = f"{rows[0] if row == 'P' else rows[1]}{usb_col + i}"
+    return pb.Part("U1", "c3-supermini", "", pins, {})
 
 
-def test_c3_power_left_accepted_and_mirror_rejected():
-    pb.module_frame(c3(("I", "E"), 25))          # USB right, power row on top: correct
-    with pytest.raises(pb.PlacementError, match="mirrored"):
-        pb.module_frame(c3(("E", "I"), 25))      # power row on the bottom with USB right: the other hand
+def test_c3_accepted_and_mirror_rejected():
+    # USB toward number 1 means "up" is -x; the viewer's right of that is the top half (rows F-J).
+    pb.module_frame(c3(("I", "E"), 18))          # power row on the right with USB up: correct
+    with pytest.raises(pb.PlacementError, match="mirrored.*must be on the right"):
+        pb.module_frame(c3(("E", "I"), 18))      # U1 turned the other way, USB up
 
 
 def test_render_writes_sized_svg_and_steps():
@@ -122,46 +124,94 @@ def test_jst_pin_1_must_match_the_latch_side(tmp_path, capsys):
     assert "J1: pin 1 is on the wrong end" in out
 
 
-def c3_hand(hand: str, rows: tuple[str, str], usb_col_end: int) -> pb.Part:
-    """A C3 with USB toward the column-30 end: power row (pads 9-16) in rows[0], GPIO row (pads 1-8) in rows[1]."""
-    part = c3(rows, usb_col_end)
-    part.attrs["hand"] = hand
-    return part
+# Wording of the other module hand, in any text (a sheet, a build list, a PDF page, a guide): the hand model's words
+# ("which hand", "other hand", "C3 hand", the hand warning and picture), and a power row or 5V said to be on the left
+# row. Not the plain word: "by hand" or "hand-tighten" is fine in a step, and so is "on the right row" or a pin-row
+# table that says "Left row: GPIO5 ...".
+HAND_WORDS = re.compile(
+    r"power[- ]?left|left[- ](?:side )?power"
+    r"|\b(?:which|other|opposite|wrong|c3|module)[- ]hands?\b|\bhand(?:ed|edness)\b|\bhand (?:warning|picture|model)\b"
+    r"|\bpower\b[^\n.]{0,40}\bleft row\b|\bleft row\b[^\n.]{0,40}\bpower\b|\b5V\b[^\n.]{0,40}\bleft row\b",
+    re.IGNORECASE)
+# What only a sheet gives away: a retired title, any left row, and the old warning picture's own texts, each drawn as
+# a text element of its own.
+RETIRED_WORDS = re.compile(
+    HAND_WORDS.pattern + r"|module only|intake panel|printer station|filament-kit|\bleft row\b"
+    r"|<text[^>]*>[^<]*(?:hold the module usb up|chip facing you|can destroy it)[^<]*</text>"
+    r"|>\s*(?:usb up|power|on the|left|right)\s*<", re.IGNORECASE)
+# The old warning picture's and warning note's texts and heading, wherever they sit: in a text element, in a PDF page's
+# HTML note or heading, or on a line of a steps file. (A guide may still say "chip facing you" when it tells how to
+# read a module; a sheet, a steps file or a PDF page may not.)
+OLD_PICTURE_WORDS = re.compile(
+    r"hold the module usb up|chip facing you|can destroy it|which c3 module do i have|5V at the top (?:left|right) pin",
+    re.IGNORECASE)
 
 
-def test_c3_power_right_accepted_and_mirror_rejected():
-    # USB toward number 30 means "up" is +x; the viewer's right of that is the bottom half (rows A-E).
-    pb.module_frame(c3_hand("power-right", ("E", "I"), 25))      # power row on the bottom: power-right
-    with pytest.raises(pb.PlacementError, match="mirrored.*power-left module"):
-        pb.module_frame(c3_hand("power-right", ("I", "E"), 25))
-    with pytest.raises(pb.PlacementError, match="mirrored.*power-right module"):
-        pb.module_frame(c3_hand("power-left", ("E", "I"), 25))
-    with pytest.raises(pb.PlacementError, match="hand must be"):
-        pb.module_frame(c3_hand("left", ("I", "E"), 25))
-
-
-@pytest.mark.parametrize("hand,rows,side,other", [("power-left", ("I", "E"), "LEFT", "power-right"),
-                                                  ("power-right", ("E", "I"), "RIGHT", "power-left")])
-def test_sheet_texts_follow_the_hand(hand, rows, side, other):
+def test_sheets_carry_no_hand_warning_or_picture():
     pl = pb.load_placement(FIX / "board.xml")
     nets = pb.load_netlist(NET)
-    pl.parts = [p for p in pl.parts if p.ref != "J1"] + [c3_hand(hand, rows, 25)]
+    pl.parts = [p for p in pl.parts if p.ref != "J1"] + [c3(("I", "E"), 18)]
     top = pb.render_sheet(pl, nets, False)
-    assert f"For a C3 {hand.upper()} module only" in top
-    assert f"three pins of the {side} row. A {other} module here" in top
-    assert f">{side}</text>" in top                       # the hand picture's "power on the LEFT/RIGHT"
+    solder = pb.render_sheet(pl, nets, True)
     md = pb.steps_markdown(pl)
-    assert f"after checking it is a {hand} module." in md
+    pdf_text = pb.pdf_html(pl, top, solder, md, "a4")
+    for text in (top, solder, md, pdf_text):
+        assert not RETIRED_WORDS.search(text), RETIRED_WORDS.search(text).group(0)
+        assert not OLD_PICTURE_WORDS.search(text), OLD_PICTURE_WORDS.search(text).group(0)
+        assert "power-right" not in text.lower()
+    assert "USB-C toward the board edge as drawn." in md
 
 
-def test_unknown_hand_is_reported_not_raised(tmp_path, capsys):
-    u1 = "".join(f'    <pin n="{n}" hole="{r}{k}"/>\n' for n, r, k in
-                 [(str(i + 1), "H", 20 + i) for i in range(8)] + [(str(i + 9), "D", 20 + i) for i in range(8)])
-    text = base().replace("</protoboard>", f'  <part ref="U1" kind="c3-supermini" value="C3" hand="power-up">\n{u1}'
-                                           "  </part>\n</protoboard>")
-    code, out = run_check(tmp_path, text, capsys)
-    assert code == 1
-    assert 'U1: hand must be "power-left" or "power-right"' in out
+def test_committed_placements_and_sheets_carry_no_retired_words():
+    protoboards = sorted((Path(__file__).resolve().parent.parent / "devices").glob("*/protoboard"))
+    assert protoboards
+    for folder in protoboards:
+        for path in sorted(folder.glob("*.xml")) + sorted(folder.glob("*.svg")) + sorted(folder.glob("*.md")):
+            text = path.read_text(encoding="utf-8")
+            if path.suffix == ".xml":
+                # The placement's sheet title (a comment above it may still describe the board).
+                text = pb.load_placement(path).title or ""
+            found = RETIRED_WORDS.search(text) or OLD_PICTURE_WORDS.search(text)
+            assert not found, f"{path.name}: {found.group(0)}"
+
+
+@pytest.mark.parametrize("line", [
+    "Power pins: LEFT row, USB at the top", "5V GND 3V3 on the LEFT row", "the wrong hand", "C3 hand: right",
+    "hand warning", "LEFT row: power", "the 5V pin is on the left row",
+    "the left-side power module", "Get a left side power ESP32-C3", "power-left", "PowerLeft"])  # wording-test: spells the pattern
+def test_the_hand_pattern_catches_the_other_hand(line):
+    assert HAND_WORDS.search(line)
+    assert RETIRED_WORDS.search(line)
+
+
+@pytest.mark.parametrize("line", [
+    "Check 5V, G and 3V3 on the right row of U1", "Hold the module with its chip facing you",
+    "solder by hand", "hand-tighten the screw", "5V must be the top pin of the right row",
+    "A module with its power pins elsewhere can destroy the C3", "the left mounting hole", "Left channel"])
+def test_the_hand_pattern_leaves_right_hand_wording_alone(line):
+    assert not HAND_WORDS.search(line)
+    assert not RETIRED_WORDS.search(line)
+
+
+@pytest.mark.parametrize("text", ['<text x="4" y="9">Hold the module USB up</text>', "<text>chip facing you</text>",
+                                  '<text class="w">it can destroy it</text>', "<text>left row</text>"])
+def test_the_sheet_pattern_catches_the_retired_pictures_texts(text):
+    assert RETIRED_WORDS.search(text)
+
+
+def test_a_pin_row_table_may_say_left_row():
+    line = "| U1 | Right row: 5V GND 3V3. Left row: GPIO5 GPIO6 GPIO7 |"
+    assert not HAND_WORDS.search(line)
+    assert RETIRED_WORDS.search(line)          # but a sheet or a steps file may not
+
+
+def test_current_guides_and_steps_carry_no_other_hand_wording():
+    devices = Path(__file__).resolve().parent.parent / "devices"
+    files = sorted(devices.glob("*/guide.md")) + sorted(devices.glob("*/protoboard/*.md"))
+    assert len(files) >= 3
+    hits = [f"{path.relative_to(devices).as_posix()}:{number}" for path in files
+            for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1) if HAND_WORDS.search(line)]
+    assert hits == []                  # the file and line only: no text is printed
 
 
 def netlist(tmp_path, nets: dict) -> Path:
@@ -182,7 +232,7 @@ def check_text(tmp_path, text: str, nets: dict, capsys):
 
 MODULE_NETS = {"A": [("U9", "1"), ("R1", "1")], "B": [("U9", "2"), ("R1", "2")], "C": [("U9", "3")],
                "SPK": [("U9", "4"), ("LS9", "1")]}
-MODULE = '''<protoboard device="t" hand="power-left" title="T">
+MODULE = '''<protoboard device="t" title="T">
   <offboard ref="LS9">speaker</offboard>
   <part ref="U9" kind="module" value="AMP" extends="up" terminal="SPEAKER">
     <pin n="1" hole="G10" name="X"/><pin n="2" hole="G11" name="Y"/><pin n="3" hole="G12" name="Z"/>
@@ -230,7 +280,7 @@ def test_channel_wire_must_run_inside_the_channel(tmp_path, capsys):
         pb.load_placement(p)
 
 
-CAP = '''<protoboard device="t" hand="power-left" title="T">
+CAP = '''<protoboard device="t" title="T">
   <part ref="C9" kind="cap-radial" value="470 uF" d="8" dnp="the supply sags">
     <pin n="1" hole="B+15"/><pin n="2" hole="B-15"/></part>
   <part ref="R1" kind="resistor" value="1k"><pin n="1" hole="B20"/><pin n="2" hole="B-20"/></part>
@@ -255,7 +305,7 @@ def test_radial_capacitor_and_dnp(tmp_path, capsys):
 
 LEADS_NETS = {"GND": [("J1", "1")], "3V3": [("J1", "2")], "SDA": [("J1", "3")], "SCL": [("J1", "4")],
               "N": [("R1", "1")], "M": [("R1", "2")]}
-LEADS = '''<protoboard device="t" hand="power-left" title="T">
+LEADS = '''<protoboard device="t" title="T">
   <part ref="R1" kind="resistor" value="1k"><pin n="1" hole="C10"/><pin n="2" hole="C14"/></part>
   <part ref="J1" kind="leads" label="OLED">
     <pin n="1" hole="B28"/><pin n="2" hole="T+9"/><pin n="3" hole="J28"/><pin n="4" hole="I3"/>
@@ -271,10 +321,10 @@ def test_leads_on_scattered_holes_including_a_rail_pass(tmp_path, capsys):
 
 
 def test_lead_under_the_c3_is_refused(tmp_path, capsys):
-    u1 = c3("IE", 25)
+    u1 = c3("IE", 18)
     pins = "".join(f'<pin n="{n}" hole="{h}"/>' for n, h in u1.pins.items())
     nets = dict(LEADS_NETS, **{f"P{n}": [("U1", n)] for n in u1.pins})
-    c3_xml = f'  <part ref="U1" kind="c3-supermini" value="C3" hand="power-left">{pins}</part>\n'
+    c3_xml = f'  <part ref="U1" kind="c3-supermini" value="C3">{pins}</part>\n'
     ok = LEADS.replace("</protoboard>", c3_xml + "</protoboard>")
     code, out = check_text(tmp_path, ok, nets, capsys)
     assert code == 0, out
@@ -399,7 +449,7 @@ def test_leads_on_two_different_rails_are_not_a_row():
 
 CALLOUTS_NETS = dict(MODULE_NETS, P=[("C9", "1")], N=[("C9", "2")], W1=[("J1", "1")], W2=[("J1", "2")],
                      W3=[("J1", "3")], W4=[("J1", "4")])
-CALLOUTS = '''<protoboard style="callouts" device="t" hand="power-left" title="T">
+CALLOUTS = '''<protoboard style="callouts" device="t" title="T">
   <offboard ref="LS9">speaker</offboard>
   <part ref="U9" kind="module" value="AMP" label="amplifier" extends="up" terminal="SPEAKER">
     <pin n="1" hole="G10" name="X"/><pin n="2" hole="G11" name="Y"/><pin n="3" hole="G12" name="Z"/>
@@ -550,7 +600,7 @@ def test_callouts_steps_are_unnumbered_and_start_with_the_callout_numbers(tmp_pa
 
 
 def wire_check(tmp_path, lane, capsys):
-    text = ('<protoboard device="t" hand="none" title="T">\n'
+    text = ('<protoboard device="t" title="T">\n'
             f'  <wire net="A" from="F2" to="E4" route="channel" y="{lane}"/>\n</protoboard>\n')
     return check_text(tmp_path, text, {"A": [("X1", "1")]}, capsys)[1]
 
@@ -562,28 +612,16 @@ def test_a_wire_keeps_3_5_mm_from_an_m3_hole_centre(tmp_path, capsys):
     assert screw not in wire_check(tmp_path, 23.4, capsys)          # 3.58 mm
 
 
-def u1_text(hand: str) -> str:
-    pins = "".join(f'<pin n="{n}" hole="{h}"/>' for n, h in c3(("I", "E"), 25).pins.items())
-    return (f'<protoboard device="t" hand="{hand}" title="T">\n'
-            f'  <part ref="U1" kind="c3-supermini" value="C3" hand="power-left">{pins}</part>\n</protoboard>\n')
-
-
-def test_the_placement_hand_must_match_u1s_hand(tmp_path, capsys):
-    out = check_text(tmp_path, u1_text("power-right"), U1_NETS, capsys)[1]
-    assert "U1: its hand is 'power-left' but the placement's hand is 'power-right'" in out
-    assert "its hand is" not in check_text(tmp_path, u1_text("power-left"), U1_NETS, capsys)[1]
-
-
 U1_NETS = {f"P{i}": [("U1", str(i))] for i in range(1, 17)}
 RING = 'r="1.05" fill="none" stroke="#ffffff"'
 
 
 def late_board(tmp_path, capsys, extra: str, holes: list, nets: dict, style='style="callouts" '):
     """U1 on rows I and E, `extra` placement text, and a device J1 with its wires in `holes`."""
-    pins = "".join(f'<pin n="{n}" hole="{h}"/>' for n, h in c3(("I", "E"), 25).pins.items())
+    pins = "".join(f'<pin n="{n}" hole="{h}"/>' for n, h in c3(("I", "E"), 18).pins.items())
     j1 = "".join(f'<pin n="{i}" hole="{h}"/>' for i, h in enumerate(holes, 1))
-    text = (f'<protoboard {style}device="t" hand="power-left" title="T">\n'
-            f'  <part ref="U1" kind="c3-supermini" value="C3" hand="power-left">{pins}</part>\n{extra}'
+    text = (f'<protoboard {style}device="t" title="T">\n'
+            f'  <part ref="U1" kind="c3-supermini" value="C3">{pins}</part>\n{extra}'
             f'  <part ref="J1" kind="leads" label="OLED">{j1}</part>\n</protoboard>\n')
     code, out = check_text(tmp_path, text, dict(U1_NETS, **nets), capsys)
     assert code == 0, out
@@ -594,7 +632,7 @@ def test_callouts_draw_u1s_pin_names_after_the_lead_rings_and_keep_callouts_off_
     # The J row lies right beside the names of U1's I-row pins.
     # Each lead shares its strip with the I-row pin 9-12 below it, so it takes that pin's net.
     nets = {f"P{8 + i}": [("U1", str(8 + i)), ("J1", str(i))] for i in range(1, 5)}
-    args = (tmp_path, capsys, "", ["J25", "J24", "J23", "J22"], nets)
+    args = (tmp_path, capsys, "", ["J18", "J19", "J20", "J21"], nets)
     pl, nets_ = late_board(*args)
     top = pb.render_sheet(pl, nets_, False)
     assert top.rindex(RING) < top.index('fill="#eaf1f8"')
@@ -713,7 +751,7 @@ def test_a_callout_with_no_room_names_the_device_and_wire(tmp_path, capsys, monk
         real(space, ("J1", "1"), [], False, space.rings[("J1", "1")], "OLED W1 at J25")
 
 
-RAILS = '''<protoboard style="callouts" device="t" hand="none" title="T">
+RAILS = '''<protoboard style="callouts" device="t" title="T">
   <part ref="J1" kind="leads" label="PWR"><pin n="1" hole="J5"/><pin n="2" hole="J6"/></part>
   <wire net="A" from="J5" to="T+8"/>
   <wire net="B" from="J6" to="B+8"/>
@@ -849,3 +887,17 @@ def test_an_enlarged_page_refuses_a_sheet_that_still_claims_real_size():
     bar = pb.ENLARGED_WORDING[1][0]
     with pytest.raises(pb.PlacementError, match="still claim real size"):
         pb.enlarged_text(f'<svg width="1mm" height="1mm"><text>{bar}</text><text>drawn real size</text></svg>')
+
+
+@pytest.mark.parametrize("text", [
+    "<p class=note>Hold the module USB up, chip facing you: 5V must be the top pin. A wrong module can destroy it.</p>",
+    "7. Hold the module USB up, chip facing you, before it goes in.", "<h2>Which C3 module do I have?</h2>",
+    "# Which C3 module do I have?", "5V at the top RIGHT pin", "5V at the top LEFT pin", "A wrong module can destroy it."])
+def test_the_old_warning_texts_are_caught_outside_text_elements(text):
+    assert OLD_PICTURE_WORDS.search(text)
+
+
+@pytest.mark.parametrize("line", ["USB-C toward the board edge as drawn.",
+                                  "A module with its power pins elsewhere can destroy the C3", "Which hole is C12?"])
+def test_the_old_warning_pattern_leaves_the_current_wording_alone(line):
+    assert not OLD_PICTURE_WORDS.search(line)

@@ -5,7 +5,8 @@
 	(uuid 19934265-6817-4db8-8da7-5db7cdd5dd1d)
 	(paper "A4")
 	(title_block
-		(title "Printer station")
+		(title "Tag Reader")
+		(rev "B")
 	)
 	(lib_symbols
 		(symbol "filament-kit:ESP32-C3_SuperMini"
@@ -111,7 +112,7 @@
 					)
 				)
 			)
-			(property "Pin_layout" "top view, USB at the top, pins down; the module comes in two hands. Power-left (the reference build): pads 9-16 left row top to bottom 5V GND 3V3 GPIO4 GPIO3 GPIO2 GPIO1 GPIO0, pads 1-8 right row top to bottom GPIO5 GPIO6 GPIO7 GPIO8 GPIO9 GPIO10 GPIO20 GPIO21, footprint filament-kit:ESP32-C3_SuperMini_Socket_PowerLeft (confirmed from the board). Power-right: the rows swapped, pads 1-8 left and 9-16 right, footprint filament-kit:ESP32-C3_SuperMini_Socket. Rows 15.24 mm apart, 2.54 mm pitch"
+			(property "Pin_layout" "top view, USB at the top, pins down; right-side power module: pads 1-8 left row top to bottom GPIO5 GPIO6 GPIO7 GPIO8 GPIO9 GPIO10 GPIO20 GPIO21, pads 9-16 right row top to bottom 5V GND 3V3 GPIO4 GPIO3 GPIO2 GPIO1 GPIO0, footprint filament-kit:ESP32-C3_SuperMini_Socket. Rows 15.24 mm apart, 2.54 mm pitch"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -758,7 +759,7 @@
 					)
 				)
 			)
-			(property "Pin_order" "pins 1-4 left to right: GND VCC SCL SDA (confirmed from the board); the panel harness order is GND 3V3 SDA SCL"
+			(property "Pin_order" "pins 1-4 left to right: GND VCC SCL SDA (confirmed from the board); the Weigh Station display harness order is GND 3V3 SDA SCL"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3199,7 +3200,7 @@
 				(hide yes)
 			)
 		)
-		(property "Pin_order" "pins 1-4 left to right: GND VCC SCL SDA, as the panel's OLED (confirmed on the panel's module); the reader's own module UNCONFIRMED"
+		(property "Pin_order" "pins 1-4 left to right: GND VCC SCL SDA, as the Weigh Station display's OLED (confirmed on the Weigh Station display's module); the reader's own module UNCONFIRMED"
 			(at 167.64 106.68 0)
 			(effects
 				(font
@@ -3667,7 +3668,7 @@
 		(at 177.79999999999998 83.82000000000001)
 		(uuid "979084d9-5cd6-42e3-bd63-de153a322fcc")
 	)
-	(text "Printer station. Firmware: reader/src/main.cpp (filament-kit).\nPower: the C3's USB 5 V; every module on the C3's 3V3 pin; the buzzer on its 5V pin.\nI2C: Elechouse NFC Module V3 PN532 (0x24, switch 1 ON, switch 2 OFF) and OLED (0x3C) share SDA/SCL.\nPN532 IRQ and RSTO stay unconnected (firmware polls over I2C).\nEncoder: A/B to GPIO 3/4 with internal pull-ups, common C to GND;\npush switch S1-S2 between GPIO 1 and 3V3, internal pull-down.\nBuzzer: 12085 magnetic, 42 ohm, on 5 V; AO3400A Q1 low side, 220 ohm gate RG1, 100k pull-down RP1,\nM7 flyback D1. GPIO 0 high = on, idles low.\nUNCONFIRMED: PN532 supply pin.\nBoard: U1 plugs into two 1x8 female headers. Off-board modules plug into JST-XH headers:\nJ1 PN532 and J2 OLED (GND 3V3 SDA SCL), J3 encoder (A B C SW 3V3), J4 buzzer (5V BZ-).\nU2, U3, SW1 and BZ1 are off the board (not placed on the PCB)."
+	(text "Tag Reader. Firmware: reader/src/main.cpp (Spoolwarden).\nPower: the C3's USB 5 V; every module on the C3's 3V3 pin; the buzzer on its 5V pin.\nI2C: Elechouse NFC Module V3 PN532 (0x24, switch 1 ON, switch 2 OFF) and OLED (0x3C) share SDA/SCL.\nPN532 IRQ and RSTO stay unconnected (firmware polls over I2C).\nEncoder: A/B to GPIO 3/4 with internal pull-ups, common C to GND;\npush switch S1-S2 between GPIO 1 and 3V3, internal pull-down.\nBuzzer: 12085 magnetic, 42 ohm, on 5 V; AO3400A Q1 low side, 220 ohm gate RG1, 100k pull-down RP1,\nM7 flyback D1. GPIO 0 high = on, idles low.\nUNCONFIRMED: PN532 supply pin.\nBoard: U1 plugs into two 1x8 female headers. Off-board modules plug into JST-XH headers:\nJ1 PN532 and J2 OLED (GND 3V3 SDA SCL), J3 encoder (A B C SW 3V3), J4 buzzer (5V BZ-).\nU2, U3, SW1 and BZ1 are off the board (not placed on the PCB)."
 		(exclude_from_sim no)
 		(at 30.48 152.4 0)
 		(effects
@@ -4468,7 +4469,7 @@
 				)
 			)
 		)
-		(property "Value" "BS170"
+		(property "Value" "AO3400A"
 			(at 195.58 143.51 0)
 			(show_name no)
 			(do_not_autoplace no)

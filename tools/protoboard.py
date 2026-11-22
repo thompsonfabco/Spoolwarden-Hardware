@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Checked protoboard drawings for the DIY builds on the ElectroCookie full board.
 
-A placement file (devices/<device>/protoboard/<hand>.xml) says which hole each part pin sits in, which wire
+A placement file (devices/<device>/protoboard/power-right.xml) says which hole each part pin sits in, which wire
 links are fitted and which rail bridges are fitted. This tool builds the board's connectivity from its copper
 (strips, rails, the rails' edge traces), the bridges, the wires and the part pins, and compares it with the
 device's KiCad netlist: every net must be one connected group, no group may join two nets, every pin of an
@@ -9,10 +9,10 @@ on-board part must be placed, and no hole may hold two leads. It also checks the
 straight or has one bend, never runs over a used hole, a part body, a mounting hole or another wire, and is
 labelled with the net it really carries.
 
-    python tools/protoboard.py check  devices/printer-station/protoboard/power-left.xml [--netlist N.xml]
-    python tools/protoboard.py render devices/printer-station/protoboard/power-left.xml [--pdf]
+    python tools/protoboard.py check  devices/printer-station/protoboard/power-right.xml [--netlist N.xml]
+    python tools/protoboard.py render devices/printer-station/protoboard/power-right.xml [--pdf]
 
-Part kinds: c3-supermini (hand power-left or power-right), module (a plug-in board on a 1xN female header; pins
+Part kinds: c3-supermini (power row on the right, USB up), module (a plug-in board on a 1xN female header; pins
 with on="module" sit on the board itself, such as a screw terminal), jst-xh, to92, resistor, diode, cap-radial and
 leads (a schematic connector placed as loose wires of an off-board device, each soldered into any free hole,
 letter or rail; it needs label="<device>" and has no body).
@@ -23,8 +23,9 @@ wire of an off-board device carries a number in a callout, and a legend under th
 default, style="labels", puts a net tag and a build-step number on every wire link.
 
 check exits 0 when the board matches the netlist, 1 with each problem named, 2 when a file can't be read
-or the netlist can't be exported. render runs the check first and writes <hand>-top.svg, <hand>-solder.svg
-and <hand>-steps.md beside the placement file; --pdf also writes <hand>-a4.pdf and <hand>-letter.pdf
+or the netlist can't be exported. render runs the check first and writes <name>-top.svg, <name>-solder.svg
+and <name>-steps.md beside the placement file (<name> is the placement file's name); --pdf also writes
+<name>-a4.pdf and <name>-letter.pdf
 (needs Microsoft Edge or Chrome). The netlist comes from the schematic named in the placement file,
 exported with kicad-cli (KICAD_CLI or PATH), unless --netlist gives a kicadxml netlist.
 
@@ -157,13 +158,12 @@ class Part:
 
 
 # Pin names, by kind, for the drawing. A JST's names come from the placement file (they are the net order).
-C3_POWER_LEFT = {  # pad -> (name, side, index from the USB end); top view with USB up, power row on the left
-    "9": ("5V", "L", 0), "10": ("G", "L", 1), "11": ("3V3", "L", 2), "12": ("4", "L", 3),
-    "13": ("3", "L", 4), "14": ("2", "L", 5), "15": ("1", "L", 6), "16": ("0", "L", 7),
-    "1": ("5", "R", 0), "2": ("6", "R", 1), "3": ("7", "R", 2), "4": ("8", "R", 3),
-    "5": ("9", "R", 4), "6": ("10", "R", 5), "7": ("20", "R", 6), "8": ("21", "R", 7),
+C3_PINS = {  # pad -> (name, row, index from the USB end); row P = the power row, G = the GPIO row
+    "9": ("5V", "P", 0), "10": ("G", "P", 1), "11": ("3V3", "P", 2), "12": ("4", "P", 3),
+    "13": ("3", "P", 4), "14": ("2", "P", 5), "15": ("1", "P", 6), "16": ("0", "P", 7),
+    "1": ("5", "G", 0), "2": ("6", "G", 1), "3": ("7", "G", 2), "4": ("8", "G", 3),
+    "5": ("9", "G", 4), "6": ("10", "G", 5), "7": ("20", "G", 6), "8": ("21", "G", 7),
 }
-HANDS = ("power-left", "power-right")
 STYLES = ("labels", "callouts")
 # Build order of the part kinds, lowest parts first; the callout numbers follow it too.
 PART_ORDER = {"resistor": 0, "diode": 1, "to92": 2, "cap-radial": 2.5, "c3-supermini": 3, "module": 3.5, "jst-xh": 4,
@@ -186,41 +186,35 @@ def _strip_of(hole: str) -> str:
 def module_frame(part: Part) -> tuple[tuple[float, float], tuple[float, float], tuple[float, float]]:
     """For the C3 module: (USB direction, power-row side direction, centre). Raises on a bad or mirrored placement.
 
-    In the module's own top view (USB up) the power row is on the left for a power-left module and on the right for
-    a power-right one; the pads keep their numbers (9-16 the power row, 1-8 GPIO 5 to 21). Pins i
-    (0 = USB end) of each row sit at 2.54 mm steps away from the USB end; the rows are 15.24 mm apart.
+    In the module's own top view (USB up) the power row is on the right; the pads keep their numbers (9-16 the
+    power row, 1-8 GPIO 5 to 21). Pins i (0 = USB end) of each row sit at 2.54 mm steps away from the USB end; the
+    rows are 15.24 mm apart.
     """
-    hand = part.attrs.get("hand", "")
-    if hand not in HANDS:
-        raise PlacementError(f"{part.ref}: hand must be \"power-left\" or \"power-right\", got {hand!r}")
-    need = set(C3_POWER_LEFT)
+    need = set(C3_PINS)
     if set(part.pins) != need:
         raise PlacementError(f"{part.ref}: the C3 module needs pins 1-16, got {sorted(part.pins, key=int)}")
     p = {n: part.xy(n) for n in need}
     l0, l7, r0 = p["9"], p["16"], p["1"]
     usb = _unit(l0[0] - l7[0], l0[1] - l7[1])          # from the far end toward the USB end
-    left = _unit(l0[0] - r0[0], l0[1] - r0[1])          # from the right row toward the power row
+    toward = _unit(l0[0] - r0[0], l0[1] - r0[1])        # from the GPIO row toward the power row
     # Check every pin against the rigid model.
-    for n, (_, side, i) in C3_POWER_LEFT.items():
-        base = l0 if side == "L" else r0
+    for n, (_, row, i) in C3_PINS.items():
+        base = l0 if row == "P" else r0
         ex = (base[0] - usb[0] * PITCH * i, base[1] - usb[1] * PITCH * i)
         if math.dist(ex, p[n]) > 0.05:
-            raise PlacementError(f"{part.ref}: pin {n} ({C3_POWER_LEFT[n][0]}) is in {part.pins[n]}, "
+            raise PlacementError(f"{part.ref}: pin {n} ({C3_PINS[n][0]}) is in {part.pins[n]}, "
                                  f"which doesn't fit a C3 module on two 1x8 rows")
     if abs(math.dist(l0, r0) - 6 * PITCH) > 0.05:
         raise PlacementError(f"{part.ref}: the two pin rows must be 15.24 mm (6 holes) apart")
-    # Handedness: seen from above with USB up, the power row must be on the module's own side. "Up" is usb; the
-    # viewer's left of "up" in y-down screen coordinates is (usb.y, -usb.x).
+    # Seen from above with USB up, the power row must be on the right. "Up" is usb; the viewer's left of "up" in
+    # y-down screen coordinates is (usb.y, -usb.x).
     viewer_left = (usb[1], -usb[0])
-    want = 1.0 if hand == "power-left" else -1.0
-    if want * (viewer_left[0] * left[0] + viewer_left[1] * left[1]) < 0.9:
-        other = "power-right" if hand == "power-left" else "power-left"
-        side = "right" if hand == "power-left" else "left"
+    if -(viewer_left[0] * toward[0] + viewer_left[1] * toward[1]) < 0.9:
         raise PlacementError(f"{part.ref}: these pin holes describe a mirrored module: with USB up the power "
-                             f"row would be on the {side}, which is the {other} module")
+                             f"row (5V, G, 3V3) would be on the left, and it must be on the right")
     cx = (l0[0] + l7[0] + r0[0] + p["8"][0]) / 4
     cy = (l0[1] + l7[1] + r0[1] + p["8"][1]) / 4
-    return usb, left, (cx, cy)
+    return usb, toward, (cx, cy)
 
 
 def body_shapes(part: Part) -> list[tuple]:
@@ -229,9 +223,9 @@ def body_shapes(part: Part) -> list[tuple]:
     k = part.kind
     shapes: list[tuple] = []
     if k == "c3-supermini":
-        usb, left, _ = module_frame(part)
-        for row in ("L", "R"):
-            ends = [part.xy(n) for n, (_, s, i) in C3_POWER_LEFT.items() if s == row and i in (0, 7)]
+        usb, toward, _ = module_frame(part)
+        for row in ("P", "G"):
+            ends = [part.xy(n) for n, (_, s, i) in C3_PINS.items() if s == row and i in (0, 7)]
             shapes.append(_rect_along(ends[0], ends[1], 1.27, 1.27, 1.27))
     elif k == "jst-xh":
         pins = sorted(part.pins, key=int)
@@ -397,7 +391,6 @@ class Wire:
 class Placement:
     path: Path
     device: str
-    hand: str
     schematic: Path | None
     offboard: dict[str, str]
     parts: list[Part]
@@ -468,7 +461,7 @@ def load_placement(path: Path) -> Placement:
     style = root.get("style", "labels")
     if style not in STYLES:
         raise PlacementError(f"{path}: style must be {' or '.join(STYLES)}, got {style!r}")
-    return Placement(path, root.get("device", ""), root.get("hand", ""), schematic, offboard, parts, wires,
+    return Placement(path, root.get("device", ""), schematic, offboard, parts, wires,
                      bridges, root.get("title", ""), style)
 
 
@@ -580,11 +573,6 @@ def check(pl: Placement, nets: dict[str, set[tuple[str, str]]]) -> Report:
         if ref not in refs_in_netlist:
             err(f"{ref}: listed as <offboard> but not in the netlist")
 
-    # The placement's hand is U1's hand.
-    for p in pl.parts:
-        if p.kind == "c3-supermini" and p.attrs.get("hand", "") != pl.hand:
-            err(f"{p.ref}: its hand is {p.attrs.get('hand', '')!r} but the placement's hand is {pl.hand!r}")
-
     # Every pin of a placed part is placed, and no placed pin is unknown.
     node_net: dict[tuple[str, str], str] = {}
     for name, members in nets.items():
@@ -619,7 +607,7 @@ def check(pl: Placement, nets: dict[str, set[tuple[str, str]]]) -> Report:
         if len(users) > 1:
             err(f"hole {HOLES[h].text}: used twice ({'; '.join(users)})")
 
-    # Part geometry (module handedness, pin rows, lead spans).
+    # Part geometry (module orientation, pin rows, lead spans).
     bad_geometry = set()
     for p in pl.parts:
         try:
@@ -1014,7 +1002,7 @@ NET_STYLE = {
     "BUZZER": ("#8C564B", "BUZ", "signal"),
     "BZ_G": ("#7F7F7F", "GATE", "signal"),
     "BZ-": ("#6A3D9A", "BZ\u2212", "signal"),
-    # Intake panel (its schematic names the supplies +5V and +3V3).
+    # Weigh Station display (its schematic names the supplies +5V and +3V3).
     "+5V": ("#D55E00", "5V", "power"),
     "+3V3": ("#CC79A7", "3V3", "power"),
     "I2S_BCLK": ("#009E73", "BCLK", "signal"),
@@ -1097,7 +1085,7 @@ def part_label(p: Part) -> str:
 
 def pin_names(p: Part, node_net: dict) -> dict[str, str]:
     if p.kind == "c3-supermini":
-        return {n: v[0] for n, v in C3_POWER_LEFT.items()}
+        return {n: v[0] for n, v in C3_PINS.items()}
     if p.kind == "to92":
         return dict(TO92_NAMES)
     if p.kind == "diode":
@@ -2080,21 +2068,6 @@ def _module_caption(svg, v, p):
     line2 = f"{arrow} USB-C end" if arrow == "←" else f"USB-C end {arrow}"
     svg.text(mx, my + 1.45, line2, 1.25, fill="#1f4e79", extra=halo)
 
-def module_hand(pl: Placement) -> str:
-    """The C3 module's hand, from U1's placement (the placement file's own hand if it has no C3)."""
-    for p in pl.parts:
-        if p.kind == "c3-supermini":
-            return p.attrs.get("hand", pl.hand)
-    return pl.hand
-
-
-def hand_words(pl: Placement) -> dict[str, str]:
-    """The texts that name the module's hand: this hand, its power row side and the other hand."""
-    left = module_hand(pl) != "power-right"
-    return {"HAND": "POWER-LEFT" if left else "POWER-RIGHT", "hand": "power-left" if left else "power-right",
-            "SIDE": "LEFT" if left else "RIGHT", "other": "power-right" if left else "power-left"}
-
-
 def draw_header(svg: Svg, pl: Placement, solder: bool):
     title = f"{pl.title or pl.device} \u2014 protoboard"
     svg.text(4, 6, title, 3.0, anchor="start", weight="bold")
@@ -2103,43 +2076,6 @@ def draw_header(svg: Svg, pl: Placement, solder: bool):
         svg.text(SHEET_W / 2, 13.2, "SOLDER SIDE (mirrored): number 1 is on the RIGHT", 3.1, weight="bold", fill="#ffffff")
     else:
         svg.text(4, 12.5, "TOP VIEW (component side), real size", 2.6, anchor="start", weight="bold", fill="#333")
-    # Hand warning with the identification picture.
-    y0 = 16.5
-    svg.add(f'<rect x="4" y="{y0}" width="{SHEET_W - 8}" height="15" rx="1" fill="#fff4f2" stroke="#c0392b" stroke-width="0.5"/>')
-    hw = hand_words(pl)
-    svg.text(6, y0 + 3.6, f"For a C3 {hw['HAND']} module only", 2.3, anchor="start", weight="bold", fill="#c0392b")
-    for i, t in enumerate(["Hold the module USB up, chip facing you: 5V, G and 3V3 must be the top",
-                           f"three pins of the {hw['SIDE']} row. A {hw['other']} module here puts 5 V on a",
-                           "GPIO pin and can destroy it. Check before you plug U1 in."]):
-        svg.text(6, y0 + 6.6 + i * 2.5, t, 1.75, anchor="start", fill="#5a1a12")
-    _hand_picture(svg, SHEET_W - 24, y0 + 0.8, hw["SIDE"] == "LEFT")
-
-
-def _hand_picture(svg: Svg, x, y, power_left: bool = True):
-    w, h = 9.0, 11.3
-    svg.add(f'<rect x="{x:.2f}" y="{y + 1.6:.2f}" width="{w}" height="{h}" rx="0.8" fill="#1f4e79"/>')
-    svg.add(f'<rect x="{x + w / 2 - 2.0:.2f}" y="{y + 0.6:.2f}" width="4.0" height="1.6" rx="0.5" fill="#bdc3c7"/>')
-    svg.text(x + w / 2, y + 0.3, "USB up", 1.05, weight="bold", fill="#1f4e79")
-    power = ["5V", "G", "3V3", "4", "3", "2", "1", "0"]
-    px, ox = (x + 0.9, x + w - 0.9) if power_left else (x + w - 0.9, x + 0.9)
-    for i, t in enumerate(power):
-        yy = y + 2.8 + i * 1.3
-        hi = i < 3
-        svg.add(f'<circle cx="{px:.2f}" cy="{yy:.2f}" r="0.35" fill="{"#f1c40f" if hi else "#d9d9d9"}"/>')
-        svg.add(f'<circle cx="{ox:.2f}" cy="{yy:.2f}" r="0.35" fill="#d9d9d9"/>')
-        if power_left:
-            svg.text(x - 0.5, yy + 0.38, t, 1.05, anchor="end", weight="bold" if hi else "normal",
-                     fill="#c0392b" if hi else "#333")
-        else:
-            svg.text(x + w + 0.5, yy + 0.38, t, 1.05, anchor="start", weight="bold" if hi else "normal",
-                     fill="#c0392b" if hi else "#333")
-    if power_left:
-        tx, anchor, side = x + w + 1.2, "start", "LEFT"
-    else:
-        tx, anchor, side = x - 1.2, "end", "RIGHT"
-    svg.text(tx, y + 4.5, "power", 1.1, anchor=anchor, fill="#c0392b")
-    svg.text(tx, y + 5.9, "on the", 1.1, anchor=anchor, fill="#c0392b")
-    svg.text(tx, y + 7.3, side, 1.3, anchor=anchor, weight="bold", fill="#c0392b")
 
 
 def callout_legend(pl: Placement, node_net: dict):
@@ -2371,7 +2307,7 @@ def build_steps(pl: Placement, nets: dict | None = None):
     pairs = "".join(f", no short from {net_style(top)[1]} to {net_style(bottom)[1]}"
                     for _, top, bottom in open_rail_links(pl, nets))
     steps.append(("check", leave + f"Check with a meter: no short from 5V, 3V3 or SDA/SCL to GND{pairs}. Then plug U1 in, USB-C "
-                           f"toward the board edge as drawn, after checking it is a {hand_words(pl)['hand']} module."
+                           "toward the board edge as drawn."
                   + plug, "", ""))
     return [s if len(s) == 5 else s + ("",) for s in steps], wire_steps
 
@@ -2591,7 +2527,6 @@ def pdf_html(pl: Placement, top: str, solder: str, md: str, page: str) -> str:
     height = float(re.search(r'height="([\d.]+)mm"', top).group(1))
     k = min(1.45, (page_h - 16 - 14) / height)
     warn = top[top.index("<svg"):]
-    hw = hand_words(pl)
     html = f"""<!doctype html><html><head><meta charset="utf-8"><title>{_h.escape(pl.title or pl.device)}, protoboard build</title><style>
 @page {{ size: {size}; margin: 8mm; }}
 body {{ margin: 0; font-family: Arial, Helvetica, sans-serif; }}
@@ -2611,8 +2546,6 @@ p.steps {{ font-size: 8.5pt; text-align: left; margin: 0 0 2mm; }}
 <p class="note">Check the 20 mm bar with a ruler before you rely on the drawing.</p>{top}</div>
 <div class="page"><h2>Real size, solder side</h2>{solder}</div>
 <div class="page"><h2>Build order and hole table</h2>
-<p class="note">For a C3 {hw['HAND']} module only (USB up: 5V, G, 3V3 at the top of the {hw['SIDE']} row). A {hw['other']} module
-in this layout puts 5 V on a GPIO pin and can destroy it.</p>
 {build}</div>
 </body></html>"""
     return html

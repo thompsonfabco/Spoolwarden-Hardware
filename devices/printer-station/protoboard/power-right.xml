@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Printer station on the ElectroCookie full board, for a C3 POWER-RIGHT module. U1 sits at numbers 1-8,
+<!-- Tag Reader on the ElectroCookie full board, for a C3 POWER-RIGHT module. U1 sits at numbers 1-8,
      its USB-C end at number 1.
      Checked against the schematic by: python tools/protoboard.py check <this file> -->
-<protoboard style="callouts" device="printer-station" hand="power-right" title="Printer station, C3 POWER-RIGHT">
+<protoboard style="callouts" device="printer-station" title="Tag Reader, C3 POWER-RIGHT">
   <netlist schematic="../kicad/printer-station.kicad_sch"/>
   <offboard ref="U2">PN532 module, wired to the board at J1</offboard>
   <offboard ref="U3">OLED module, wired to the board at J2</offboard>
   <offboard ref="SW1">EC11 encoder, wired to the board at J3</offboard>
   <offboard ref="BZ1">buzzer, wired to the board at J4</offboard>
   <bridge rail="-"/>
-  <part ref="U1" kind="c3-supermini" value="ESP32-C3 Super Mini" hand="power-right">
+  <part ref="U1" kind="c3-supermini" value="ESP32-C3 Super Mini">
     <pin n="1" hole="C1"/>
     <pin n="2" hole="C2"/>
     <pin n="3" hole="C3"/>

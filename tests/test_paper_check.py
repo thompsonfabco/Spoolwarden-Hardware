@@ -144,6 +144,17 @@ def test_kit_device_without_kit_exits_2(tree):
     assert pc.main(["--devices", str(tree[0])]) == 2
 
 
+def test_firmware_without_a_checkout_names_the_checkout(tree):
+    problems = pc.check_device(dev(tree), None)
+    assert problems == ["demo-panel: firmware is declared but no Spoolwarden checkout was given"]
+
+
+def test_firmware_source_missing_from_the_checkout_names_the_checkout(tree):
+    (tree[1] / "station/panel/src/main.cpp").unlink()
+    problems = pc.check_device(dev(tree), tree[1])
+    assert problems == ["demo-panel: firmware source station/panel/src/main.cpp not found in the Spoolwarden checkout"]
+
+
 def test_hello_in_a_comment_does_not_count(tree):
     src = tree[1] / "station/panel/src/main.cpp"
     src.write_text('// "HELLO demo-panel <version> esp32c3"\n'

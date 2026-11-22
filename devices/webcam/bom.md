@@ -1,7 +1,7 @@
-# Station webcam bill of materials
+# Weigh Station webcam bill of materials
 
 Fit one of these three cameras. "Reference build: yes" marks a listing used in a reference build; "suggested" marks
-a listing chosen to match the part. Whichever is fitted, the bench checklist in the [guide](guide.md) checks that it
+a listing chosen to match the part. Whichever is fitted, the [bench checklist](guide.md#bench-checklist) checks that it
 gives 1920x1080 in MJPEG.
 
 | Ref | Part | Qty | Brand / listing | Link | Reference build | Notes |

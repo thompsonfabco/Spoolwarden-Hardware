@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Paper check: each device's catalogue.xml against its guide and the firmware source.
 
-Usage: python tools/paper_check.py [--kit PATH_TO_FILAMENT_KIT] [--devices DIR]
+Usage: python tools/paper_check.py [--kit PATH_TO_SPOOLWARDEN] [--devices DIR]
 
 Devices are the directories under devices/ that hold a catalogue.xml. A device with a
 kicad/*.kicad_sch project is checked from its exported netlist (kicad-cli, found on PATH or
 through the KICAD_CLI environment variable); any other device from its catalogue pins and parts.
-Kit-built devices (those with a <firmware> element) are also checked against the source in the
-kit checkout.
-Exit 0 when clean, 1 with problems, 2 for a bad --kit, a kit device with no --kit, or a KiCad
+Spoolwarden-built devices (those with a <firmware> element) are also checked against the source in the
+Spoolwarden checkout.
+Exit 0 when clean, 1 with problems, 2 for a bad --kit, a Spoolwarden device with no --kit, or a KiCad
 project with no kicad-cli.
 """
 import argparse
@@ -355,11 +355,11 @@ def check_device(dir: Path, kit, export=export_netlist) -> list:
 
     if cat.firmware_source:
         if kit is None:
-            bad("firmware is declared but no kit was given")
+            bad("firmware is declared but no Spoolwarden checkout was given")
             return out
         src = kit / cat.firmware_source
         if not src.is_file():
-            bad(f"firmware source {cat.firmware_source} not found in the kit")
+            bad(f"firmware source {cat.firmware_source} not found in the Spoolwarden checkout")
             return out
         fw = firmware_pins(src)
         for name, gpio in cat_pins.items():
@@ -387,7 +387,7 @@ def _needs_firmware(dir: Path) -> bool:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--kit", help="checkout of filament-kit, for firmware checks")
+    ap.add_argument("--kit", help="checkout of Spoolwarden, for firmware checks")
     ap.add_argument("--devices", default=str(REPO / "devices"), help="devices directory")
     args = ap.parse_args(argv)
     if not Path(args.devices).is_dir():

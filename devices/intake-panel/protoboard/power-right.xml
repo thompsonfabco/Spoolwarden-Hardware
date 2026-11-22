@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<protoboard style="callouts" device="intake-panel" hand="power-right" title="Intake panel, C3 POWER-RIGHT">
+<protoboard style="callouts" device="intake-panel" title="Weigh Station display, C3 POWER-RIGHT">
   <netlist schematic="../kicad/intake-panel.kicad_sch" />
   <offboard ref="U3">OLED module, wired to the board at J1</offboard>
   <offboard ref="U4">air sensor board, wired to the board at J2</offboard>
@@ -14,7 +14,7 @@
   <offboard ref="RI2">I2C pull-up, not fitted on the protoboard build</offboard>
   <offboard ref="C1">bulk capacitor, not fitted on the protoboard build</offboard>
   <bridge rail="-" />
-  <part ref="U1" kind="c3-supermini" value="ESP32-C3 Super Mini" hand="power-right">
+  <part ref="U1" kind="c3-supermini" value="ESP32-C3 Super Mini">
     <pin n="1" hole="D1" /><pin n="2" hole="D2" /><pin n="3" hole="D3" /><pin n="4" hole="D4" />
     <pin n="5" hole="D5" /><pin n="6" hole="D6" /><pin n="7" hole="D7" /><pin n="8" hole="D8" />
     <pin n="9" hole="H1" /><pin n="10" hole="H2" /><pin n="11" hole="H3" /><pin n="12" hole="H4" />

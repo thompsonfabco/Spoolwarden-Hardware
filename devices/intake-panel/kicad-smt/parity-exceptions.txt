@@ -1,4 +1,4 @@
-# Netlist parity exceptions for the intake panel:
+# Netlist parity exceptions for the Weigh Station display:
 #   a = the through-hole board, kicad/intake-panel.kicad_sch
 #   b = the JLCPCB board, kicad-smt/intake-panel-smt.kicad_sch
 # Check: python tools/netlist_parity.py devices/intake-panel/kicad/intake-panel.kicad_sch

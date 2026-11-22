@@ -1,41 +1,41 @@
-# Printer station build guide (ESP32-C3)
+# Tag Reader build guide (ESP32-C3)
 
-The printer station is a small box by the printer. Tap a spool's NFC tag, pick the printer and slot with a knob, and
-the filament-kit server links that spool to the slot. It has a PN532 NFC module, a 128x64 OLED, a rotary encoder
-with a push switch and a buzzer, on an ESP32-C3 Super Mini. It reaches the server over Wi-Fi and HTTPS, and takes
-signed firmware updates over the air.
+The Tag Reader is a small box by the printer. Tap a spool's NFC tag, pick the printer and slot with a knob, and the
+Hub links that spool to the slot. It has a PN532 NFC module, a 128x64 OLED, a rotary encoder with a push switch and a
+buzzer, on an ESP32-C3 Super Mini. It reaches the Hub over Wi-Fi and HTTPS, and takes signed firmware updates over the
+air.
 
-The reader's server API, firmware build and update steps are in the kit's
+The Tag Reader's Hub API, firmware build and update steps are in
 [reader/README.md](https://github.com/thompsonfabco/filament-kit/blob/main/reader/README.md). This guide covers the
-parts, wiring, case, first flash and bench checks. The checked data for this device is in
-[catalogue.xml](catalogue.xml), the parts to buy, with Amazon listing links, are in [bom.md](bom.md), and the
-circuit is the KiCad schematic in [kicad/](kicad/), exported as
-[images/schematic.svg](images/schematic.svg) and [images/schematic.pdf](images/schematic.pdf). The reader can be built
-on its own board (see "Board"), on an ElectroCookie protoboard (see "Protoboard build") or wired module to module (see "Wiring"). The board comes in two
-layouts, one for each C3 pin order: check which module you have before you order one (see "Which C3 module do I
-have?"). The power-right layout also comes as a JLCPCB assembly board (see "Board").
+build, wiring, case, first flash and bench checks. The parts to buy are in [bom.md](bom.md), the checked data is in
+[catalogue.xml](catalogue.xml), and the circuit is the KiCad schematic in [kicad/](kicad/), exported as
+[images/schematic.svg](images/schematic.svg) and [images/schematic.pdf](images/schematic.pdf).
 
-![Printer station schematic](images/schematic.svg)
+![Tag Reader schematic](images/schematic.svg)
 
-## Parts
+## The C3 module
 
-| Ref | Part | Qty | Use |
-|---|---|---|---|
-| U1 | ESP32-C3 Super Mini | 1 | Controller, powered from USB |
-| U2 | Elechouse NFC Module V3 (PN532), set to I2C mode (address 0x24) | 1 | Tag reader |
-| U3 | SSD1306 OLED module, 128x64, I2C address 0x3C | 1 | Display |
-| SW1 | EC11 rotary encoder with push switch, 5 pins, switch legs separate from the common (see "Encoder") | 1 | Slot and printer knob |
-| BZ1 | 12085 magnetic passive buzzer, 12 x 8.5 mm, 42 Ω coil, 2 leads | 1 | Beeps |
-| Q1 | BS170 N-MOSFET (TO-92); the JLCPCB board carries an AO3400A (SOT-23) instead (see "Buzzer driver") | 1 | Buzzer switch, on the low side (see "Buzzer driver") |
-| RG1 | 220 Ω resistor, 1/4 W (0603 on the JLCPCB board) | 1 | Q1 gate resistor |
-| RP1 | 100 kΩ resistor, 1/4 W (0603 on the JLCPCB board) | 1 | Q1 gate pull-down: the buzzer stays silent while the C3 resets |
-| D1 | 1N4001 diode (DO-41); the JLCPCB board carries an M7 (SMA, 1 kV, 1 A) instead | 1 | Flyback diode across the buzzer coil |
-| J1-J4 | JST-XH (2.50 mm pitch) headers and plugs: 4-pin x2 (J1, J2), 5-pin x1 (J3), 2-pin x1 (J4) | 4 | Off-board connectors, board build only (the protoboard build solders the device wires straight to the board) |
-| U1 socket | Female pin headers, 2.54 mm, 8-pin | 2 | Socket for U1 on the board, board and protoboard builds |
-| PCB | Printer station through-hole board, 89 x 52 mm, 2 layers: the power-left or the power-right layout, to match U1 (see "Which C3 module do I have?"); or the JLCPCB assembly board, power-right only | 1 | Board build only |
+Get a right-side power ESP32-C3 Super Mini: 5V, GND and 3V3 on the right row, seen from above with the USB socket up.
+Every board in this guide is made for it. Check a module before you solder:
 
-The datasheet limits for each active part, with their sources, are in [catalogue.xml](catalogue.xml) and in the
-schematic's symbol properties.
+1. Hold it with its USB-C socket at the top and its chip facing you.
+2. Read the labels printed beside the pins: 5V, G and 3V3 must be the top three pins of the right row.
+
+> **Warning:** a module with a different pin order feeds 5 V into a GPIO pin and can destroy the C3 and the modules on
+> the board. Before you plug U1 in, check that the 5V label on the module sits over the 5V label on the board's
+> socket, at the USB end.
+
+## Choose your build
+
+| Build | Who fits what | Board files |
+|---|---|---|
+| Through-hole board | You fit every part | [board/](board/) `*-tht-power-right*` |
+| JLCPCB board | JLCPCB fits Q1 (AO3400A), RG1, RP1 and D1 (M7). You fit J1-J4 and the U1 sockets | [board/](board/) `*-smt-power-right*` |
+| Protoboard | You fit every part, with no plugs | [protoboard/](protoboard/) |
+| No board | Modules wired straight to the C3, the buzzer driver on a scrap of protoboard | None |
+
+Buy the parts in [bom.md](bom.md). The through-hole board takes a BS170 and a 1N4001 and axial resistors; the JLCPCB
+board's driver parts are surface-mount (AO3400A, M7, 0603).
 
 ## Pins
 
@@ -48,215 +48,13 @@ schematic's symbol properties.
 | Encoder push switch, other side to 3V3 | 1 | `PIN_ENC_SW` |
 | Buzzer driver (Q1's gate, through RG1); high = on | 0 | `PIN_BUZZER` |
 
-The PN532's IRQ and RSTO pins stay unconnected. The firmware polls the PN532 over I2C and never uses IRQ. The
-header's RSTO is the chip's reset output, not its reset input. Wiring these pins jammed the bus on an earlier
-build, with SCL held low. The firmware still names GPIO 7 and 10 for them (`PN532_IRQ`, `PN532_RESET`), but
-nothing is wired to those pins.
-
-Never use GPIO 2, 8 or 9, which are strapping pins, or GPIO 18 and 19, which are the USB pair. The pins and
-polarities are in the CONFIG block at the top of the firmware's `src/main.cpp`.
-
-## Wiring
-
-All modules run from the C3's 3V3 pin, and every GND goes to the C3's G. The buzzer is the exception: it runs from
-the C3's 5V pin through its driver stage. The C3 itself is powered from its USB-C socket.
-
-- **PN532 (U2):** GND to G, VCC to 3V3, SDA to GPIO 5, SCL to GPIO 6. Leave IRQ and RSTO unconnected.
-- **OLED (U3):** GND to G, VCC to 3V3, SDA to GPIO 5, SCL to GPIO 6. It shares the bus with the PN532 at a
-  different address.
-- **Encoder (SW1):** A (CLK) to GPIO 3, B (DT) to GPIO 4, common (C) to G. The push switch goes between GPIO 1
-  and 3V3.
-- **Buzzer (BZ1):** + to the C3's 5V pin, - to Q1's drain. Q1's source to G, its gate to GPIO 0 through RG1
-  (220 Ω), and RP1 (100 kΩ) from the gate to G. D1 across the buzzer: cathode (banded end) to 5V, anode to Q1's
-  drain. See "Buzzer driver".
-
-The I2C bus needs pull-ups. Common PN532 and OLED modules have their own, which is enough (UNCONFIRMED for these
-modules). At boot the firmware prints the idle levels of SDA and SCL to the USB serial port (`I2C idle: ...`). Both
-must read 1 in the "no pull" pair. It then lists every I2C address that answers: 0x24 is the PN532 and 0x3C the
-OLED.
-
-This is the no-board build: each module is wired straight to the C3, and the buzzer's driver (Q1, RG1, RP1, D1) is
-built on a scrap of protoboard. The board build (see "Board") carries the driver and makes the same connections
-through JST-XH headers, and the protoboard build (see "Protoboard build") solders each module's wires straight
-into the board.
-
-### PN532 I2C mode
-
-The PN532 picks its host interface from two pins, I0 and I1. For I2C the chip needs I0 high and I1 low (NXP
-PN532 User Manual, Table 7). Modules bring these out as two small switches or jumpers, with a table on the
-silkscreen. Set them to the silkscreen's I2C setting, with the power off.
-
-On the Elechouse NFC Module V3 the two-position switch is labelled 1 and 2, with a silkscreen table for HSU, I2C and
-SPI. Switch 1 is I0 (its row reads HSU 0, I2C 1, SPI 0). For I2C set switch 1 ON and switch 2 OFF; for HSU set both
-OFF. Switch 2 is I1, so its OFF setting for I2C follows Table 7 (I2C needs I1 low).
-Follow the module's own silkscreen, not a table from another board. A module left in HSU (UART) mode gives no answer
-at 0x24, and the serial log at boot says `PN532 not found`.
-
-### Encoder
-
-The firmware reads the encoder this way:
-
-- A and B use the C3's internal pull-ups, so the encoder's common goes to G.
-- The push switch uses the C3's internal pull-down, so the switch goes between GPIO 1 and 3V3, and pressed reads
-  high (`ENC_SW_TO_VCC = true`).
-
-A stock KY-040 module joins its switch to its own GND pin, which is also the encoder's common. Wired as it comes,
-its switch pulls GPIO 1 to G, which the pull-down already holds low, so a press is never seen. The EC11 in the
-BOM is a bare encoder whose switch legs are separate from the common, as the schematic shows. If a KY-040 module is
-used instead, rewire its switch to 3V3.
-
-If turning the knob moves the wrong way, swap the CLK and DT wires.
-
-### Buzzer driver
-
-The buzzer is a bare magnetic passive buzzer, type 12085 (12 x 8.5 mm, 42 Ω coil; the listing rates it 3 to 12 V).
-Its coil draws 5 V / 42 Ω ≈ 119 mA at its peak, well over what a C3 GPIO pin can give, so a BS170 switches it on
-the low side, as the intake panel's LED stages do. It is high-triggered: GPIO 0 high turns it on. The firmware holds
-GPIO 0 low when silent (`buzzIdle()`, with `BUZZER_ACTIVE_LOW = false` in the CONFIG block) and plays beeps as
-square-wave PWM on the same pin.
-
-- Buzzer + to 5V, buzzer - to the BS170's drain (D), source (S) to G.
-- Gate (G) to GPIO 0 through 220 Ω (RG1). 100 kΩ (RP1) from gate to G keeps the buzzer silent while the C3 resets.
-- D1 (1N4001) across the buzzer: cathode (the banded end) to 5V, anode to the drain. It takes the coil's kick each
-  time Q1 turns off.
-- BS170 legs, flat face toward you: D G S, left to right.
-
-The C3 drives the gate at only 3.3 V, and the BS170 barely conducts there:
-
-- Its gate threshold is 0.8 V min, 2.1 V typ and 3 V max, so 3.3 V can be only just above it.
-- Its datasheet gives no RDS(on) below VGS = 10 V. At 10 V it is 1.2 Ω typ and 5 Ω max.
-- Its output curve stops at VGS = 3.0 V, which carries about 0.05 A. Its transfer curve gives roughly 0.1 A or less at
-  3.3 V. Both are estimates read from the curves (UNCONFIRMED as figures), not ratings.
-- The 500 mA rating is for full gate drive and doesn't apply here.
-
-So the buzzer's 119 mA peak may be more than a BS170 passes at a 3.3 V gate. Check it on the bench: with the buzzer
-beeping, it should sound clear and loud. If it is weak, measure the voltage from Q1's drain to its source while a
-tone plays; a reading well above 0.3 V means the MOSFET isn't fully on. Then replace the BS170 with a logic-level
-N-MOSFET, for example an AO3400A on a SOT-23 adapter. Pick a part whose datasheet gives RDS(on) at a gate voltage
-of 2.5 V or lower. Keep the same 220 Ω and 100 kΩ. Wire it by the adapter's G, D and S labels, not the BS170's leg
-order, and add it to the catalogue with its datasheet limits. The 2N7000 is not a fix here: its gate threshold and
-RDS(on) ratings are about the same as the BS170's.
-
-**AO3400A on the JLCPCB board.** The JLCPCB board carries an AO3400A (SOT-23, LCSC C20917) in place of the BS170: the
-schematic still names the BS170 as Q1's value, and only the JLCPCB board's Q1 footprint, part number and data change
-(see "Board"). Its SOT-23 footprint
-numbers the pads to the BS170's drain, gate and source, so the wiring is the same. Its LCSC listing gives VDS 30 V, ID
-5.7 A, a gate threshold of 1.45 V and RDS(on) 48 mΩ at VGS = 2.5 V, so unlike the BS170 it is specified below the C3's
-3.3 V gate. The bench check above still applies to it: nothing here has measured the buzzer on this board.
-
-### Module pin orders
-
-Wire each module from its own silkscreen, not from this table. Pins are listed left to right, except U1, whose two
-rows run top to bottom with the USB connector at the top. Which side U1's power row is on depends on the module (see
-"Which C3 module do I have?").
-
-| Module | Pin order | Notes |
-|---|---|---|
-| U1 ESP32-C3 Super Mini | Power row: 5V GND 3V3 GPIO4 GPIO3 GPIO2 GPIO1 GPIO0. Other row: GPIO5 GPIO6 GPIO7 GPIO8 GPIO9 GPIO10 GPIO20 GPIO21 | Top view. The power row is on the left on a power-left module and on the right on a power-right module |
-| U2 PN532 | GND VCC SDA SCL on the 4-pin header, component side; the back labels the same holes GND VCC TXD RXD. Side header: SCK MISO MOSI SS VCC GND IRQ RSTO | Confirmed from the board; IRQ and RSTO stay unconnected |
-| U3 OLED | GND VCC SCL SDA | The panel's module order; this module UNCONFIRMED |
-| SW1 encoder | EC11: A C B on the three-pin side, switch S1 S2 on the two-pin side | The usual EC11 layout; check the part. C to G, S1 to GPIO 1, S2 to 3V3; see "Encoder" |
-| BZ1 buzzer | + and -, two leads | Follow the + mark on the buzzer; + goes to 5V |
-
-## Which C3 module do I have?
-
-ESP32-C3 Super Mini boards are sold with two pin orders. The pins are the same, but the row that carries 5V, GND and
-3V3 (the power row) is on the left on some boards and on the right on others. Each needs its own printer station
-board.
-
-![The two C3 Super Mini pin orders, seen from above with USB up](images/c3-module-hands.svg)
-
-1. Hold the module with its USB-C socket at the top and its chip facing you, pins pointing away from you.
-2. Read the labels printed on the module itself, next to the pins. The drawing only shows where to look: trust the
-   module's own silkscreen, not a listing photo or this guide.
-3. If 5V, G (GND) and 3V3 are the top three pins of the left row, you have a **power-left** module. If they are the
-   top three of the right row, you have a **power-right** module.
-4. Order and build the board with the same name: its silkscreen reads "C3 POWER-LEFT" or "C3 POWER-RIGHT", and the
-   socket on it reads "POWER ROW LEFT" or "POWER ROW RIGHT", with 5V, GND and 3V3 marked beside the power-row holes.
-
-> **Warning: the wrong board can destroy the module.** In a board of the other hand, the board feeds 5V into one of
-> the module's GPIO pins and 3.3 V or GND into others. Powering it can destroy the C3 and damage the modules on the
-> board at once. Before you plug U1 in, check that the 5V label on the module sits over the 5V label on the board's
-> socket, at the USB end.
-
-The reference build's modules (the Hiraethge 6-pack in [bom.md](bom.md)) are power-left. Other listings may sell
-either, so check every module you buy.
-
-## Board
-
-The board comes in two variants with the same outline, holes and connectors, and the same pin-to-pin wiring:
-
-- **Through-hole (DIY)**: order the bare board and solder the parts yourself, for either C3 pin order.
-- **JLCPCB assembly**, for a power-right C3 only: a second KiCad project whose schematic is a copy of the through-hole
-  one with surface-mount footprints and an LCSC part number on each board part. JLCPCB makes the board and fits the
-  buzzer driver, which is surface-mount (see "Ordering the JLCPCB board"); the end user fits the through-hole headers
-  and the U1 sockets. There is no power-left JLCPCB board: a power-left C3 takes the through-hole board.
-
-The through-hole board has two layouts, one for each C3 pin order, so there are three boards in all:
-
-| Board | KiCad board | For |
-|---|---|---|
-| Through-hole, power-left | `kicad-power-left/printer-station-power-left.kicad_pcb` | Modules with 5V, GND and 3V3 on the left row (USB up, from above) |
-| Through-hole, power-right | `kicad/printer-station.kicad_pcb` | Modules with 5V, GND and 3V3 on the right row (USB up, from above) |
-| JLCPCB, power-right | `kicad-smt/printer-station-smt.kicad_pcb` | Modules with 5V, GND and 3V3 on the right row |
-
-`kicad/printer-station.kicad_sch` is the source of truth. `kicad-power-left/printer-station-power-left.kicad_sch` is a
-copy of it that differs only in U1's footprint, and `kicad-smt/printer-station-smt.kicad_sch` is a copy that differs
-only in Q1, RG1, RP1 and D1: their footprints, LCSC and maker part numbers, and Q1's and D1's datasheet, description
-and limits (and D1's value, M7), and the schematic's text note on the buzzer driver, so all three boards wire the same pins to the same nets. The repository's CI checks that each copy's netlist matches the source's exactly, with no
-exceptions. The three boards have the same outline, holes and connectors, and the JLCPCB board has the same part
-positions as the power-right through-hole board apart from the buzzer driver (Q1, RG1, RP1 and D1), which is
-surface-mount and sits at the right of the board, near the right M3 hole. The two through-hole layouts also differ
-at U1: its pin numbering, and the copper routed around it (the tracks to U1, the vias and the ground pours).
-
-On the JLCPCB board the resistors are 0603, Q1 is an AO3400A in SOT-23 (see "Buzzer driver") and D1 is an M7 in an SMA
-package. The JST-XH headers (J1-J4) and the female headers for U1 stay through-hole on every board, so the boards take
-the same plugs and the same ESP32-C3. The end user fits the headers and the U1 sockets on any board: JLCPCB's
-assembly here is surface-mount only, so JLCPCB fits the SMD parts and the end user fits the rest. On the through-hole
-boards the end user fits the buzzer driver too (see "Assembly order").
-
-The board is 89 x 52 mm, the outline and hole pattern of the ElectroCookie full board, so it fits cases made for that
-board: M3 holes at (7.75, 26) and (81.25, 26), M2 holes at (5.375, 8.25), (83.625, 8.25), (5.375, 43.75) and
-(83.625, 43.75), in mm from one corner. It has two layers with a GND pour on both sides, 0.25 mm signal tracks, and
-0.5 mm tracks for 3V3, 5V and the buzzer's switched side (BZ-), which carries up to 119 mA. Both copper layers stay
-clear of each mounting hole out to 3.5 mm (M3) and 2.5 mm (M2) from its centre, so a screw head or a metal standoff
-can't touch the pour.
-
-| View | Power-left board | Power-right board |
-|---|---|---|
-| Top | [board-tht-power-left-top.svg](board/board-tht-power-left-top.svg) | [board-tht-power-right-top.svg](board/board-tht-power-right-top.svg) |
-| Bottom (mirrored) | [board-tht-power-left-bottom.svg](board/board-tht-power-left-bottom.svg) | [board-tht-power-right-bottom.svg](board/board-tht-power-right-bottom.svg) |
-| Both, with the title block | [board-tht-power-left.pdf](board/board-tht-power-left.pdf) | [board-tht-power-right.pdf](board/board-tht-power-right.pdf) |
-| 3D model | [board-tht-power-left.step](board/board-tht-power-left.step) | [board-tht-power-right.step](board/board-tht-power-right.step) |
-| Gerbers and drill files | [gerbers-tht-power-left.zip](board/gerbers-tht-power-left.zip) | [gerbers-tht-power-right.zip](board/gerbers-tht-power-right.zip) |
-
-JLCPCB assembly board (power-right only):
-
-| View | Power-right board |
-|---|---|
-| Top | [board-smt-power-right-top.svg](board/board-smt-power-right-top.svg) |
-| Bottom (mirrored) | [board-smt-power-right-bottom.svg](board/board-smt-power-right-bottom.svg) |
-| Both, with the title block | [board-smt-power-right.pdf](board/board-smt-power-right.pdf) |
-| 3D model | [board-smt-power-right.step](board/board-smt-power-right.step) |
-| Gerbers and drill files | [gerbers-smt-power-right.zip](board/gerbers-smt-power-right.zip) |
-| Assembly files | [jlcpcb-bom-smt-power-right.csv](board/jlcpcb-bom-smt-power-right.csv), [jlcpcb-cpl-smt-power-right.csv](board/jlcpcb-cpl-smt-power-right.csv) |
-
-Each zip holds the Gerbers and the drill files (plated and unplated holes in separate files); the JLCPCB zip also
-holds the top paste layer for the stencil. The files in the power-left zip are named `printer-station-power-left-*`,
-those in the through-hole power-right zip `printer-station-*` and those in the JLCPCB zip `printer-station-smt-*`. The
-title block names the hand, and so does the silkscreen under the board's name; the through-hole boards read "THT rev A"
-there and the JLCPCB board "JLCPCB rev A".
-
-U1 plugs into two 1x8 female headers and is never soldered to the board. It sits at the board's left end with its
-USB-C facing off the short edge, so a cable reaches it in a case. The left M3 hole sits under the module, between its
-socket rows: fit the M3 screw or standoff before you plug U1 in. The silkscreen inside the socket marks the USB end with "USB" and arrows, labels the
-power-row holes 5V, GND and 3V3, and reads "POWER ROW LEFT" or "POWER ROW RIGHT". The end of U1 away from the USB socket carries its antenna; the board keeps tracks, vias
-and the GND pour out from under that end.
+Leave the PN532's IRQ and RSTO unconnected. Never use GPIO 2, 8 or 9 (strapping pins) or GPIO 18 and 19 (the USB
+pair).
 
 ### Connectors
 
-Every module plugs in through a JST-XH header along the bottom edge. The silkscreen names each header's function
-and each pin above it, and puts its reference and a dot under pin 1 below it.
+Board builds only. Every off-board module plugs into a JST-XH header along the bottom edge. The silkscreen names each
+header's function and each pin above it, and puts its reference and a dot under pin 1 below it.
 
 | Ref | Type | Pin order (pin 1 first) | To |
 |---|---|---|---|
@@ -265,178 +63,195 @@ and each pin above it, and puts its reference and a dot under pin 1 below it.
 | J3 | JST-XH 5-pin | A B C SW 3V3 | Encoder (SW1): A, B, C, S1, S2 |
 | J4 | JST-XH 2-pin | 5V BZ- | Buzzer (BZ1): +, - |
 
-J1 is turned round on the board, so its pin 1 (GND) is its right-hand pin; follow the silkscreen, not the position.
-J1 and J2 carry the same signals, so their plugs are interchangeable. J3 is the only 5-pin header, so the encoder plug
-can't go into an I2C header.
+J1 is turned round, so its pin 1 (GND) is the end nearest J2: follow the silkscreen, not the position. J1 and J2
+carry the same signals, so their plugs are interchangeable. J3 is the only 5-pin header.
 
-Make each harness with the header's pin order at the plug, and wire the other end to the module by name, not by
-position: the OLED's own order is GND VCC SCL SDA (see "Module pin orders"). On the buzzer, 5V goes to its + lead
-and BZ- to its - lead. On the encoder, A and B go to its A and B pins, C to its common, SW to switch leg S1 and 3V3
-to switch leg S2.
+1. Crimp each harness with the header's pin order at the plug.
+2. Wire the other end to the module by name, not by position.
+3. Buzzer: 5V to its + lead and BZ- to its - lead.
+4. Encoder: A and B to its A and B pins, C to its common, SW to switch leg S1 and 3V3 to switch leg S2.
 
-### Ordering the board
+## Order the board
 
-1. Check which C3 module you have (see "Which C3 module do I have?"). On jlcpcb.com, or at any board maker that
-   takes Gerbers, upload the zip for that hand, `board/gerbers-tht-power-left.zip` or
-   `board/gerbers-tht-power-right.zip`: 2 layers, 1.6 mm. The maker reads the size from the Gerbers.
-2. Leave assembly off: the end user fits every part on this board.
-3. Buy the driver parts, the headers and the harness parts from the [bill of materials](bom.md). The same
-   headers are in JLCPCB's parts library, with the LCSC part numbers listed there, if you would rather order them with
-   the board as loose parts.
+Through-hole board:
 
-### Ordering the JLCPCB board
+1. On jlcpcb.com, or at any board maker that takes Gerbers, upload
+   [board/gerbers-tht-power-right.zip](board/gerbers-tht-power-right.zip): 2 layers, 1.6 mm.
+2. Leave assembly off.
+3. Buy the driver parts, the headers and the harness parts from [bom.md](bom.md).
 
-For a power-right C3 only. A power-left C3 takes the through-hole board (see "Ordering the board").
+JLCPCB board:
 
-1. Check that your C3 module is power-right (see "Which C3 module do I have?"). On jlcpcb.com, upload
-   `board/gerbers-smt-power-right.zip`: 2 layers, 1.6 mm; JLCPCB reads the size from the Gerbers.
-2. Turn on assembly, top side. Every part in the BOM is surface-mount, so the economic assembly service is enough.
-3. Upload `board/jlcpcb-bom-smt-power-right.csv` and `board/jlcpcb-cpl-smt-power-right.csv`.
-4. Check each part in the placement preview against the silkscreen:
-   - D1: its cathode (the banded end) must be the end toward the top of the board, the 5V side, away from J4. A diode
-     turned round puts 5 V through it and Q1 whenever the buzzer is driven. The rotation in the CPL file is KiCad's,
-     and JLCPCB's convention for this package is UNCONFIRMED: neither of the two public KiCad rotation tables checked
-     has a correction for it, but correct it in the preview if the band shows elsewhere.
-   - Q1: the single drain pin points left, toward the BZ- track, and the gate and source pins point right. The CPL
-     gives Q1 a rotation of 0 where the KiCad board has 180. The 180° offset is the same correction the intake panel's
-     JLCPCB board uses for its SOT-23 parts, and the preview check settles it: correct the rotation if a part shows
-     otherwise.
-   - RG1 and RP1 are resistors with no polarity.
-5. The BOM lists only the four surface-mount parts JLCPCB solders: Q1, RG1, RP1 and D1. The JST-XH headers (J1-J4)
-   and the female headers for U1 are left for the end user (see "Assembly order"); U1 plugs in and is never soldered.
-   The modules and the harnesses are not part of the order; buy them from the [bill of materials](bom.md), which also
-   has every part number and its stock.
+1. On jlcpcb.com, upload [board/gerbers-smt-power-right.zip](board/gerbers-smt-power-right.zip): 2 layers, 1.6 mm.
+2. Turn on assembly, top side. Every part is a JLCPCB basic part, so the economic assembly service is enough.
+3. Upload [board/jlcpcb-bom-smt-power-right.csv](board/jlcpcb-bom-smt-power-right.csv) and
+   [board/jlcpcb-cpl-smt-power-right.csv](board/jlcpcb-cpl-smt-power-right.csv).
+4. In the placement preview, check D1: its band (cathode) must be at the end toward the top of the board, the 5V
+   side, away from J4. A diode turned round puts 5 V through it and Q1 whenever the buzzer is driven.
+5. In the same preview, check Q1: its single drain pin is on the side toward D1 and J4 (the BZ- track), and its gate
+   and source pins are on the other side. RG1 and RP1 have no polarity. Correct a rotation in the preview if a part
+   shows otherwise.
+6. Pay for the order. [bom.md](bom.md#jlcpcb-assembly-board) lists what JLCPCB fits and what you still buy.
 
-### Assembly order
+Both boards are 89 x 52 mm, the ElectroCookie full-board outline and holes
+([hole positions](../../standard.md#assembly-and-enclosures)), so they fit cases made for it.
 
-For the JLCPCB board, Q1, RG1, RP1 and D1 come fitted: skip step 2 and fit only the headers (steps 1 and 3).
+| View | Through-hole board | JLCPCB board |
+|---|---|---|
+| Top | [board-tht-power-right-top.svg](board/board-tht-power-right-top.svg) | [board-smt-power-right-top.svg](board/board-smt-power-right-top.svg) |
+| Bottom (mirrored) | [board-tht-power-right-bottom.svg](board/board-tht-power-right-bottom.svg) | [board-smt-power-right-bottom.svg](board/board-smt-power-right-bottom.svg) |
+| Both, with the title block | [board-tht-power-right.pdf](board/board-tht-power-right.pdf) | [board-smt-power-right.pdf](board/board-smt-power-right.pdf) |
+| 3D model | [board-tht-power-right.step](board/board-tht-power-right.step) | [board-smt-power-right.step](board/board-smt-power-right.step) |
+| Gerbers and drill files | [gerbers-tht-power-right.zip](board/gerbers-tht-power-right.zip) | [gerbers-smt-power-right.zip](board/gerbers-smt-power-right.zip) |
+| Assembly files | | [jlcpcb-bom-smt-power-right.csv](board/jlcpcb-bom-smt-power-right.csv), [jlcpcb-cpl-smt-power-right.csv](board/jlcpcb-cpl-smt-power-right.csv) |
+
+## Build the board
+
+U1 plugs into two 1x8 female headers and is never soldered. It sits at one short end of the board with its USB-C
+facing off that edge, so a cable reaches it in a case. An M3 hole sits under the module, between its socket rows.
+
+On the JLCPCB board Q1, RG1, RP1 and D1 come fitted: skip step 2.
 
 1. Solder the two 1x8 female headers. Plug U1 into them while soldering so the rows stay square and 15.24 mm apart,
    then take U1 out.
-2. Solder RG1 (220 Ω) and RP1 (100 kΩ), then D1 with its band at the end marked K, then Q1 (BS170) with its flat
-   face matching its outline on the silkscreen.
+2. Solder RG1 (220 Ω) and RP1 (100 kΩ), then D1 (1N4001) with its band at the end marked K, then Q1 (BS170) with its
+   flat face matching its outline on the silkscreen.
 3. Solder J1-J4, each with its body over its outline on the silkscreen.
-4. Before fitting anything, check with a meter that 3V3 and GND are not shorted (J1 pins 2 and 1), and that 5V and
-   GND are not shorted (J4 pin 1 to J1 pin 1).
-5. Crimp the four harnesses (see "Connectors").
-6. Check that the board's hand ("C3 POWER-LEFT" or "C3 POWER-RIGHT") matches the module, then plug U1 in with its
-   USB-C socket at the board edge, by the "USB" arrows, and its 5V pin over the socket's 5V label.
-7. Plug in each harness, pin 1 to pin 1, then work through the bench checklist.
+4. With a meter, check that 3V3 and GND are not shorted (J1 pins 2 and 1), and that 5V and GND are not shorted
+   (J4 pin 1 to J1 pin 1).
+5. Crimp the four harnesses (see [Connectors](#connectors)).
+6. Fit the M3 screw or standoff under U1. Then plug U1 in with its USB-C socket at the board edge, by the "USB"
+   arrows, and its 5V pin over the socket's 5V label (the silkscreen reads "C3 POWER-RIGHT").
+7. Plug in each harness, pin 1 to pin 1.
+8. Follow [First build and flash](#first-build-and-flash), then work through the [bench checks](#bench-checks).
 
 ## Protoboard build
 
-This builds the station on one ElectroCookie full board (see the standard's "Assembly and enclosures") instead of the
-ordered board. There are no plugs on this build: each off-board device's wires (PN532, OLED, encoder, buzzer) are
-soldered straight into numbered holes on the board. The JST-XH headers and plugs belong to the board build (see
-"Board").
+Build the Tag Reader on one ElectroCookie full board. There are no plugs: each device's wires (PN532, OLED, encoder,
+buzzer) are soldered straight into numbered holes. The step list and the hole list are in
+[power-right-steps.md](protoboard/power-right-steps.md); print the sheet from
+[A4](protoboard/power-right-a4.pdf) or [Letter](protoboard/power-right-letter.pdf).
 
-Pick the drawing that matches your C3 module (see "Which C3 module do I have?"). A module in the wrong drawing puts
-5 V on a GPIO pin.
+![Protoboard, top view](protoboard/power-right-top.svg)
 
-### Power-left module
+![Protoboard, solder side, mirrored](protoboard/power-right-solder.svg)
 
-![Protoboard, top view, power-left](protoboard/power-left-top.svg)
+- Holes are named as printed on the board: a letter A to J and a number 1 to 30. At each number, holes F to J are
+  joined by one copper strip and A to E by another.
+- Circles are parts, each with a number. Rounded squares are the device wires, one per wire, numbered and named for
+  their signal. Wire links between holes carry no number.
 
-![Protoboard, solder side, mirrored, power-left](protoboard/power-left-solder.svg)
+Order of work:
 
-The build order and the hole list are in [power-left-steps.md](protoboard/power-left-steps.md).
+1. Fit the M3 screw or standoff. The M3 hole and the link pads are under U1's USB end, so fit it, and every wire there,
+   before U1 goes in.
+2. Build the board from [power-right-steps.md](protoboard/power-right-steps.md), in its order. Use solid-core insulated
+   wire, solder each device wire from the top, then tie each device's bundle to the board edge. Leave the + link pads
+   open.
+3. Plug U1 in last.
+4. Follow [First build and flash](#first-build-and-flash), then work through the [bench checks](#bench-checks).
 
-### Power-right module
+## No-board build
 
-![Protoboard, top view, power-right](protoboard/power-right-top.svg)
+1. Wire each module straight to the C3 as in [Wire the modules](#wire-the-modules).
+2. Build the buzzer driver (Q1, RG1, RP1, D1) on a scrap of protoboard, as in [Buzzer driver](#buzzer-driver).
+3. Follow [First build and flash](#first-build-and-flash), then work through the [bench checks](#bench-checks).
 
-![Protoboard, solder side, mirrored, power-right](protoboard/power-right-solder.svg)
+## Wire the modules
 
-The build order and the hole list are in [power-right-steps.md](protoboard/power-right-steps.md).
+All modules run from the C3's 3V3 pin and every GND goes to the C3's G. The buzzer runs from the C3's 5V pin through
+its driver stage. The C3 itself is powered from its USB-C socket. Wire each module from its own silkscreen, not from
+the pin tables here.
 
-### Reading the drawing
+| Module | Connections |
+|---|---|
+| U2 PN532 (GND VCC SDA SCL on the 4-pin header) | GND to G, VCC to 3V3, SDA to GPIO 5, SCL to GPIO 6 |
+| U3 OLED (GND VCC SCL SDA) | GND to G, VCC to 3V3, SDA to GPIO 5, SCL to GPIO 6 (shares the bus with the PN532) |
+| SW1 encoder (EC11: A C B on the three-pin side, S1 S2 on the two-pin side) | A (CLK) to GPIO 3, B (DT) to GPIO 4, C to G; S1 to GPIO 1, S2 to 3V3 |
+| BZ1 buzzer (+ and -, follow the + mark) | + to the C3's 5V pin, - to Q1's drain |
+| U1 ESP32-C3 Super Mini, USB up | Right row: 5V GND 3V3 GPIO4 GPIO3 GPIO2 GPIO1 GPIO0. Other row: GPIO5 GPIO6 GPIO7 GPIO8 GPIO9 GPIO10 GPIO20 GPIO21 |
 
-- Holes are named as printed on the board: a letter A to J and a number 1 to 30, so C12 is letter C at number 12. At
-  each number, holes F to J are joined by one copper strip and A to E by another; nothing crosses the channel
-  between F and E.
-- Circles are parts, and each carries a number. Rounded squares are the device wires, one per wire, each numbered and
-  named for its signal. The legend under the board lists every number. Wire links between holes carry no number; they
-  are drawn by colour, and the steps file lists them.
-- U1 plugs into two 1x8 female headers across the channel, with its USB-C end at number 1 so a cable reaches it past
-  the board's short edge. The headers sit clear of the left M3 hole's screw head, but the M3 hole and the left link
-  pads are under U1's USB end, so fit the M3 screw or standoff and every wire before you plug U1 in.
-- The − rails are ground, in two halves joined by the − link beside the right M3 hole, as the steps file lists it. The
-  drawing uses only one half of the + rail, for 5V; leave the + link pads open.
-- Use solid-core insulated wire. Solder each device wire from the top, then
-  tie each device's bundle to the board edge.
+### PN532 I2C mode
 
-The check that the drawing matches the schematic runs in CI and by hand (it needs kicad-cli, on PATH or in
-`KICAD_CLI`):
+1. Switch the power off.
+2. Set the module's two switches to the I2C setting on its silkscreen. On the Elechouse NFC Module V3, set switch 1
+   ON and switch 2 OFF.
+3. Follow the module's own silkscreen, not a table from another board. A module left in HSU (UART) mode gives no
+   answer at 0x24, and the serial log at boot says `PN532 not found`.
 
-```
-python tools/protoboard.py check devices/printer-station/protoboard/power-left.xml
-```
+### Encoder
 
-It reads the placement file, builds the board's connections from its strips, rails, rail links, wires and part pins,
-and compares them with the netlist: every net one connected group, no two nets joined, every pin of an on-board part
-placed, and no hole holding two leads. `python tools/protoboard.py render <placement>` redraws the views and the step
-list from the placement file.
+1. Turn the knob: if it moves the wrong way, swap the CLK and DT wires.
+2. The push switch goes between GPIO 1 and 3V3. A stock KY-040 module joins its switch to its own GND pin, so a press is
+   never seen: if you use one, rewire its switch to 3V3. The EC11 in the [BOM](bom.md) has separate switch legs and
+   needs no change.
 
-Board facts the drawing assumes (UNCONFIRMED until checked on a board): the rails have one hole per column, in line
-with the columns, and the link pads sit beside the M3 holes as drawn.
+### Buzzer driver
 
-## Power
+The driver switches the buzzer on the low side. Wire it as follows (the board builds already have it):
 
-Power comes from the USB 5 V into the C3. The C3's 3V3 regulator feeds every module except the buzzer, which
-runs from the C3's 5V pin and draws up to 119 mA while it sounds. The PN532 is the largest load on 3V3: its short
-form data sheet (Rev. 1.2, Table 1) gives a continuous total current of 91 mA typical and 140 mA at most. The Super
-Mini's 3V3 regulator rating is not in the sources found (UNCONFIRMED), so the bench checklist measures the USB
-current and the 3V3 rail during a tag read.
+1. Buzzer + to 5V, buzzer - to Q1's drain (D), Q1's source (S) to G.
+2. Q1's gate (G) to GPIO 0 through RG1 (220 Ω), and RP1 (100 kΩ) from the gate to G, so the buzzer stays silent while
+   the C3 resets.
+3. D1 across the buzzer: cathode (the banded end) to 5V, anode to Q1's drain.
+4. BS170 legs, flat face toward you: D G S, left to right.
+
+The C3 drives Q1's gate at only 3.3 V, so check the buzzer on the bench:
+
+1. With the buzzer beeping it should sound clear and loud.
+2. If it is weak, measure the voltage from Q1's drain to its source while a tone plays: a reading well above 0.3 V means
+   the MOSFET isn't fully on.
+3. Replace a BS170 with a logic-level N-MOSFET whose datasheet gives RDS(on) at a gate voltage of 2.5 V or lower, wired
+   by its G, D and S labels, with the same 220 Ω and 100 kΩ.
 
 ## Case
 
-The case is the printer scan station, in `enclosures/printer-station/`. The case has three parts:
+The case is in [enclosures/printer-station/](../../enclosures/printer-station/). It has three parts, and the 3MF is the
+print file for all three; the STEP files are for editing the design.
 
 | Part | File |
 |---|---|
-| Body | `printer scan station-Body.step` |
-| Face | `printer scan station-Face.step` |
-| Retainer | `printer scan station-Retainer.step` |
-| Print file for all three | `printer scan station.3mf` |
+| Body | [printer scan station-Body.step](../../enclosures/printer-station/printer%20scan%20station-Body.step) |
+| Face | [printer scan station-Face.step](../../enclosures/printer-station/printer%20scan%20station-Face.step) |
+| Retainer | [printer scan station-Retainer.step](../../enclosures/printer-station/printer%20scan%20station-Retainer.step) |
+| Print file for all three | [printer scan station.3mf](../../enclosures/printer-station/printer%20scan%20station.3mf) |
 
-The 3MF is the print file; the STEP files are for editing the design. The models are licensed CC BY-NC-SA 4.0 (see
-`enclosures/LICENSE`). Its fit against this build is unchecked. Check that the C3's USB-C plug, the OLED window, the
-encoder shaft and the PN532 antenna area line up before printing, and record the result in the bench results.
+Before printing, check that the C3's USB-C plug, the OLED window, the encoder shaft and the PN532 antenna area line
+up. The models are licensed CC BY-NC-SA 4.0 ([licence](../../enclosures/LICENSE)).
 
 ## First build and flash
 
-The firmware needs the Wi-Fi details, the server's base URL, the reader token and the update public key compiled
-in. The kit's
-[reader/README.md](https://github.com/thompsonfabco/filament-kit/blob/main/reader/README.md) gives the steps:
+The firmware needs the Wi-Fi details, the Hub's base URL, the reader token and the update public key compiled in. The
+steps are in [reader/README.md](https://github.com/thompsonfabco/filament-kit/blob/main/reader/README.md):
 
 1. Create `src/secrets.h` from `src/secrets.example.h` and fill it in. Never commit it.
 2. Create the update signing key once, and put its public key in `secrets.h`.
 3. Build and flash over USB once: `pio run -e esp32-c3-supermini -t upload`.
 
-After that, updates go over Wi-Fi: publish a signed build, then hold the knob 4 s on the reader.
+After that, updates go over Wi-Fi: publish a signed build, then hold the knob 4 s on the Tag Reader.
 
-## Bench checklist
+## Bench checks
 
-- [ ] Board build: U1's hand matches the board. The module's own silkscreen has 5V on the same side (USB up, from
-  above) as the board's "C3 POWER-LEFT" or "C3 POWER-RIGHT", checked before U1 is first powered on the board.
-- [ ] The PN532's mode switches are at the I2C setting on its silkscreen (switch 1 ON, switch 2 OFF). The serial log at boot shows SDA and SCL
-  idle at 1 with no pull, and `PN532 found`.
+- [ ] Board builds: the 5V label on U1 sits over the board's 5V label, checked before U1 is first powered on the
+  board.
+- [ ] The PN532's switches are at the I2C setting on its silkscreen. The serial log at boot prints the idle level of SDA
+  and SCL (`I2C idle: ...`): both must read 1 in the "no pull" pair, which means the modules' own pull-ups hold the
+  bus high. The log also shows `PN532 found`, and lists the I2C addresses that answer: 0x24 is the PN532 and 0x3C the
+  OLED.
 - [ ] The OLED shows the printer name, the slot label and the slot's contents.
 - [ ] **Tap:** a known tag sends to the shown slot. The screen and the beeps show the result (`set`: two short
   beeps).
 - [ ] **Turn:** each detent moves one slot, in the expected direction, on the screen.
 - [ ] **Press:** sends the last tag again to the shown slot.
 - [ ] **Hold 1 s:** a tick sounds, and letting go opens the printer list. Turn and press to pick a printer.
-- [ ] **Hold 4 s:** the reader checks for an update and installs a newer signed build, then restarts and keeps it.
+- [ ] **Hold 4 s:** the Tag Reader checks for an update and installs a newer signed build, then restarts and keeps it.
 - [ ] The buzzer is silent when idle, including during reset and boot.
-- [ ] The beeps are clear and loud. If they are weak, Q1's drain-to-source voltage during a tone is measured, and the
-  BS170 swapped for a logic-level MOSFET if it reads well above 0.3 V (see "Buzzer driver"). The JLCPCB board has an
-  AO3400A in place of the BS170, so there the check is on the AO3400A.
+- [ ] The beeps are clear and loud (see [Buzzer driver](#buzzer-driver)).
 - [ ] USB current during a tag read is measured, and the 3V3 rail holds.
 - [ ] The build fits the case, with the USB-C plug, the OLED, the knob and the PN532 in place.
 
-Record the result below, and the firmware build, date and measured current in `catalogue.xml` (`validated` and
-`power`).
+Record the firmware build, date and measured current in [catalogue.xml](catalogue.xml) (`validated` and `power`), and
+the result in the [bench results](#bench-results) table below.
 
 ## Bench results
 
@@ -444,27 +259,4 @@ Record the result below, and the firmware build, date and measured current in `c
 |---|---|---|---|---|
 | | | | | |
 
-## To confirm
-
-Values marked UNCONFIRMED in this guide, the catalogue or the schematic, and the photos that would settle them:
-
-- **PN532 supply:** which pin VCC feeds on this module (VBAT direct or through a regulator), from a photo of the
-  module's back.
-- **OLED pin order on this build:** a photo of the module's labels.
-- **ESP32-C3 limits:** the per-pin GPIO current limit, the Super Mini's 3V3 regulator rating and its 5 V pin path.
-- **SSD1306 current:** no datasheet limit; the OLED's 10 to 20 mA is an estimate.
-- **Buzzer:** no datasheet; its 3-12 V rating and 42 Ω coil come from the listing.
-- **BS170 at a 3.3 V gate:** whether it passes the buzzer's 119 mA peak (see "Buzzer driver").
-- **JLCPCB placement rotation of D1 and Q1:** whether the CPL rotations match JLCPCB's convention for the SMA and
-  SOT-23 packages (see "Ordering the JLCPCB board"), from the placement preview.
-- **M7 datasheet:** not read; its figures come from the LCSC listing (see the bill of materials).
-- **AO3400A datasheet:** not read; its figures come from the LCSC listing (see "Buzzer driver").
-- **Case fit** against this build.
-- **Antenna position** on the Super Mini: the board's keep-out assumes the antenna is at the end away from the
-  USB socket.
-
-## ERC notes
-
-`kicad-cli sch erc` reports 0 errors and 0 warnings on all three schematics. `kicad-cli pcb drc --schematic-parity` on each
-board reports 0 violations, 0 unconnected items and 0 parity issues. `tools/netlist_parity.py` finds the same 20 nets
-in all three schematics.
+The reasoning, datasheet figures and open points behind this guide are in [design-notes.md](design-notes.md).

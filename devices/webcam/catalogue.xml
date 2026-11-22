@@ -1,5 +1,5 @@
-<!-- Station webcam: a bought USB camera that takes the spool picture, read through v4l2. Build guide: guide.md.
-     No kit firmware and no pins. vmax is in volts and imax in amperes. UNCONFIRMED means no source was read for
+<!-- Weigh Station webcam: a bought USB camera that takes the spool picture, read through v4l2. Build guide: guide.md.
+     No Spoolwarden firmware and no pins. vmax is in volts and imax in amperes. UNCONFIRMED means no source was read for
      that figure. -->
 <device id="webcam" schema="1">
   <link type="v4l2" find="/dev/v4l/by-id/*-video-index0, first USB camera, or STATION_CAMERA"/>

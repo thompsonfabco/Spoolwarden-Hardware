@@ -8,9 +8,10 @@
 	)
 	(paper "A4")
 	(title_block
-		(title "filament-kit intake panel, JLCPCB assembly board, C3 POWER-RIGHT")
-		(rev "A")
-		(company "filament-kit")
+		(title "Spoolwarden Weigh Station display, JLCPCB assembly board")
+		(rev "B")
+		(company "Spoolwarden")
+		(comment 1 "C3 POWER-RIGHT")
 	)
 	(layers
 		(0 "F.Cu" signal)
@@ -9965,7 +9966,7 @@
 				)
 			)
 		)
-		(property "Value" "BS170"
+		(property "Value" "AO3400A"
 			(at 0 2.4 270)
 			(layer "F.Fab")
 			(uuid "ee6009b4-8f9f-4dd4-98c9-e5c51083c196")
@@ -9976,7 +9977,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.onsemi.com/download/data-sheet/pdf/bs170-d.pdf"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C20917.html"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -9987,7 +9988,7 @@
 				)
 			)
 		)
-		(property "Description" "0.5A Id, 60V Vds, N-Channel MOSFET, TO-92"
+		(property "Description" "5.7A Id, 30V Vds, N-Channel MOSFET, SOT-23 (AO3400A, in place of the BS170); LED low-side switch"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -9998,7 +9999,7 @@
 				)
 			)
 		)
-		(property "Vmax" "60"
+		(property "Vmax" "30"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -10010,7 +10011,7 @@
 				)
 			)
 		)
-		(property "Imax" "0.5"
+		(property "Imax" "5.7"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -10022,7 +10023,7 @@
 				)
 			)
 		)
-		(property "Imax_basis" "BS170 continuous drain current; at a 3.3 V gate it conducts only weakly (LEDs 10 to 20 mA, at most 50 mA). Alternative: 2N7000, TO-92 pins mirrored (S G D)"
+		(property "Imax_basis" "AO3400A continuous drain current per its LCSC listing (C20917; datasheet not read). RDS(on) 48 mOhm at VGS 2.5 V, so it is specified below the C3's 3.3 V gate; the LEDs' 10 to 20 mA (at most 50 mA) is well inside it"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -10381,7 +10382,7 @@
 		(layer "F.Cu")
 		(uuid "c866d45d-0137-4fa2-9b8e-d849cc0bd3a0")
 		(at 107.67 133.62 90)
-		(descr "ESP32-C3 Super Mini on two 1x8 female headers (2.54 mm sockets), 15.24 mm between rows; the module plugs in and is never soldered. POWER-RIGHT modules: top view, USB at the top: pads 1-8 left row top to bottom GPIO5 GPIO6 GPIO7 GPIO8 GPIO9 GPIO10 GPIO20 GPIO21, pads 9-16 right row top to bottom 5V GND 3V3 GPIO4 GPIO3 GPIO2 GPIO1 GPIO0. Pad positions match the other hand's socket; only the numbering is swapped between the rows. Module outline 18 x 22.52 mm centred on the pins. A rule area under the antenna end (the end away from USB) keeps tracks, vias and copper pour out; the antenna position on the module is UNCONFIRMED")
+		(descr "ESP32-C3 Super Mini on two 1x8 female headers (2.54 mm sockets), 15.24 mm between rows; the module plugs in and is never soldered. Right-side power module: top view, USB at the top: pads 1-8 left row top to bottom GPIO5 GPIO6 GPIO7 GPIO8 GPIO9 GPIO10 GPIO20 GPIO21, pads 9-16 right row top to bottom 5V GND 3V3 GPIO4 GPIO3 GPIO2 GPIO1 GPIO0. Module outline 18 x 22.52 mm centred on the pins. A rule area under the antenna end (the end away from USB) keeps tracks, vias and copper pour out; the antenna position on the module is UNCONFIRMED")
 		(tags "ESP32-C3 SuperMini module socket female header power-right")
 		(property "Reference" "U1"
 			(at 7.62 22.529999 0)
@@ -10477,7 +10478,7 @@
 				)
 			)
 		)
-		(property "Pin_layout" "top view, USB at the top, pins down; the module comes in two hands. Power-left (the reference build): pads 9-16 left row top to bottom 5V GND 3V3 GPIO4 GPIO3 GPIO2 GPIO1 GPIO0, pads 1-8 right row top to bottom GPIO5 GPIO6 GPIO7 GPIO8 GPIO9 GPIO10 GPIO20 GPIO21, footprint filament-kit:ESP32-C3_SuperMini_Socket_PowerLeft (confirmed from the board). Power-right: the rows swapped, pads 1-8 left and 9-16 right, footprint filament-kit:ESP32-C3_SuperMini_Socket. Rows 15.24 mm apart, 2.54 mm pitch"
+		(property "Pin_layout" "top view, USB at the top, pins down; right-side power module: pads 1-8 left row top to bottom GPIO5 GPIO6 GPIO7 GPIO8 GPIO9 GPIO10 GPIO20 GPIO21, pads 9-16 right row top to bottom 5V GND 3V3 GPIO4 GPIO3 GPIO2 GPIO1 GPIO0, footprint filament-kit:ESP32-C3_SuperMini_Socket. Rows 15.24 mm apart, 2.54 mm pitch"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -12026,7 +12027,7 @@
 				)
 			)
 		)
-		(property "Value" "BS170"
+		(property "Value" "AO3400A"
 			(at 0 2.4 270)
 			(layer "F.Fab")
 			(uuid "fc866d1a-dea7-4bcf-bf7a-3bbd7984f409")
@@ -12037,7 +12038,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.onsemi.com/download/data-sheet/pdf/bs170-d.pdf"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C20917.html"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -12048,7 +12049,7 @@
 				)
 			)
 		)
-		(property "Description" "0.5A Id, 60V Vds, N-Channel MOSFET, TO-92"
+		(property "Description" "5.7A Id, 30V Vds, N-Channel MOSFET, SOT-23 (AO3400A, in place of the BS170); LED low-side switch"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -12059,7 +12060,7 @@
 				)
 			)
 		)
-		(property "Vmax" "60"
+		(property "Vmax" "30"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -12071,7 +12072,7 @@
 				)
 			)
 		)
-		(property "Imax" "0.5"
+		(property "Imax" "5.7"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -12083,7 +12084,7 @@
 				)
 			)
 		)
-		(property "Imax_basis" "BS170 continuous drain current; at a 3.3 V gate it conducts only weakly (LEDs 10 to 20 mA, at most 50 mA). Alternative: 2N7000, TO-92 pins mirrored (S G D)"
+		(property "Imax_basis" "AO3400A continuous drain current per its LCSC listing (C20917; datasheet not read). RDS(on) 48 mOhm at VGS 2.5 V, so it is specified below the C3's 3.3 V gate; the LEDs' 10 to 20 mA (at most 50 mA) is well inside it"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -12819,7 +12820,7 @@
 			)
 		)
 	)
-	(gr_text "JLCPCB rev A"
+	(gr_text "JLCPCB rev B"
 		(at 175.5 119 0)
 		(layer "F.SilkS")
 		(uuid "4804390c-503a-47fb-9d11-f9ca10409142")
@@ -13105,7 +13106,7 @@
 			)
 		)
 	)
-	(gr_text "filament-kit"
+	(gr_text "Spoolwarden"
 		(at 175.5 115 0)
 		(layer "F.SilkS")
 		(uuid "dc28b1cc-d0f4-4ea5-a33f-09828a3d7c2e")
@@ -13116,7 +13117,7 @@
 			)
 		)
 	)
-	(gr_text "intake panel"
+	(gr_text "Weigh Station display"
 		(at 175.5 117 0)
 		(layer "F.SilkS")
 		(uuid "2c7f68e9-70f1-4439-bebb-11cc892903e0")

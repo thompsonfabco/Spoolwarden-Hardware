@@ -8,9 +8,10 @@
 	)
 	(paper "A4")
 	(title_block
-		(title "filament-kit printer station, through-hole board, C3 POWER-RIGHT")
-		(rev "A")
-		(company "filament-kit")
+		(title "Spoolwarden Tag Reader, through-hole board")
+		(rev "B")
+		(company "Spoolwarden")
+		(comment 1 "C3 POWER-RIGHT")
 	)
 	(layers
 		(0 "F.Cu" signal)
@@ -7135,7 +7136,7 @@
 		(layer "F.Cu")
 		(uuid "a82879e6-f47c-42c4-be6f-23825ccc5801")
 		(at 107.67 133.62 90)
-		(descr "ESP32-C3 Super Mini on two 1x8 female headers (2.54 mm sockets), 15.24 mm between rows; the module plugs in and is never soldered. POWER-RIGHT modules: top view, USB at the top: pads 1-8 left row top to bottom GPIO5 GPIO6 GPIO7 GPIO8 GPIO9 GPIO10 GPIO20 GPIO21, pads 9-16 right row top to bottom 5V GND 3V3 GPIO4 GPIO3 GPIO2 GPIO1 GPIO0. Pad positions match the other hand's socket; only the numbering is swapped between the rows. Module outline 18 x 22.52 mm centred on the pins. A rule area under the antenna end (the end away from USB) keeps tracks, vias and copper pour out; the antenna position on the module is UNCONFIRMED")
+		(descr "ESP32-C3 Super Mini on two 1x8 female headers (2.54 mm sockets), 15.24 mm between rows; the module plugs in and is never soldered. Right-side power module: top view, USB at the top: pads 1-8 left row top to bottom GPIO5 GPIO6 GPIO7 GPIO8 GPIO9 GPIO10 GPIO20 GPIO21, pads 9-16 right row top to bottom 5V GND 3V3 GPIO4 GPIO3 GPIO2 GPIO1 GPIO0. Module outline 18 x 22.52 mm centred on the pins. A rule area under the antenna end (the end away from USB) keeps tracks, vias and copper pour out; the antenna position on the module is UNCONFIRMED")
 		(tags "ESP32-C3 SuperMini module socket female header power-right")
 		(property "Reference" "U1"
 			(at 7.62 21.93 0)
@@ -8702,7 +8703,7 @@
 		(layer "F.SilkS")
 		(uuid "69a0a8e9-ce8a-45c0-84b2-e0cd8244f133")
 	)
-	(gr_text "THT rev A"
+	(gr_text "THT rev B"
 		(at 182 136.5 0)
 		(layer "F.SilkS")
 		(uuid "9d2f4837-d0ad-443c-827c-d63df693e68b")
@@ -8944,7 +8945,7 @@
 			)
 		)
 	)
-	(gr_text "filament-kit"
+	(gr_text "Spoolwarden"
 		(at 182 132.5 0)
 		(layer "F.SilkS")
 		(uuid "a68de8f0-1d1c-450f-81cc-e836d5d765e3")
@@ -8955,7 +8956,7 @@
 			)
 		)
 	)
-	(gr_text "printer station"
+	(gr_text "Tag Reader"
 		(at 182 134.5 0)
 		(layer "F.SilkS")
 		(uuid "36d075b2-211c-4e8f-aa98-7076e40b395f")

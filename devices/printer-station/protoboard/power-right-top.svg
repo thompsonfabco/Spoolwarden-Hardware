@@ -1,42 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128.0mm" height="171.6mm" viewBox="0 0 128.0 171.6" font-family="Arial, Helvetica, sans-serif">
 <rect x="0" y="0" width="128.0" height="171.6" fill="#ffffff"/>
-<text x="4.00" y="6.00" font-size="3.00" text-anchor="start" font-weight="bold" fill="#1a1a1a" >Printer station, C3 POWER-RIGHT — protoboard</text>
+<text x="4.00" y="6.00" font-size="3.00" text-anchor="start" font-weight="bold" fill="#1a1a1a" >Tag Reader, C3 POWER-RIGHT — protoboard</text>
 <text x="4.00" y="12.50" font-size="2.60" text-anchor="start" font-weight="bold" fill="#333" >TOP VIEW (component side), real size</text>
-<rect x="4" y="16.5" width="120.0" height="15" rx="1" fill="#fff4f2" stroke="#c0392b" stroke-width="0.5"/>
-<text x="6.00" y="20.10" font-size="2.30" text-anchor="start" font-weight="bold" fill="#c0392b" >For a C3 POWER-RIGHT module only</text>
-<text x="6.00" y="23.10" font-size="1.75" text-anchor="start" font-weight="normal" fill="#5a1a12" >Hold the module USB up, chip facing you: 5V, G and 3V3 must be the top</text>
-<text x="6.00" y="25.60" font-size="1.75" text-anchor="start" font-weight="normal" fill="#5a1a12" >three pins of the RIGHT row. A power-left module here puts 5 V on a</text>
-<text x="6.00" y="28.10" font-size="1.75" text-anchor="start" font-weight="normal" fill="#5a1a12" >GPIO pin and can destroy it. Check before you plug U1 in.</text>
-<rect x="104.00" y="18.90" width="9.0" height="11.3" rx="0.8" fill="#1f4e79"/>
-<rect x="106.50" y="17.90" width="4.0" height="1.6" rx="0.5" fill="#bdc3c7"/>
-<text x="108.50" y="17.60" font-size="1.05" text-anchor="middle" font-weight="bold" fill="#1f4e79" >USB up</text>
-<circle cx="112.10" cy="20.10" r="0.35" fill="#f1c40f"/>
-<circle cx="104.90" cy="20.10" r="0.35" fill="#d9d9d9"/>
-<text x="113.50" y="20.48" font-size="1.05" text-anchor="start" font-weight="bold" fill="#c0392b" >5V</text>
-<circle cx="112.10" cy="21.40" r="0.35" fill="#f1c40f"/>
-<circle cx="104.90" cy="21.40" r="0.35" fill="#d9d9d9"/>
-<text x="113.50" y="21.78" font-size="1.05" text-anchor="start" font-weight="bold" fill="#c0392b" >G</text>
-<circle cx="112.10" cy="22.70" r="0.35" fill="#f1c40f"/>
-<circle cx="104.90" cy="22.70" r="0.35" fill="#d9d9d9"/>
-<text x="113.50" y="23.08" font-size="1.05" text-anchor="start" font-weight="bold" fill="#c0392b" >3V3</text>
-<circle cx="112.10" cy="24.00" r="0.35" fill="#d9d9d9"/>
-<circle cx="104.90" cy="24.00" r="0.35" fill="#d9d9d9"/>
-<text x="113.50" y="24.38" font-size="1.05" text-anchor="start" font-weight="normal" fill="#333" >4</text>
-<circle cx="112.10" cy="25.30" r="0.35" fill="#d9d9d9"/>
-<circle cx="104.90" cy="25.30" r="0.35" fill="#d9d9d9"/>
-<text x="113.50" y="25.68" font-size="1.05" text-anchor="start" font-weight="normal" fill="#333" >3</text>
-<circle cx="112.10" cy="26.60" r="0.35" fill="#d9d9d9"/>
-<circle cx="104.90" cy="26.60" r="0.35" fill="#d9d9d9"/>
-<text x="113.50" y="26.98" font-size="1.05" text-anchor="start" font-weight="normal" fill="#333" >2</text>
-<circle cx="112.10" cy="27.90" r="0.35" fill="#d9d9d9"/>
-<circle cx="104.90" cy="27.90" r="0.35" fill="#d9d9d9"/>
-<text x="113.50" y="28.28" font-size="1.05" text-anchor="start" font-weight="normal" fill="#333" >1</text>
-<circle cx="112.10" cy="29.20" r="0.35" fill="#d9d9d9"/>
-<circle cx="104.90" cy="29.20" r="0.35" fill="#d9d9d9"/>
-<text x="113.50" y="29.58" font-size="1.05" text-anchor="start" font-weight="normal" fill="#333" >0</text>
-<text x="102.80" y="21.80" font-size="1.10" text-anchor="end" font-weight="normal" fill="#c0392b" >power</text>
-<text x="102.80" y="23.20" font-size="1.10" text-anchor="end" font-weight="normal" fill="#c0392b" >on the</text>
-<text x="102.80" y="24.60" font-size="1.30" text-anchor="end" font-weight="bold" fill="#c0392b" >RIGHT</text>
 <rect x="19.50" y="36.00" width="89.0" height="52.0" rx="2.5" fill="#f3efe4" stroke="#3b3b3b" stroke-width="0.35"/>
 <rect x="26.37" y="47.23" width="1.6" height="11.76" rx="0.8" fill="#c98b3a" opacity="0.35"/>
 <rect x="26.37" y="65.01" width="1.6" height="11.76" rx="0.8" fill="#c98b3a" opacity="0.35"/>

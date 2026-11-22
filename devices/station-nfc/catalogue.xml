@@ -1,10 +1,10 @@
-<!-- Station NFC reader: the bought Teyleten PN532 V2.0 USB board with on-board CH340E. Build guide: guide.md.
-     No kit firmware and no pins: the station talks to it through nfcpy. vmax is in volts and imax in amperes.
+<!-- Weigh Station NFC reader: the bought Teyleten PN532 V2.0 USB board with on-board CH340E. Build guide: guide.md.
+     No Spoolwarden firmware and no pins: the Weigh Station talks to it through nfcpy. vmax is in volts and imax in amperes.
      UNCONFIRMED means no source was read for that figure. -->
 <device id="station-nfc" schema="1">
-  <link type="usb-serial" vendor="1a86" find="the ttyUSB port that is not the panel, or NFC_DEVICE"/>
+  <link type="usb-serial" vendor="1a86" find="the ttyUSB port that is not the display, or NFC_DEVICE"/>
   <parts>
-    <part ref="U1" name="Teyleten PN532 V2.0 USB NFC reader, on-board CH340E" kind="active" qty="1" use="tag reader and USB link to the station PC"
+    <part ref="U1" name="Teyleten PN532 V2.0 USB NFC reader, on-board CH340E" kind="active" qty="1" use="tag reader and USB link to the Weigh Station"
           vmax="UNCONFIRMED" imax="UNCONFIRMED" datasheet="UNCONFIRMED"/>
   </parts>
   <power measured_ma=""/>

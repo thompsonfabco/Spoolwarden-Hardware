@@ -28,7 +28,7 @@ Build order (lowest parts first). The numbers are the callouts on the drawing; w
 - Device wires 22-25, RED: 22 GND in top − rail at number 23, 23 DISC in J4, 24 5V in top + rail at number 23, 25 LED− R in J26. Solder each wire from the top, then tie the bundle to the board edge.
 - Device wires 26-28, BUZZER: 26 GND in top − rail at number 7, 27 3V3 in I3, 28 BUZ in J8. Solder each wire from the top, then tie the bundle to the board edge.
 - Device wires 29-32, NFC: 29 GND in bottom − rail at number 28, 30 3V3 in bottom + rail at number 28, 31 SDA in E18, 32 SCL in C19. Solder each wire from the top, then tie the bundle to the board edge.
-- Leave the + rail link pads beside the left M3 hole open: the top + rail is 5V and the bottom + rail is 3V3. Joining them would short 5V to 3V3. Check with a meter: no short from 5V, 3V3 or SDA/SCL to GND, no short from 5V to 3V3. Then plug U1 in, USB-C toward the board edge as drawn, after checking it is a power-right module. Plug U2 in with its screw terminal toward the bottom edge.
+- Leave the + rail link pads beside the left M3 hole open: the top + rail is 5V and the bottom + rail is 3V3. Joining them would short 5V to 3V3. Check with a meter: no short from 5V, 3V3 or SDA/SCL to GND, no short from 5V to 3V3. Then plug U1 in, USB-C toward the board edge as drawn. Plug U2 in with its screw terminal toward the bottom edge.
 
 Parts fitted only when needed (marked DNP on the drawing): leave their holes free.
 

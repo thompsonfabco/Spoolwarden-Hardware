@@ -2,18 +2,18 @@
 
 ### Board
 
-New kit-built peripherals use the **ESP32-C3 Super Mini** on the same pinned platform as the reader: pioarduino
+New Spoolwarden-built peripherals use the **ESP32-C3 Super Mini** on the same pinned platform as the Tag Reader: pioarduino
 53.03.13 (Arduino core 3.1.3), native USB serial. Bought devices such as the scale and webcam are exempt.
 
 ### Bought devices
 
-- **Scale:** the intake station uses the DYMO M10, the DYMO Digital Postal Scale, 10-Pound (model 1772057, Amazon
+- **Scale:** the Weigh Station uses the DYMO M10, the DYMO Digital Postal Scale, 10-Pound (model 1772057, Amazon
   ASIN B0053HCWRE). Other DYMO USB postal scales share its USB vendor ID but are untested.
 
 Pin rules:
 
-- Use GPIO 5 and 6 for I2C SDA and SCL on every device, as the reader does.
-- Use GPIO 0 for the buzzer on every device, as the reader does.
+- Use GPIO 5 and 6 for I2C SDA and SCL on every device, as the Tag Reader does.
+- Use GPIO 0 for the buzzer on every device, as the Tag Reader does.
 - Avoid the strapping pins GPIO 2, 8 and 9. GPIO 8 also drives the board's LED and GPIO 9 the BOOT button.
 - Leave GPIO 18 and 19 alone. They are the USB pair.
 - Every firmware keeps its pins in one block of named constants at the top of one source file.
@@ -23,11 +23,11 @@ Pin rules:
 - Power comes from the host's USB 5 V. A device's measured total stays at or under 500 mA, the USB 2.0 limit.
 - Logic is 3.3 V. I2C parts run from 3V3.
 - A load a GPIO pin can't drive directly goes through an N-MOSFET with a 220 Ω gate resistor and a 100 kΩ gate
-  pull-down, so it stays off during reset. This is the panel's existing stage.
+  pull-down, so it stays off during reset. The Weigh Station display's LED stages are built this way.
 
 ### Audio
 
-A kit-built device with a speaker uses a MAX98357 I2S amplifier, a breakout board or the MAX98357A chip on a custom
+A Spoolwarden-built device with a speaker uses a MAX98357 I2S amplifier, a breakout board or the MAX98357A chip on a custom
 board, powered from 5 V, and one sealed 8 Ω
 speaker rated at 3 W or more. Speaker wires go only to the board's two outputs, because neither output is a ground.
 
@@ -41,12 +41,11 @@ Protoboard builds may solder the device wires straight to the board instead of f
   shows how to find pin 1 on a header and on a plug. The builder plugs each harness into its labelled header.
 
 The one exception to the JST-XH rule is the speaker, which goes into the amplifier breakout board's screw terminal;
-on a custom board that carries the amplifier chip, the speaker plugs into a 2-pin JST-XH header like any other part. This rule
-applies when a device is next built or rebuilt. Nothing is rewired for it alone.
+on a custom board that carries the amplifier chip, the speaker plugs into a 2-pin JST-XH header like any other part.
 
 ### Assembly and enclosures
 
-- A kit-built device is assembled on an ElectroCookie solderable breadboard prototype board (Amazon ASIN B07ZYNWJ1S,
+- A Spoolwarden-built device is assembled on an ElectroCookie solderable breadboard prototype board (Amazon ASIN B07ZYNWJ1S,
   sold in packs with a mini board). Its strips follow a standard breadboard, so a layout proven on a breadboard moves
   across hole for hole.
 - Its power rails: the two + rails (top and bottom edges) are joined by a separate, unmarked trace along the short
@@ -76,10 +75,10 @@ applies when a device is next built or rebuilt. Nothing is rewired for it alone.
   - USRJXY 3.5 x 2.05 in prototype board, black ([B0CT5T29YB](https://www.amazon.com/dp/B0CT5T29YB)); its listing gives
     the size but not the hole positions.
 
-  Check any board's two M3 holes against the table above before relying on it: 73.5 mm apart on the long centreline.
+  Check any board's two M3 holes against this section's table before relying on it: 73.5 mm apart on the long centreline.
 - Enclosures are designed around that board. They hold it on its two M3 holes with standoffs; the M2 holes are spare.
   The hole positions are also recorded in the device's catalogue file.
-- The main board and the parts off it (buttons and their LEDs, display, speaker) connect through the connectors above, so the
+- The main board and the parts off it (buttons and their LEDs, display, speaker) connect through the [connectors](#connectors), so the
   board can come out of its case without desoldering.
 
 ### Firmware identity and updates
@@ -87,22 +86,22 @@ applies when a device is next built or rebuilt. Nothing is rewired for it alone.
 - A USB device answers `?` with `HELLO <device> <version> <chip>`, for example `HELLO intake-panel 10 esp32c3`. It also
   says this at boot.
 - Versions are whole numbers, kept in the source, and bumped on every firmware change.
-- A USB device is updated by the station, over USB, from an image bundled in the release.
-- A Wi-Fi device is updated over the air with a signed image, as the reader is today.
-- Pure logic lives in `lib/<device>_core` with host tests, as the reader does.
+- A USB device is updated by the Weigh Station, over USB, from an image bundled in the release.
+- A Wi-Fi device is updated over the air with a signed image, as the Tag Reader is.
+- Pure logic lives in `lib/<device>_core` with host tests, as the Tag Reader does.
 
 ### Discovery
 
-The kit never guesses a port when it can identify one.
+Spoolwarden never guesses a port when it can identify one.
 
 - USB devices are matched by USB vendor ID first and identified by `HELLO`. Ports of other vendors are never opened
   while looking for a C3 device. Opening a port can reset an attached device such as a printer board.
 - Bought devices are matched by vendor ID or a stable `by-id` path, with a config override.
-- Wi-Fi devices reach the server by DNS name.
+- Wi-Fi devices reach the Hub by DNS name.
 
 ### Data and secrets
 
-Each peripheral has one XML catalogue file (see "Hardware catalogue"). Committed files and public firmware
+Each peripheral has one XML catalogue file, `catalogue.xml` in its directory under `devices/`. Committed files and public firmware
 images hold no secrets, network addresses, hostnames, serial numbers or personal names.
 
 ### Adding a peripheral

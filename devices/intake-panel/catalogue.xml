@@ -1,13 +1,13 @@
-<!-- Intake panel on the ESP32-C3 Super Mini. Build guide: guide.md. Circuit: kicad/intake-panel.kicad_sch, exported as
+<!-- Weigh Station display on the ESP32-C3 Super Mini. Build guide: guide.md. Circuit: kicad/intake-panel.kicad_sch, exported as
      images/schematic.svg and images/schematic.pdf; images/wiring.svg is an overview drawing.
-     Firmware paths are inside filament-kit. vmax is in volts and imax in amperes. imax_basis says what the imax
+     Firmware paths are inside Spoolwarden. vmax is in volts and imax in amperes. imax_basis says what the imax
      figure is. imax is only ever a datasheet limit: where the datasheet gives none, imax is UNCONFIRMED and i_typ
      holds a typical or operating current, with i_typ_basis saying what it is. -->
 <device id="intake-panel" schema="1">
   <board family="esp32-c3" model="ESP32-C3 Super Mini"/>
   <link type="usb-serial" vendor="303a" hello="intake-panel"/>
   <firmware source="station/panel/src/main.cpp" bundled="station/panel/firmware/VERSION" update="station-usb"/>
-  <!-- Measured on a board in hand. positions are x,y in mm from one corner, x along the 89 mm length.
+  <!-- Measured on a sample board. positions are x,y in mm from one corner, x along the 89 mm length.
        The two M3 holes sit on the long centerline, 26 mm in from each long edge; the case mounts on these.
        The four M2 holes form a rectangle centered on the board, 78.25 x 35.5 mm center to center. -->
   <mount part="BRD1" board_mm="89x52" holes="M3" count="2" spacing_mm="73.5" line="long centerline"
@@ -28,7 +28,7 @@
   </pins>
   <parts>
     <part ref="BRD1" name="ElectroCookie solderable breadboard prototype board, full size" kind="passive" qty="0-1"
-          use="main board of the protoboard build; the PCB builds use their own board instead" asin="B07ZYNWJ1S"/>
+          use="main board of the protoboard build; the custom boards replace it" asin="B07ZYNWJ1S"/>
     <part ref="U1" name="ESP32-C3 Super Mini" kind="active" qty="1" use="controller"
           vmax="3.6" imax="1.0" imax_pin="UNCONFIRMED" i_typ="0.04"
           imax_basis="ESP32-C3 chip: vmax is the absolute maximum on the input power pins; imax is the absolute
@@ -36,26 +36,27 @@
           per-pin limit is UNCONFIRMED and the 40 mA typical is in i_typ. The board's 3V3 regulator rating and 5 V pin path are UNCONFIRMED"
           i_typ_basis="typical source current per GPIO (IOH at PAD_DRIVER 3; IOL sink 28 mA typ), not a limit"
           datasheet="https://www.espressif.com/sites/default/files/documentation/esp32-c3_datasheet_en.pdf"/>
-    <part ref="Q1" name="BS170" kind="active" qty="1" use="yellow LED switch" vmax="60" imax="0.5"
+    <part ref="Q1" name="BS170" kind="active" qty="1" use="yellow LED switch (an AO3400A on the JLCPCB board)" vmax="60" imax="0.5"
           imax_basis="continuous drain current with full gate drive. At the C3's 3.3 V gate the curves show
           roughly 0.1 A or less (read from the curves, an estimate) and no RDS(on) is given below VGS 10 V, so each
           LED is limited to 50 mA (it draws 10 to 20 mA). URL provenance UNCONFIRMED: the server refused downloads; the copy read is
           onsemi MMBF170/D Rev 7"
           datasheet="https://www.onsemi.com/download/data-sheet/pdf/bs170-d.pdf"/>
-    <part ref="Q2" name="BS170" kind="active" qty="1" use="red LED switch" vmax="60" imax="0.5"
+    <part ref="Q2" name="BS170" kind="active" qty="1" use="red LED switch (an AO3400A on the JLCPCB board)" vmax="60" imax="0.5"
           imax_basis="as Q1"
           datasheet="https://www.onsemi.com/download/data-sheet/pdf/bs170-d.pdf"/>
     <part ref="RG1" name="220 ohm" kind="passive" qty="1" use="Q1 gate resistor"/>
     <part ref="RG2" name="220 ohm" kind="passive" qty="1" use="Q2 gate resistor"/>
     <part ref="RP1" name="100 kohm" kind="passive" qty="1" use="Q1 gate pull-down, LED dark during reset"/>
     <part ref="RP2" name="100 kohm" kind="passive" qty="1" use="Q2 gate pull-down, LED dark during reset"/>
-    <part ref="U2" name="AITRIP MAX98357 I2S amplifier module" kind="active" qty="1" use="speaker amplifier"
+    <part ref="U2" name="AITRIP MAX98357 I2S amplifier module" kind="active" qty="1"
+          use="speaker amplifier; the JLCPCB board carries the MAX98357A chip (LCSC C910544) as U2 instead of the module"
           asin="B0912CWB7Z" vmax="6" imax="1.6"
           imax_basis="MAX98357A chip absolute maximums: -0.3 to +6 V on VDD and the I2S pins, +/-1.6 A continuous
           on VDD, GND and OUT; operating VDD 2.5 to 5.5 V. The module has its own SD pull-up (default 9 dB gain, (L+R)/2 out); its pin labels are LRC BCLK DIN GAIN SD GND VIN"
           datasheet="https://cdn-shop.adafruit.com/product-files/3006/MAX98357A-MAX98357B.pdf"/>
     <part ref="LS1" name="Shutao double-cavity speaker, 8 ohm, 3 W" kind="passive" qty="1"
-          use="speech, on U2's screw terminal" asin="B0DL9SFH49"/>
+          use="speech, on U2's screw terminal (on J6 on the JLCPCB board)" asin="B0DL9SFH49"/>
     <part ref="U3" name="SSD1306 OLED module, 128x64, I2C 0x3C" kind="active" qty="1" use="display"
           vmax="4" imax="UNCONFIRMED" i_typ="0.015"
           imax_basis="SSD1306: vmax is the VDD absolute maximum. The datasheet gives no current limit"
@@ -81,13 +82,13 @@
           i_typ_basis="typical current while measuring (Table 2, 3.3 V)"
           datasheet="https://cdn-learn.adafruit.com/assets/assets/000/091/676/original/AHT20-datasheet-2020-4-16.pdf"/>
     <part ref="U7" name="Elechouse NFC Module V3 (PN532), I2C mode (0x24)" kind="active" qty="0-1"
-          use="tag reader, optional: on the panel I2C bus through J7, VCC to 3V3, IRQ and RSTO unconnected"
+          use="tag reader, optional: on the Weigh Station display's I2C bus through J7, VCC to 3V3, IRQ and RSTO unconnected"
           vmax="6.0" imax="0.14" i_typ="0.091"
           imax_basis="operating maximum, Table 1; Table 13 gives no supply-current limit (PN532/C1 short form data sheet Rev. 1.2; vmax is the Table 13 VBAT limit, 6.0 V). The module's path from VCC to VBAT and PVDD is UNCONFIRMED; fed from 3V3, VCC is under the VBAT 6.0 V limit, and under the PVDD 4 V limit if VCC also reaches PVDD"
           i_typ_basis="IVBAT continuous total current, 91 mA typical (short form data sheet Rev. 1.2, Table 1,
           40 ohm typical TX load); a data sheet figure, not a measurement"
           datasheet="https://cdn-shop.adafruit.com/datasheets/pn532ds.pdf"/>
-    <part ref="BZ1" name="3-pin buzzer module, low-level trigger (active-low), VCC I/O GND" kind="active" qty="1" use="beeps, VCC to 3V3, I/O low = on"
+    <part ref="BZ1" name="3-pin buzzer module, low-level trigger (active-low), VCC S GND" kind="active" qty="1" use="beeps, VCC to 3V3, S low = on"
           vmax="UNCONFIRMED" imax="UNCONFIRMED"
           imax_basis="no datasheet for the 3-wire active-low buzzer module (low-level trigger)"
           datasheet="UNCONFIRMED"/>
@@ -95,21 +96,28 @@
           kind="passive" qty="1" use="Hold; its LED draws 10 to 20 mA, at most 50 mA, through Q1"/>
     <part ref="SW2" name="illuminated push button, normally open, built-in 5 V LED with its own series resistor, red"
           kind="passive" qty="1" use="Discard; its LED draws 10 to 20 mA, at most 50 mA, through Q2"/>
-    <part ref="RI1" name="4.7 kohm" kind="passive" qty="0" use="SDA pull-up to 3V3, only if no I2C board has one"/>
-    <part ref="RI2" name="4.7 kohm" kind="passive" qty="0" use="SCL pull-up to 3V3, only if no I2C board has one"/>
-    <part ref="RSD" name="10 kohm" kind="passive" qty="0-1"
-          use="amplifier SD pull-up to 3V3, only if the module has none"/>
+    <part ref="RI1" name="4.7 kohm" kind="passive" qty="0-1" use="SDA pull-up to 3V3, only if no I2C board has one"/>
+    <part ref="RI2" name="4.7 kohm" kind="passive" qty="0-1" use="SCL pull-up to 3V3, only if no I2C board has one"/>
+    <part ref="RSD1" name="10 kohm" kind="passive" qty="0-1"
+          use="amplifier SD pull-up to 3V3, only if the module's SD reads near 0 V; through-hole board and protoboard only, never fitted on the JLCPCB board"/>
+    <part ref="C2" name="100 nF X7R" kind="passive" qty="1 on the JLCPCB board, else 0"
+          use="MAX98357A chip VDD bypass; required on the JLCPCB board only, fitted by JLCPCB"/>
+    <part ref="C3" name="10 uF X5R" kind="passive" qty="1 on the JLCPCB board, else 0"
+          use="MAX98357A chip VDD bypass; required on the JLCPCB board only, fitted by JLCPCB"/>
+    <part ref="RSD2" name="1 Mohm" kind="passive" qty="1 on the JLCPCB board, else 0"
+          use="MAX98357A chip SD_MODE pull-up to 5 V, left and right mixed; required on the JLCPCB board only, fitted by JLCPCB"/>
     <part ref="C1" name="470 uF electrolytic, 10 V or more" kind="passive" qty="0-1"
-          use="across the 5 V rail (+) and GND (-), only if 5 V sags on speech peaks; PCB builds only (the protoboard build leaves it off):
-          below U1 on the through-hole and JLCPCB boards, about 45 mm of track from U2's VIN on the through-hole board"/>
+          use="across the 5 V rail (+) and GND (-), only if 5 V sags on speech peaks; custom boards only (the protoboard build leaves it off)"/>
     <part ref="XU1" name="female pin header, 2.54 mm, 8-pin" kind="passive" qty="2"
           use="socket for U1, so its USB-C plug clears the M3 screw head"/>
-    <part ref="XU2" name="female pin header, 2.54 mm, 7-pin" kind="passive" qty="0-1"
-          use="socket for U2 on the through-hole boards and the protoboard build (kicad/intake-panel.kicad_pcb for a C3 power-right, kicad-power-left/intake-panel-power-left.kicad_pcb for a C3 power-left); the JLCPCB boards (kicad-smt/intake-panel-smt.kicad_pcb and kicad-smt-power-left/intake-panel-smt-power-left.kicad_pcb) carry the MAX98357A chip instead of the module"/>
-    <part ref="J1-J5" name="JST-XH 2.50 mm pitch header and plug, 4-pin x4 and 3-pin x1" kind="passive" qty="0-5"
-          use="off-board connectors on the PCB builds; the protoboard build solders the device wires straight to the board"/>
+    <part ref="XU2" name="female pin header, 2.54 mm, 7-pin" kind="passive" qty="1 on the through-hole board and protoboard, else 0"
+          use="socket for U2 on the through-hole board (kicad/intake-panel.kicad_pcb) and the protoboard build; the JLCPCB board (kicad-smt/intake-panel-smt.kicad_pcb) carries the MAX98357A chip instead of the module"/>
+    <part ref="J1-J5" name="JST-XH 2.50 mm pitch header and plug, 4-pin x4 and 3-pin x1" kind="passive" qty="5 on the through-hole and JLCPCB boards, else 0"
+          use="off-board connectors, required on both custom boards; the protoboard build solders the device wires straight to the board"/>
     <part ref="J7" name="JST-XH 2.50 mm pitch header and plug, 4-pin" kind="passive" qty="0-1"
-          use="off-board connector for the PN532 reader U7, only if U7 is fitted; PCB builds only (the protoboard build solders the wires)"/>
+          use="off-board connector for the PN532 reader U7, only if U7 is fitted; custom boards only (the protoboard build solders the wires)"/>
+    <part ref="J6" name="JST-XH 2.50 mm pitch header and plug, 2-pin" kind="passive" qty="1 on the JLCPCB board, else 0"
+          use="speaker LS1 on the JLCPCB board only, fitted by you; the other builds use the amplifier module's screw terminal"/>
     <part ref="F1-F2" name="wire ferrule to suit the speaker wire" kind="passive" qty="0-2"
           use="speaker leads into U2's screw terminal, on the through-hole board and the protoboard build; not the JLCPCB board"/>
   </parts>
@@ -119,7 +127,7 @@
     <connector ref="J3" type="JST-XH-4" order="GND SW 5V LED-" to="yellow button SW1: SW to GPIO 3, LED- to Q1 drain"/>
     <connector ref="J4" type="JST-XH-4" order="GND SW 5V LED-" to="red button SW2: SW to GPIO 4, LED- to Q2 drain"/>
     <connector ref="J5" type="JST-XH-3" order="GND 3V3 S" to="buzzer BZ1: S to GPIO 0"/>
-    <connector ref="J6" type="screw-terminal-2" order="+ -" to="speaker LS1: red to +, black to -"/>
+    <connector ref="J6" type="screw-terminal-2 or JST-XH-2" order="+ -" to="speaker LS1: red to +, black to -. Through-hole board and protoboard: the amplifier module's screw terminal. JLCPCB board: J6, a JST-XH 2-pin header on the board"/>
     <connector ref="J7" type="JST-XH-4" order="GND 3V3 SDA SCL" to="PN532 reader (U7), optional"/>
   </connectors>
   <power measured_ma=""/>

@@ -1,9 +1,9 @@
-<!-- Station scale: a bought DYMO USB postal scale, read by the station as a USB HID device. Build guide: guide.md.
-     No kit firmware and no pins. vmax is in volts and imax in amperes. UNCONFIRMED means no source was read for
+<!-- Weigh Station scale: a bought DYMO USB postal scale, read by the Weigh Station as a USB HID device. Build guide: guide.md.
+     No Spoolwarden firmware and no pins. vmax is in volts and imax in amperes. UNCONFIRMED means no source was read for
      that figure. -->
 <device id="scale" schema="1">
   <link type="usb-hid" vendor="0922" find="hidraw device whose HID_ID vendor is 0922"/>
-  <!-- The intake station is standardized on the DYMO M10. No bench test is recorded for it yet. -->
+  <!-- The Weigh Station is standardized on the DYMO M10. No bench test is recorded for it yet. -->
   <model name="DYMO M10" product="DYMO Digital Postal Scale, 10-Pound" number="1772057" asin="B0053HCWRE" status="standard"/>
   <parts>
     <part ref="SC1" name="DYMO M10 USB postal scale (model 1772057)" kind="active" qty="1" use="spool weight" asin="B0053HCWRE"

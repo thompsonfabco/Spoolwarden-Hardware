@@ -1,4 +1,4 @@
-# Demo panel guide
+# Demo display guide
 
 | Constant | C3 GPIO | Wire to |
 |---|---|---|
