@@ -76,8 +76,10 @@ The CPL gives Q1 and Q2 a rotation of 90 where the KiCad board has -90. The 180Â
 correction for JLCPCB's SOT-23 orientation, and the [placement preview check](guide.md#order-the-jlcpcb-board)
 settles it.
 
-The rotation in the CPL file for U2 is KiCad's, and JLCPCB's convention for this package is UNCONFIRMED: correct it in
-the preview if the chip's pin 1 dot shows elsewhere.
+The CPL gives U2 a rotation of 90 where the KiCad board has 180. The -90Â° offset corrects for JLCPCB's orientation of
+this TQFN package: with KiCad's 180 the placement preview showed the chip's pin 1 dot a quarter turn from the
+silkscreen's pin 1 mark. No board has been assembled with the corrected file, so the
+[placement preview check](guide.md#order-the-jlcpcb-board) still settles it.
 
 JLCPCB's design check may flag via-in-pad on U2. The four vias in its exposed pad are thermal vias and belong there:
 they are open on top, under the chip, and covered by solder mask on the bottom, and the paste stencil keeps 0.05 mm
