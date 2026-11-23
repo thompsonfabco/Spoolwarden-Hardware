@@ -17,11 +17,12 @@ built into each button; the names stay as the firmware has them.
 schematic with surface-mount footprints and an LCSC part number on each board part.
 
 Both wire the same pins together, except the amplifier: the through-hole board plugs in the MAX98357 module (U2), and
-the JLCPCB board carries the MAX98357A chip as U2, with its own parts RSD2, C2 and C3 and a speaker header J6.
+the JLCPCB board carries the MAX98357A chip as U2, with its own parts RSD2, C2, C3, FB1 and FB2 and a speaker header J6,
+and it has no RSD1, RI1 or RI2.
 `python tools/netlist_parity.py` with the two schematics and
 `--exceptions devices/intake-panel/kicad-smt/parity-exceptions.txt` checks that: the exceptions file lists every net of
 the amplifier block on each board in full, and every other net must match exactly. On the JLCPCB board the resistors
-are 0603, Q1 and Q2 are AO3400A in SOT-23 and C1 is a 6.3 mm surface-mount electrolytic. The JST-XH headers and the
+are 0603, Q1 and Q2 are AO3400A in SOT-23 and C1 is a 6.3 mm surface-mount electrolytic, fitted by JLCPCB. The JST-XH headers and the
 female headers for U1 stay through-hole on both, so the two boards take the same plugs and the same ESP32-C3. The end
 user fits the JST-XH headers and the female headers on either board: JLCPCB fits surface-mount parts only, and
 fitting these yourself is cheaper than paying JLCPCB to solder them.
@@ -60,8 +61,10 @@ holds the top paste layer for the stencil.
   left of the chip block. The chip block and J6 take about 56 mm² and 58 mm² of courtyard, against the module's
   19 x 17.8 mm (338 mm²). Its I2S lines reach U1 as the module's do on the through-hole board, and its VDD takes 5 V
   from the board's 5 V track through a via.
-- **C1**, the optional 470 µF capacitor, has its pads right of U1's far end, below the amplifier group, by the "C1"
-  mark, on both custom boards (the protoboard build has no place for it). Its + pad reaches U2's VIN over about 38.6 mm of 0.8 mm track on the through-hole board, and C2,
+- **C1**, the 470 µF capacitor, has its pads right of U1's far end, below the amplifier group, by the "C1"
+  mark, on both custom boards (the protoboard build has no place for it). It is optional on the through-hole board and
+  always fitted by JLCPCB on the JLCPCB board, where its + pad is the left one and its polarity mark goes on the right, GND, pad.
+  Its + pad reaches U2's VIN over about 38.6 mm of 0.8 mm track on the through-hole board, and C2,
   beside the chip's VDD pins, over about 24.6 mm on the JLCPCB board, so it steadies the 5 V rail as a whole rather
   than sitting at the amplifier.
 - **Off the board**: the OLED, the air sensor, the buzzer, the two buttons and the PN532 reader mount on the case,
@@ -117,7 +120,12 @@ The U7 PN532 pin orders in the [guide's table](guide.md#module-pin-orders) were 
 
 The PN532 is the largest 3V3 load: its short form data sheet (Rev. 1.2, Table 1) gives a continuous total current of
 91 mA typical and 140 mA at most. An SSD1306 OLED module draws roughly 10 to 20 mA from 3V3, an estimate
-(UNCONFIRMED) because the chip's datasheet gives no module figure. The Super Mini's 3V3 regulator rating and the path
+(UNCONFIRMED) because the chip's datasheet gives no module figure.
+
+On the JLCPCB board C1 (470 µF) and C3 (10 µF) are always on the 5 V rail, so plugging into a USB port draws an inrush
+current. USB 2.0 limits the capacitance a device may present at attach (10 µF, from section 7.2.4.1 of the USB 2.0
+specification, recalled and not checked against the text), so hot-plugging into the Weigh Station's port could brown it out: UNVERIFIED, not tested. The
+bench checklist measures running current only. The Super Mini's 3V3 regulator rating and the path
 from USB to its 5V pin are not in the sources found (UNCONFIRMED), so the current and rail check on the bench covers
 both.
 
@@ -161,8 +169,16 @@ labels LRC BCLK DIN GAIN SD GND VIN, and the back silkscreen says "Default 9db G
 its own SD pull-up. It gives 5.5 V as both the minimum and maximum supply. The chip's datasheet gives 2.5 to 5.5 V
 operating and 6 V absolute maximum, and the display uses 5 V.
 
+The I2C pull-ups: the JLCPCB board has none (no RI1, RI2 and no pad for them), and whether the OLED, air sensor and
+PN532 modules carry their own is UNVERIFIED. The [guide](guide.md#i2c-pull-ups) has the check and the remedy: two
+2.2 kΩ resistors, one from SDA and one from SCL to 3V3, serve the whole bus. The firmware runs the bus at 400 kHz
+(station/panel/src/main.cpp, Wire.setClock(400000)); with an estimated 60 to 100 pF of bus capacitance, 4.7 kΩ only just
+meets the 300 ns rise-time limit (about 75 pF at most) and 2.2 kΩ covers about 160 pF. The firmware does not turn the C3's
+weak internal pull-ups off, so they may be helping (UNVERIFIED), and a bus that answers is not proof the pull-ups are enough.
+
 The SD pull-up is confirmed by the module's silkscreen; the [SD check](guide.md#amplifier) confirms it on the bench.
-The chip pulls SD down internally through 100 kΩ. With RSD1 (10 kΩ) tied to 3V3, SD sits near 3.0 V, in the left-channel range.
+The chip pulls SD down internally through 100 kΩ. On the through-hole board and protoboard, RSD1 (10 kΩ) tied to 3V3
+puts SD near 3.0 V, in the left-channel range. The JLCPCB board has no RSD1: RSD2 sets SD there, as below.
 
 LRC and BCLK labels (UNCONFIRMED on this module): one user report found the LRC and BCLK labels swapped on another
 maker's board. If the swap fixes a silent module, note it in the bench results.
@@ -171,16 +187,21 @@ maker's board. If the swap fixes a silent module, note it in the bench results.
 
 The JLCPCB board carries the MAX98357A chip in place of the module: MAX98357AETE+T, TQFN-16 3 x 3 mm, LCSC C910544 (a
 JLCPCB extended part). With its parts and J6 it takes well under half the module's area. It is kept because it is
-smaller, and it costs less in cash at every size shown below except exactly 3 boards. The chip figures are the chip at
-$1.33 each, C2, C3 and RSD2 (20-piece minimums, about $1.70) and one $3 extended-part fee per order; the module is
-$7.99 per 3-pack. JLCPCB may also bill a minimum placement quantity for a part, so check the quote.
+smaller. In cash, with the ferrite beads and C1 counted, it costs more than the module at 2 and 3 boards and less at 4
+and 5. All figures are estimates. Prices are JLCPCB parts-list prices for 20-piece minimums: chip $1.33 each; C2, C3 and
+RSD2 about $1.70 together; two ferrite beads (C14709, $0.0139 each x 20) $0.28; C1 (C335982, $0.0311 each x 20) $0.62; and
+one $3.00 extended-part fee each for U2 and C1. The module is $7.99 per 3-pack and its column leaves out the optional
+C1. JLCPCB may also bill a minimum placement quantity for a part, so check the quote. A 50-piece minimum for the beads
+would cost $0.71 in place of $0.28.
 
-| Boards | Chip, cash | Module, cash |
+| Boards | Chip: 1.33 x boards, then 1.70 + 3.00 + 0.28 + 0.62 + 3.00 = 8.60 | Module, cash |
 |---|---|---|
-| 2 | about $7.36 | $7.99 (one pack) |
-| 3 | about $8.69 | $7.99 |
-| 4 | about $10.02 | $15.98 (two packs) |
-| 5 | about $11.35 | $15.98 |
+| 2 | 2.66 + 8.60 = about $11.26 | $7.99 (one pack) |
+| 3 | 3.99 + 8.60 = about $12.59 | $7.99 |
+| 4 | 5.32 + 8.60 = about $13.92 | $15.98 (two packs) |
+| 5 | 6.65 + 8.60 = about $15.25 | $15.98 |
+
+Without C1 and its fee the chip column reads $7.64, $8.97, $10.30 and $11.63, but the JLCPCB board always carries C1.
 
 The schematic for the JLCPCB board names the chip U2 with the circuit from the chip's datasheet (Maxim 19-6779 Rev 7,
 the [catalogue's](catalogue.xml) U2 datasheet), set as the module is set:
@@ -193,9 +214,15 @@ the [catalogue's](catalogue.xml) U2 datasheet), set as the module is set:
   datasheet), inside the mixed band of the [trip-point table](guide.md#amplifier-module-through-hole-board-and-protoboard).
 - **GAIN_SLOT** (pin 2) unconnected: 9 dB, as on the module.
 - **DIN, BCLK, LRCLK** (pins 1, 16, 14) to GPIO 21, 10 and 20, the module's I2S wiring.
-- **OUTP and OUTN** (pins 9 and 10) to J6 pins 1 (+) and 2 (-), with no output filter: the outputs are filterless, and
-  the datasheet's EMI figure is taken with 12 in (30 cm) of speaker cable and no output filtering, longer than the
-  speaker's lead, so the board has no ferrite beads.
+- **OUTP and OUTN** (pins 9 and 10) through FB1 and FB2 to J6 pins 1 (+) and 2 (-). The beads are on the board and
+  fitted by JLCPCB, and the speaker connects only through them: U2's outputs reach J6 by no other path, so the order
+  must include a part for each. They are there as EMI hardening, not because the chip needs a filter: the outputs are filterless,
+  and the datasheet's EMI figure is taken with 12 in (30 cm) of speaker cable and no output filtering, longer than the
+  speaker's lead. A builder who does not want the beads can order a 0 Ω 0603 resistor in their place: it fits the same pads, so the change
+  is the BOM and CPL lines for FB1 and FB2 (same 0603 footprint) and no copper change.
+  FB1 and FB2 are Murata BLM18PG121SN1D (120 Ω at 100 MHz, 2 A, 50 mΩ DC resistance, 0603, LCSC C14709, a JLCPCB basic
+  part), the one basic bead checked that has at least 2 A and under 0.1 Ω (other basic beads were not checked); the 2 A and 50 mΩ figures come from the LCSC
+  listing and are UNVERIFIED against the datasheet table. The board has no output capacitors, because the outputs switch at high speed and the chip needs none.
 - **GND** (pins 3, 11 and 15) and the exposed pad to GND; the datasheet says the exposed pad is not connected inside
   the chip and goes to a ground plane for heat.
 
@@ -208,7 +235,7 @@ the exposed pad is a cross of two 1.13 x 0.33 mm windows, about 42% of the pad, 
 The [catalogue](catalogue.xml) is checked against the through-hole schematic, so its active parts are that board's:
 U2 is the module, Q1 and Q2 are the BS170 and J6 is listed as the speaker connector. A catalogue part has one ref and
 no per-board variant, so the MAX98357A chip (also U2) and the AO3400A (also Q1 and Q2) are not listed; the chip's limits
-are below and the AO3400A's are above. The passive parts only the JLCPCB board has (C2, C3, RSD2 and the JST-XH J6) are
+are below and the AO3400A's are above. The passive parts only the JLCPCB board has (C2, C3, RSD2, FB1, FB2 and the JST-XH J6) are
 listed with their boards. All of them are in the JLCPCB schematic, the [bill of materials](bom.md) and
 [kicad-smt/parity-exceptions.txt](kicad-smt/parity-exceptions.txt). C2 is rated 50 V and C3 25 V, both well above the
 5 V rail; RSD2 dissipates about 25 µW at 5 V, against 0.1 W for an 0603 resistor.

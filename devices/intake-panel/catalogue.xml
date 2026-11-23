@@ -96,18 +96,20 @@
           kind="passive" qty="1" use="Hold; its LED draws 10 to 20 mA, at most 50 mA, through Q1"/>
     <part ref="SW2" name="illuminated push button, normally open, built-in 5 V LED with its own series resistor, red"
           kind="passive" qty="1" use="Discard; its LED draws 10 to 20 mA, at most 50 mA, through Q2"/>
-    <part ref="RI1" name="4.7 kohm" kind="passive" qty="0-1" use="SDA pull-up to 3V3, only if no I2C board has one"/>
-    <part ref="RI2" name="4.7 kohm" kind="passive" qty="0-1" use="SCL pull-up to 3V3, only if no I2C board has one"/>
+    <part ref="RI1" name="4.7 kohm" kind="passive" qty="0-1" use="SDA pull-up to 3V3, only if no I2C board has one; through-hole board only; the JLCPCB board has none, and whether its modules carry pull-ups is UNVERIFIED (guide: I2C pull-ups)"/>
+    <part ref="RI2" name="4.7 kohm" kind="passive" qty="0-1" use="SCL pull-up to 3V3, only if no I2C board has one; through-hole board only; the JLCPCB board has none, and whether its modules carry pull-ups is UNVERIFIED (guide: I2C pull-ups)"/>
     <part ref="RSD1" name="10 kohm" kind="passive" qty="0-1"
-          use="amplifier SD pull-up to 3V3, only if the module's SD reads near 0 V; through-hole board and protoboard only, never fitted on the JLCPCB board"/>
+          use="amplifier SD pull-up to 3V3, only if the module's SD reads near 0 V; through-hole board and protoboard only; there is no RSD1 on the JLCPCB board"/>
     <part ref="C2" name="100 nF X7R" kind="passive" qty="1 on the JLCPCB board, else 0"
           use="MAX98357A chip VDD bypass; required on the JLCPCB board only, fitted by JLCPCB"/>
     <part ref="C3" name="10 uF X5R" kind="passive" qty="1 on the JLCPCB board, else 0"
           use="MAX98357A chip VDD bypass; required on the JLCPCB board only, fitted by JLCPCB"/>
     <part ref="RSD2" name="1 Mohm" kind="passive" qty="1 on the JLCPCB board, else 0"
           use="MAX98357A chip SD_MODE pull-up to 5 V, left and right mixed; required on the JLCPCB board only, fitted by JLCPCB"/>
-    <part ref="C1" name="470 uF electrolytic, 10 V or more" kind="passive" qty="0-1"
-          use="across the 5 V rail (+) and GND (-), only if 5 V sags on speech peaks; custom boards only (the protoboard build leaves it off)"/>
+    <part ref="C1" name="470 uF electrolytic, 10 V or more" kind="passive" qty="1 on the JLCPCB board, 0-1 on the through-hole board, else 0"
+          use="across the 5 V rail (+) and GND (-); through-hole board: only if 5 V sags on speech peaks; JLCPCB board: always, fitted by JLCPCB; the protoboard build leaves it off"/>
+    <part ref="FB1-FB2" name="ferrite bead, 120 ohm at 100 MHz, 2 A, 0603" kind="passive" qty="2 on the JLCPCB board, else 0"
+          use="in series with the speaker outputs: the speaker connects to U2 only through them, so they are required on this board; EMI hardening, the chip needs no output filter; JLCPCB board only, fitted by JLCPCB"/>
     <part ref="XU1" name="female pin header, 2.54 mm, 8-pin" kind="passive" qty="2"
           use="socket for U1, so its USB-C plug clears the M3 screw head"/>
     <part ref="XU2" name="female pin header, 2.54 mm, 7-pin" kind="passive" qty="1 on the through-hole board and protoboard, else 0"

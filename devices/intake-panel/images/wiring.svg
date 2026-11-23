@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1215" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">
-  <rect width="1000" height="1215" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1250" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">
+  <rect width="1000" height="1250" fill="#ffffff"/>
   <defs>
     <g id="gnd" stroke="#222" stroke-width="2"><line x1="-10" y1="0" x2="10" y2="0"/><line x1="-6" y1="5" x2="6" y2="5"/><line x1="-2" y1="10" x2="2" y2="10"/></g>
     <g id="v5" stroke="#d22" stroke-width="2"><line x1="-9" y1="0" x2="9" y2="0"/></g>
@@ -168,10 +168,10 @@
     <text x="30" y="590">Module view: header at the bottom, pins 1-7 left to right,</text>
     <text x="30" y="602">screw terminal at the top (− left, + right).</text>
     <text x="30" y="616">GAIN open = 9 dB. No sound? On the module, LRC / BCLK labels may be swapped.</text>
-    <text x="30" y="629">SD, module builds: leave open; if it reads ~0 V, fit RSD1 (10 kΩ) from SD to 3V3.</text>
-    <text x="30" y="642">SD, JLCPCB chip: RSD2 sets it (~0.45 V); near 0 V, rework RSD2 or U2; never fit RSD1.</text>
-    <text x="30" y="655">If 5V sags: C1, 470 µF, 10 V or more, on the 5V rail (board builds only, not protoboard).</text>
-    <text x="30" y="668">Speaker: the module's screw terminal; on the JLCPCB board, J6.</text>
+    <text x="30" y="629">SD, module builds (through-hole, protoboard): leave open; if it reads ~0 V, fit RSD1 (10 kΩ) to 3V3.</text>
+    <text x="30" y="642">SD, JLCPCB chip: RSD2 sets it (~0.45 V); near 0 V, rework RSD2 or U2. No RSD1 on that board.</text>
+    <text x="30" y="655">C1, 470 µF: JLCPCB board fitted by JLCPCB; through-hole board only if 5V sags; protoboard none.</text>
+    <text x="30" y="668">Speaker: the module's screw terminal; on the JLCPCB board, J6, through FB1 and FB2 (fitted by JLCPCB).</text>
   </g>
 
   <!-- ===== row A: HOLD LED (LAMP_HOLD, GPIO 1), LED in SW1 via J3 ===== -->
@@ -299,8 +299,10 @@
     <text x="30" y="1106"><tspan font-weight="600">LEDs:</tspan> each button LED is 5 V with its series resistor built in: 10 to 20 mA, at most 50 mA.</text>
     <text x="30" y="1124">The BS170 conducts only weakly at a 3.3 V gate: a dim LED, or over 0.3 V from drain to source, needs a logic-level MOSFET. A 2N7000 is not one.</text>
     <text x="30" y="1142"><tspan font-weight="600">Speaker:</tspan> module screw terminal (ferrules or twisted untinned wire), or J6 on the JLCPCB board; no capacitor.</text>
-    <text x="30" y="1160"><tspan font-weight="600">Buzzer:</tspan> VCC to 3V3, not 5V. <tspan font-weight="600">I2C pull-ups:</tspan> keep the sensor board's; board builds may add RI1 and RI2 (4.7 kΩ to 3V3), the protoboard has none.</text>
-    <text x="30" y="1178"><tspan font-weight="600">Never use</tspan> GPIO 2, 8, 9 (strapping) or 18, 19 (USB). GPIO map: 3 / 4 buttons (yellow / red), 1 / 7 LEDs,</text>
-    <text x="30" y="1196">0 buzzer, 5 SDA, 6 SCL, 10 BCLK, 20 LRC, 21 DIN.</text>
+    <text x="30" y="1160"><tspan font-weight="600">Buzzer:</tspan> VCC to 3V3, not 5V.</text>
+    <text x="30" y="1178"><tspan font-weight="600">I2C pull-ups, JLCPCB board:</tspan> none on the board (no RI1, RI2); the modules' own are UNVERIFIED: check before wiring, else solder 2.2 kΩ</text>
+    <text x="30" y="1196">from SDA and from SCL to 3V3 once on the bus. <tspan font-weight="600">Through-hole board:</tspan> keep the sensor board's, else RI1, RI2. <tspan font-weight="600">Protoboard:</tspan> keep the sensor board's; no RI1, RI2.</text>
+    <text x="30" y="1214"><tspan font-weight="600">Never use</tspan> GPIO 2, 8, 9 (strapping) or 18, 19 (USB). GPIO map: 3 / 4 buttons (yellow / red), 1 / 7 LEDs,</text>
+    <text x="30" y="1232">0 buzzer, 5 SDA, 6 SCL, 10 BCLK, 20 LRC, 21 DIN.</text>
   </g>
 </svg>

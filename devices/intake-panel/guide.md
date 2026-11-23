@@ -8,10 +8,12 @@ covers firmware 11 and later.
 The display's behaviour, its serial protocol, the speech format and the firmware update notes are in Spoolwarden's
 [station/PANEL.md](https://github.com/thompsonfabco/filament-kit/blob/main/station/PANEL.md). This guide covers the
 parts, wiring, assembly, first flash and bench checks. The checked data for this device is in
-[catalogue.xml](catalogue.xml), and the parts to buy, with Amazon listing links, are in [bom.md](bom.md). The full
-circuit is the KiCad schematic in [kicad/](kicad/), exported as [images/schematic.svg](images/schematic.svg) and
-[images/schematic.pdf](images/schematic.pdf). [images/wiring.svg](images/wiring.svg) is an overview drawing, not the
-full circuit.
+[catalogue.xml](catalogue.xml), and the parts to buy, with Amazon listing links, are in [bom.md](bom.md). The
+through-hole board's circuit is the KiCad schematic in [kicad/](kicad/), exported as
+[images/schematic.svg](images/schematic.svg) and [images/schematic.pdf](images/schematic.pdf): those drawings show the
+through-hole board, not the JLCPCB board. The JLCPCB board's circuit is
+[kicad-smt/intake-panel-smt.kicad_sch](kicad-smt/intake-panel-smt.kicad_sch). [images/wiring.svg](images/wiring.svg) is
+an overview drawing, not a full circuit.
 
 ![Weigh Station display wiring overview](images/wiring.svg)
 
@@ -30,7 +32,7 @@ top and read the labels printed on the module: 5V, G and 3V3 must be the top thr
 | Build | What you order | Amplifier and speaker |
 |---|---|---|
 | Through-hole board | The bare board, from any maker that takes Gerbers; you solder every part | Amplifier module U2 in socket XU2; the speaker goes into the module's screw terminal |
-| JLCPCB board | The board with assembly: JLCPCB fits the surface-mount parts, you fit the headers | MAX98357A chip U2 with C2, C3 and RSD2, fitted by JLCPCB; the speaker plugs into J6 |
+| JLCPCB board | The board with assembly: JLCPCB fits the surface-mount parts, you fit the headers | MAX98357A chip U2 with C2, C3, RSD2, FB1 and FB2, fitted by JLCPCB; the speaker plugs into J6 |
 | Protoboard | One ElectroCookie full-size board (BRD1), no custom board; device wires are soldered in, with no plugs | Amplifier module U2 in socket XU2; the speaker goes into the module's screw terminal |
 
 The board's silkscreen reads "C3 POWER-RIGHT", with 5V, GND and 3V3 marked beside the power-row holes of U1's socket.
@@ -55,11 +57,12 @@ The board's silkscreen reads "C3 POWER-RIGHT", with 5V, GND and 3V3 marked besid
 | U2 | MAX98357 amplifier: module, or the MAX98357A chip | module | chip, fitted by JLCPCB | module |
 | XU2 | 7-pin female header: socket for the U2 module | 1 | none | 1 |
 | C2, C3, RSD2 | Supply bypass and SD_MODE pull-up for the U2 chip | none | required, fitted by JLCPCB | none |
-| RSD1 | SD pull-up to 3V3 | 0 or 1: only if SD reads near 0 V | never fitted | 0 or 1: only if SD reads near 0 V |
+| RSD1 | SD pull-up to 3V3 | 0 or 1: only if SD reads near 0 V | none: not on this board | 0 or 1: only if SD reads near 0 V |
+| FB1, FB2 | Ferrite beads in series with the speaker outputs: the speaker connects to U2 only through them, so they stay in the JLCPCB order | none | 2, fitted by JLCPCB | none |
 | Q1, Q2 | LED switches | BS170 | AO3400A, fitted by JLCPCB | BS170 |
 | RG1, RG2, RP1, RP2 | Gate resistors (2) and gate pull-downs (2), so the LEDs stay dark during reset | 4 | fitted by JLCPCB | 4 |
-| RI1, RI2 | I2C pull-ups, only if no I2C board has them | 0 or 2 | 0 or 2 | none |
-| C1 | 470 µF on the 5 V rail, only if 5 V sags on speech peaks | 0 or 1 | 0 or 1 | none |
+| RI1, RI2 | I2C pull-ups, only if no I2C board has them | 0 or 2 | none: not on this board; whether the modules carry their own is UNVERIFIED, so [check them before wiring](#i2c-pull-ups) | none: keep the sensor board's |
+| C1 | 470 µF on the 5 V rail | 0 or 1: only if 5 V sags on speech peaks | 1, fitted by JLCPCB | none |
 | J1-J5 | JST-XH headers and plugs: 4-pin x4 (J1-J4), 3-pin x1 (J5) | 5 | 5 | none |
 | J6 | JST-XH 2-pin header and plug: the speaker | none | 1, required | none |
 | J7 | JST-XH 4-pin header and plug, for U7 | 0 or 1: only with U7 | 0 or 1: only with U7 | none |
@@ -130,25 +133,35 @@ J3 and J4 carry the same signals, as do J1, J2 and J7. If the buttons end up swa
 ## Order the JLCPCB board
 
 1. On jlcpcb.com, upload [board/gerbers-smt-power-right.zip](board/gerbers-smt-power-right.zip): 2 layers, 1.6 mm. JLCPCB
-   reads the size from the Gerbers.
+   reads the size from the Gerbers. Order revision C: the silkscreen reads "JLCPCB rev C".
 2. Turn on assembly, top side. Every part in the BOM is surface-mount, so the economic assembly service is enough.
 3. Upload [board/jlcpcb-bom-smt-power-right.csv](board/jlcpcb-bom-smt-power-right.csv) and
    [board/jlcpcb-cpl-smt-power-right.csv](board/jlcpcb-cpl-smt-power-right.csv).
 4. Check each part in the placement preview against the silkscreen:
    - Q1 and Q2: the single drain pin points down, toward J3 and J4, and the gate and source pins point up.
+   - C1, the electrolytic: its polarity mark (the stripe or minus sign on the part) goes on the GND side, the right pad
+     with the board's USB end at the left and the header edge at the bottom, away from the silkscreen's + mark. A
+     reversed electrolytic on 5 V can fail. The CPL turns C1 by 180°; that rotation is UNCONFIRMED against JLCPCB's
+     preview, so correct it if the mark is on the + side.
+   - FB1 and FB2 are symmetric: no check.
    - U2, the MAX98357A: its pin 1 corner sits at the silkscreen's pin 1 mark. With the board's USB end at the left and
      the header edge at the bottom, that is the chip's lower right corner. Correct the rotation if the chip's pin 1 dot
      shows elsewhere: a chip turned the wrong way has every pin on the wrong net.
 5. If JLCPCB's design check flags via-in-pad on U2, accept it: the four vias in its exposed pad are thermal vias, and
    the board needs no via filling.
 
+The board is powered from 5 V USB, and the [standard's](../../standard.md#power) 500 mA budget applies. C1 (470 µF) is
+always fitted and charges when power is applied, so the USB source has to handle that inrush on top of the amplifier
+load; the bench checklist measures the running current, and nothing here has measured the inrush.
+
 The positions are each part's centre. JLCPCB fits only the parts in the BOM file. What it leaves to you, and the LCSC
 number of each part, are in [bom.md](bom.md#jlcpcb-assembly-board).
 
 ## Build the board
 
-For the JLCPCB board, U2, C2, C3, RSD2, Q1, Q2, RG1, RG2, RP1 and RP2 come fitted: start at step 3. Steps 1 and 2 are
-for the through-hole board. RI1, RI2, C1 and RSD1 are not fitted: steps 8 and 12 say when to fit them.
+For the JLCPCB board, C1, C2, C3, FB1, FB2, Q1, Q2, RG1, RG2, RP1, RP2, RSD2 and U2 come fitted: start at step 3. Steps
+1 and 2 are for the through-hole board. On the through-hole board, RI1, RI2, C1 and RSD1 are not fitted: steps 8 and 12
+say when to fit them.
 
 Keep parts and wires clear of the area around each M3 mounting hole, where the standoff and screw head go.
 
@@ -165,28 +178,34 @@ Keep parts and wires clear of the area around each M3 mounting hole, where the s
    and J4 it puts 5 V on the button's switch wire and GND on the LED's - wire, and pressing a lit button then shorts
    5 V to GND through the MOSFET.
 5. Before fitting anything else, check with a meter that 3V3, 5V and GND are not shorted to each other (on J5: pin 1
-   GND, pin 2 3V3; on J3: pin 3 5V).
+   GND, pin 2 3V3; on J3: pin 3 5V). On the JLCPCB board C1 (470 µF) is always on the 5 V rail, so with the meter in
+   resistance or continuity mode the 5 V to GND reading starts near 0 Ω and climbs as the capacitor charges: that is
+   not a short. A short is a steady near-zero reading that does not climb.
 6. Check the silkscreen reads "C3 POWER-RIGHT" like your module, then plug in U1 with its USB-C socket at the board edge,
    by the "USB" arrows, and its 5V pin over the socket's 5V label. On the through-hole board plug in U2 with its terminal
    toward the left edge.
 7. With no harness plugged in, run [First flash](#first-flash).
 8. With the board still powered and no harness plugged in, run the amplifier's [SD check](#amplifier). On the
-   through-hole board, fit RSD1 (10 kΩ) if SD reads near 0 V. Never fit RSD1 on the JLCPCB board: RSD2 sets SD.
+   through-hole board, fit RSD1 (10 kΩ) if SD reads near 0 V. The JLCPCB board has no RSD1: RSD2 sets SD.
 9. Measure each button's LED alone, before its harness is plugged in: [LED stages](#led-stages), step 1. On the powered
    board, pin 3 of J3 and J4 is 5 V and pin 1 is G.
-10. Crimp the harnesses ([Connectors](#connectors), with the pin orders in [Module pin orders](#module-pin-orders)),
-    connect the speaker ([Speaker](#speaker)) and plug each harness into its labelled header.
+10. Before you wire the OLED, air sensor and PN532 modules, do the [I2C pull-up check](#i2c-pull-ups): on the JLCPCB
+    board the bus has no pull-ups of its own. Then crimp the harnesses ([Connectors](#connectors), with the pin orders
+    in [Module pin orders](#module-pin-orders)), connect the speaker ([Speaker](#speaker)) and plug each harness into
+    its labelled header.
 11. Put the board in the case and mount the parts: [Mounting](#mounting).
 12. Work through the [bench checklist](#bench-checklist). Fit only the parts a check calls for:
     - Through-hole board: RI1 and RI2 (4.7 kΩ) if neither the OLED nor the air sensor board has I2C pull-ups; C1
       (470 µF, + to the + mark) if 5 V sags on speech peaks.
-    - JLCPCB board: RI1 and RI2 (0603) and C1 (6.3 mm surface-mount electrolytic) on the same conditions.
+    - JLCPCB board: nothing to fit for C1, which is already on it, and it has no RI1 or RI2. If the OLED or air sensor
+      is not found on the I2C bus, redo the [I2C pull-up check](#i2c-pull-ups) and fit the two 2.2 kΩ pull-up
+      resistors it describes if no module has them.
 
 ## Build the protoboard version
 
 Build the Weigh Station display on one ElectroCookie full-size board. There are no plugs: each off-board device's wires
 (OLED, air sensor, buttons, buzzer and the optional PN532 reader) are soldered straight into numbered holes. RI1, RI2
-and C1 are not on this build. The board's measurements are in the
+and C1 are not on this build, so keep the sensor board's I2C pull-ups ([I2C pull-ups](#i2c-pull-ups)). The board's measurements are in the
 [standard](../../standard.md#assembly-and-enclosures).
 
 ![Protoboard, top view](protoboard/power-right-top.svg)
@@ -287,12 +306,12 @@ If there is no sound and SD is not in shutdown, swap the two wires on GPIO 10 an
 
 #### Amplifier chip, JLCPCB board
 
-U2 is the MAX98357A chip, with C2, C3 and RSD2, all fitted by JLCPCB; J6, the speaker header, you fit. Only the speaker
-is wired. GAIN is open (9 dB) and RSD2 sets SD_MODE. SD check:
+U2 is the MAX98357A chip, with C2, C3, RSD2, FB1 and FB2, all fitted by JLCPCB; J6, the speaker header, you fit. The
+speaker connects to U2 through FB1 and FB2, so they must be fitted. Only the speaker is wired. GAIN is open (9 dB) and RSD2 sets SD_MODE. SD check:
 
 1. Power the display and measure U2's SD pin (pin 4) to G.
 2. It should read about 0.45 V (0.40 to 0.52 V), the left-and-right-mixed band of the [SD trip-point table](#amplifier-module-through-hole-board-and-protoboard).
-3. A reading near 0 V means RSD2 or U2 is open or badly soldered: inspect and rework them. Don't fit RSD1.
+3. A reading near 0 V means RSD2 or U2 is open or badly soldered: inspect and rework them.
 
 ### Speaker
 
@@ -308,14 +327,37 @@ Neither amplifier output is a ground: never connect either speaker wire to G or 
 ### OLED, air sensor and buzzer
 
 - **OLED (SSD1306 128x64, 0x3C) and air sensor:** both on the I2C bus through J1 and J2, VCC to 3V3 and GND to G, SDA to
-  GPIO 5 and SCL to GPIO 6. The bus needs pull-ups: keep the sensor board's, or on a board build add 4.7 kΩ from SDA and
-  SCL to 3V3 (RI1, RI2) if neither board has them. The protoboard has no RI1 or RI2. The BMP280 board gives temperature and pressure only, so humidity reads "-";
+  GPIO 5 and SCL to GPIO 6. The bus needs pull-ups: see [I2C pull-ups](#i2c-pull-ups) below. The BMP280 board gives temperature and pressure only, so humidity reads "-";
   the BMP280 + AHT20 combination board (the AHT20 answers at 0x38) adds humidity. Leave the BMP280 board's CSB and SDO
   pins unconnected: its own pull-ups put CSB high (I2C) and set the address to 0x76 or 0x77, and the firmware tries
   both.
 - **Buzzer:** VCC to 3V3, GND to G, S (the signal pin) to GPIO 0. The module is marked low-level trigger: a transistor
   switches it, so S low means on. The display's firmware holds GPIO 0 high when silent. Use 3V3, not 5 V: a 3.3 V signal
   can't turn off a module whose input is pulled up to 5 V.
+
+### I2C pull-ups
+
+The I2C bus (SDA, SCL) needs pull-up resistors to 3V3; one set on the bus serves every module.
+
+- **Through-hole board:** keep the sensor board's, or fit RI1 and RI2 (4.7 kΩ) if no module has any.
+- **Protoboard:** keep the sensor board's. The build has no RI1 or RI2.
+- **JLCPCB board:** the board has no pull-ups and no pull-up pads. It relies on the OLED, air sensor and PN532 modules
+  carrying their own, and whether the modules you have do is UNVERIFIED: nothing in this repo has checked them.
+
+Check each module before you wire it, SDA and SCL separately. With the module unpowered and not connected to the board,
+put a multimeter on resistance, the red lead on the module's VCC (or VIN) pin and the black lead on SDA, read it, then
+swap the leads and read again. The modules label that pin VCC or VIN; on the board it is 3V3. A pull-up resistor reads
+the same value both ways, in the kilohm range (a typical value is 4.7 kΩ to 10 kΩ). A reading that differs with the
+lead polarity (a chip's protection diode reads differently one way), is far above 100 kΩ or is open means no pull-up.
+The pass range is the builder's rule of thumb and UNVERIFIED against the real modules; the typical module value is not
+known, as the BOM listings do not state it. A module with its own regulator may pull up to its regulated rail, not its power pin: power it from 3V3 and measure
+SDA and SCL to G instead, where about 3.3 V means pulled up (inference, not tested).
+
+If no module has pull-ups, solder one 2.2 kΩ resistor from SDA to 3V3 and one from SCL to 3V3, once on the bus: two
+resistors serve the whole bus. Solder them at any module's header pins, or at the board's J1 pins 2 (3V3), 3 (SDA)
+and 4 (SCL). The value is for the 400 kHz bus the firmware runs: the bus capacitance is estimated at 60 to 100 pF
+(estimate, not measured), where 4.7 kΩ only just meets the 300 ns rise-time limit and 2.2 kΩ covers it. With both lines
+low, two 2.2 kΩ pull-ups draw about 1.5 mA at 3.3 V.
 
 ### PN532 reader (optional)
 
@@ -373,7 +415,11 @@ Build checks, before the display goes into service:
 - [ ] U1 is a right-side power module: the module's own silkscreen has 5V on the right row (USB up, from above), checked
   before U1 is first powered on the board.
 - [ ] SD on the amplifier measured as the [SD check](#amplifier) says: on the through-hole board and protoboard near 0 V
-  means fit RSD1; on the JLCPCB board it reads about 0.45 V, and near 0 V means rework RSD2 or U2.
+  means fit RSD1; on the JLCPCB board (no RSD1) it reads about 0.45 V, and near 0 V means rework RSD2 or U2.
+- [ ] I2C: the [pull-up check](#i2c-pull-ups) was done before wiring (JLCPCB board: a module has pull-ups, or the two
+  2.2 kΩ resistors are fitted), and the OLED and the air sensor answer on the I2C bus. An answer alone does not prove
+  the pull-ups are enough: the firmware starts the bus with Wire.begin and does not turn the C3's weak internal pull-ups
+  off, so they may be helping (UNVERIFIED), and a marginal bus can still answer.
 - [ ] Each LED measured alone, before wiring it to its MOSFET: 50 mA or less (10 to 20 mA expected). With both LEDs lit by
   the Weigh Station (the flow's ready step), drain to source on Q1 and on Q2 is under 0.3 V and both LEDs are fully
   bright. If either check fails, use a logic-level MOSFET for that LED.
@@ -401,8 +447,9 @@ Weigh Station display checklist:
   noticeable at working distance.
 - [ ] A full Add spools run goes from scan to save with a real spool.
 - [ ] USB current with both LEDs lit and speech at the chosen volume is at or under 500 mA, and the 5 V and 3V3 rails
-  hold. If 5 V sags on speech peaks, fit C1, a 470 µF electrolytic rated 10 V or more, in the board's C1 pads (the
-  protoboard build has no place for it). Then measure again.
+  hold. If 5 V sags on speech peaks, on the through-hole board fit C1, a 470 µF electrolytic rated 10 V or more, in the board's C1 pads (the
+  protoboard build has no place for it; the JLCPCB board has C1 already). Then measure again. This reads the running
+  current: it does not measure the inrush when power is first applied.
 
 Record the firmware version, date and measured current in [catalogue.xml](catalogue.xml) (`validated` and `power`), and
 the result in the [bench results](#bench-results) table below.

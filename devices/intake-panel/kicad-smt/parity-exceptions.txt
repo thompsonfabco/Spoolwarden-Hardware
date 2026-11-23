@@ -9,9 +9,12 @@
 # its header, 8 OUT- and 9 OUT+ on its screw terminal). The JLCPCB board carries the MAX98357A chip
 # as U2 instead (TQFN-16: 1 DIN, 2 GAIN_SLOT, 3/11/15 GND, 4 SD_MODE, 5/6/12/13 NC, 7/8 VDD,
 # 9 OUTP, 10 OUTN, 14 LRCLK, 16 BCLK, 17 exposed pad), with RSD2 (1 MOhm SD_MODE pull-up to 5 V),
-# C2 and C3 (VDD bypass) and J6 (speaker header). Every net below is listed in full; every net
-# without these refs must match exactly.
-refs U2 RSD2 C2 C3 J6
+# C2 and C3 (VDD bypass), J6 (speaker header) and FB1 / FB2 (ferrite beads, one in each speaker
+# output: U2 OUTP -> FB1 -> J6.1, U2 OUTN -> FB2 -> J6.2). The JLCPCB board also leaves out RSD1
+# (the module's SD pull-up; RSD2 does that job), RI1 and RI2 (the I2C pull-ups): the through-hole
+# board has all three, so they are excepted on side a only. Every net below is listed in full;
+# every net without these refs must match exactly.
+refs U2 RSD2 C2 C3 J6 FB1 FB2 RSD1 RI1 RI2
 
 # Through-hole board: the module's nets.
 a U1.7 U2.1
@@ -24,16 +27,23 @@ a C1.1 J3.3 J4.3 SW1.3 SW2.3 U1.9 U2.7
 a LS1.2 U2.8
 a LS1.1 U2.9
 
+# Through-hole board: the nets that hold RSD1, RI1 or RI2 (the JLCPCB board has no pull-ups).
+a BZ1.1 J1.2 J2.2 J5.2 J7.2 RI1.1 RI2.1 RSD1.1 U1.11 U3.2 U4.1 U5.1 U6.1 U7.2
+a J1.4 J2.4 J7.4 RI2.2 U1.2 U3.3 U4.3 U5.3 U6.3 U7.4
+a J1.3 J2.3 J7.3 RI1.2 U1.1 U3.4 U4.4 U5.4 U6.4 U7.3
+
 # JLCPCB board: the same signals on the chip's pins.
 b U1.7 U2.14
 b U1.6 U2.16
 b U1.8 U2.1
 b U2.2
-b RSD1.2 RSD2.2 U2.4
+b RSD2.2 U2.4
 b BZ1.3 C1.2 C2.2 C3.2 J1.1 J2.1 J3.1 J4.1 J5.1 J7.1 Q1.3 Q2.3 RP1.2 RP2.2 SW1.2 SW2.2 U1.10 U2.3 U2.11 U2.15 U2.17 U3.1 U4.2 U5.2 U6.2 U7.1
 b C1.1 C2.1 C3.1 J3.3 J4.3 RSD2.1 SW1.3 SW2.3 U1.9 U2.7 U2.8
-b J6.2 LS1.2 U2.10
-b J6.1 LS1.1 U2.9
+b FB2.1 J6.2 LS1.2
+b FB2.2 U2.10
+b FB1.1 J6.1 LS1.1
+b FB1.2 U2.9
 b U2.5
 b U2.6
 b U2.12

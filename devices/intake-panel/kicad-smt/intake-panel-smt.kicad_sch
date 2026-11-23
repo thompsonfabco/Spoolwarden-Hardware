@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "Weigh Station display")
-		(rev "B")
+		(rev "C")
 	)
 	(lib_symbols
 		(symbol "Connector_Generic:Conn_01x03"
@@ -571,6 +571,173 @@
 				(pin passive line
 					(at 0 -3.81 90)
 					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:FerriteBead_Small"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "FB"
+				(at 1.905 1.27 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "FerriteBead_Small"
+				(at 1.905 -1.27 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at -1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Ferrite bead, small symbol"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "L ferrite bead inductor filter"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Inductor_* L_* *Ferrite*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "FerriteBead_Small_0_1"
+				(polyline
+					(pts
+						(xy -1.8288 0.2794) (xy -1.1176 1.4986) (xy 1.8288 -0.2032) (xy 1.1176 -1.4224) (xy -1.8288 0.2794)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0.889) (xy 0 1.2954)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -1.27) (xy 0 -0.7874)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "FerriteBead_Small_1_1"
+				(pin passive line
+					(at 0 2.54 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -2.54 90)
+					(length 1.27)
 					(name ""
 						(effects
 							(font
@@ -3922,7 +4089,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Weigh Station display, ESP32-C3. Net names on U1 GPIOs are the firmware pin constants without PIN_.\nU2 OUT+ / OUT- go to the speaker header J6: speaker LS1 red to +, black to -, nothing else.\nOff the board, on harnesses: U3 (J1), U4 or U5 + U6 (J2), SW1 (J3), SW2 (J4), BZ1 (J5), LS1 (J6), U7 (J7).\nU7: PN532 reader (Elechouse NFC Module V3, I2C mode: switch 1 ON, switch 2 OFF), fitted but optional; IRQ and RSTO unconnected.\nI2C addresses: 0x3C U3, 0x76/0x77 U4 or U5, 0x38 U6, 0x24 U7.\nRoom air: fit U4 (BMP280 on a GY-BME/P280 board: temperature and pressure) or U5 + U6 (one BMP280 + AHT20 combination board on one 4-pin header: U5 is drawn as the combination board and U6 lists the AHT20's own ratings; adds humidity), not both.\nDNP by default: RI1, RI2 (only if no I2C board has pull-ups), C1 (only if 5 V sags on speech peaks).\nRSD1 is never fitted on this board: RSD2 pulls SD up. U2 GAIN open = 9 dB. GPIO 2, 8, 9 are strapping pins: unused.\nNot drawn: XU1, two 8-pin female headers socketing U1.\nSW1, SW2: the 5 V LED built into each button has its own series resistor; LAMP in net names means that LED.\nQ1, Q2: AO3400A, fitted by JLCPCB."
+	(text "Weigh Station display, ESP32-C3. Net names on U1 GPIOs are the firmware pin constants without PIN_.\nU2 OUT+ / OUT- go through the ferrite beads FB1 / FB2 (fitted by JLCPCB; the speaker connects only through them; no output capacitors) to the speaker header J6: speaker LS1 red to +, black to -, nothing else.\nOff the board, on harnesses: U3 (J1), U4 or U5 + U6 (J2), SW1 (J3), SW2 (J4), BZ1 (J5), LS1 (J6), U7 (J7).\nU7: PN532 reader (Elechouse NFC Module V3, I2C mode: switch 1 ON, switch 2 OFF), fitted but optional; IRQ and RSTO unconnected.\nI2C addresses: 0x3C U3, 0x76/0x77 U4 or U5, 0x38 U6, 0x24 U7.\nRoom air: fit U4 (BMP280 on a GY-BME/P280 board: temperature and pressure) or U5 + U6 (one BMP280 + AHT20 combination board on one 4-pin header: U5 is drawn as the combination board and U6 lists the AHT20's own ratings; adds humidity), not both.\nRSD2 pulls SD up; there is no RSD1 on this board. There are no I2C pull-ups on this board either: whether the OLED, air sensor and PN532 modules carry their own is UNVERIFIED; check before wiring, and if none has them solder 4.7 kohm from SDA and from SCL to 3V3 once on the bus (J1 pins 3 and 4 to pin 2). C1 (470 uF) is fitted. U2 GAIN open = 9 dB. GPIO 2, 8, 9 are strapping pins: unused.\nNot drawn: XU1, two 8-pin female headers socketing U1.\nSW1, SW2: the 5 V LED built into each button has its own series resistor; LAMP in net names means that LED.\nQ1, Q2: AO3400A, fitted by JLCPCB."
 		(exclude_from_sim no)
 		(at 20.32 248.92 0)
 		(effects
@@ -3994,16 +4161,6 @@
 			(type default)
 		)
 		(uuid "15d62af7-6b3e-56c7-b2a3-8a8a925659f2")
-	)
-	(wire
-		(pts
-			(xy 271.78 125.73) (xy 271.78 130.81)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1fb93692-c2d0-5d73-8417-d55c1b74c3f6")
 	)
 	(wire
 		(pts
@@ -4347,16 +4504,6 @@
 	)
 	(wire
 		(pts
-			(xy 287.02 125.73) (xy 287.02 130.81)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "aadc2e20-a063-578b-a627-5b28ead95b07")
-	)
-	(wire
-		(pts
 			(xy 147.32 105.41) (xy 147.32 100.33)
 		)
 		(stroke
@@ -4384,16 +4531,6 @@
 			(type default)
 		)
 		(uuid "b5b48c29-1e1b-5c4d-8f3b-ef05ad94766a")
-	)
-	(wire
-		(pts
-			(xy 287.02 118.11) (xy 287.02 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b6583e69-de65-5f31-b75f-57978e2f6037")
 	)
 	(wire
 		(pts
@@ -4497,16 +4634,6 @@
 	)
 	(wire
 		(pts
-			(xy 271.78 118.11) (xy 271.78 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cd48b21e-8759-5c6d-93e7-48730a4b6657")
-	)
-	(wire
-		(pts
 			(xy 345.44 73.66) (xy 340.36 73.66)
 		)
 		(stroke
@@ -4524,16 +4651,6 @@
 			(type default)
 		)
 		(uuid "ce65c679-488c-5a34-9adb-37b2b1c29692")
-	)
-	(wire
-		(pts
-			(xy 127 105.41) (xy 127 100.33)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cfe3b593-649f-5ac6-97c2-9cc751f5659b")
 	)
 	(wire
 		(pts
@@ -4727,16 +4844,6 @@
 	)
 	(wire
 		(pts
-			(xy 127 113.03) (xy 127 118.11)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fd199234-cdd2-5e9f-91ed-c637479dc62a")
-	)
-	(wire
-		(pts
 			(xy 30.48 106.68) (xy 30.48 111.76)
 		)
 		(stroke
@@ -4794,16 +4901,6 @@
 			(justify left bottom)
 		)
 		(uuid "2693631c-7f09-5a07-a51c-007cc9214cdf")
-	)
-	(label "AMP_SD"
-		(at 127 118.11 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "287bef25-2a6f-56a6-bf6f-fe6ff434e53b")
 	)
 	(label "BTN_HOLD"
 		(at 111.76 162.56 180)
@@ -4974,16 +5071,6 @@
 			(justify left bottom)
 		)
 		(uuid "6f51c75a-7343-5d14-8d0f-ee342e87fe68")
-	)
-	(label "SCL"
-		(at 287.02 130.81 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "78314b4b-b999-5334-8ccf-c6a507599812")
 	)
 	(label "Q1_G"
 		(at 38.1 171.45 270)
@@ -5174,16 +5261,6 @@
 			(justify right bottom)
 		)
 		(uuid "ca8a6eb2-9931-5fa6-9b70-849979d4509c")
-	)
-	(label "SDA"
-		(at 271.78 130.81 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "d18ccf9b-2e2f-5b7b-a507-c18e64e6a208")
 	)
 	(label "SCL"
 		(at 370.84 71.12 0)
@@ -5664,94 +5741,6 @@
 			(project "intake-panel-smt"
 				(path "/a6f50535-0a93-506a-9081-531e4689aca7"
 					(reference "J2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 287.02 113.03 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "239b4909-a0c6-5c39-a165-9cfc5850a0b9")
-		(property "Reference" "#PWR22"
-			(at 287.02 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 287.02 107.95 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 287.02 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 287.02 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 287.02 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_keywords" "global power"
-			(at 287.02 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "4418de9b-7e25-5432-bcbc-cb53cf79b9dd")
-		)
-		(instances
-			(project "intake-panel-smt"
-				(path "/a6f50535-0a93-506a-9081-531e4689aca7"
-					(reference "#PWR22")
 					(unit 1)
 				)
 			)
@@ -6870,116 +6859,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 127 109.22 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp yes)
-		(uuid "5770277a-4604-50cc-a9b8-c2cb1a830506")
-		(property "Reference" "RSD1"
-			(at 129.54 107.95 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 129.54 110.49 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 125.222 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C25804"
-			(at 125.222 109.22 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 125.222 109.22 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 127 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 127 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_keywords" "R res resistor"
-			(at 127 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0529982d-8fdc-58d2-aaff-f02baf6eab2f")
-		)
-		(pin "2"
-			(uuid "c62f414e-14be-56e1-81e5-c56a150e2c09")
-		)
-		(instances
-			(project "intake-panel-smt"
-				(path "/a6f50535-0a93-506a-9081-531e4689aca7"
-					(reference "RSD1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+5V")
 		(at 45.72 50.8 90)
 		(unit 1)
@@ -7062,94 +6941,6 @@
 			(project "intake-panel-smt"
 				(path "/a6f50535-0a93-506a-9081-531e4689aca7"
 					(reference "#PWR01")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 271.78 113.03 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "650d1a5f-1ed1-5905-b60f-510ff894ed29")
-		(property "Reference" "#PWR21"
-			(at 271.78 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 271.78 107.95 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 271.78 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 271.78 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 271.78 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_keywords" "global power"
-			(at 271.78 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "6f4af68c-6c75-5012-9407-d2d52ef575a1")
-		)
-		(instances
-			(project "intake-panel-smt"
-				(path "/a6f50535-0a93-506a-9081-531e4689aca7"
-					(reference "#PWR21")
 					(unit 1)
 				)
 			)
@@ -7555,116 +7346,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 287.02 121.92 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp yes)
-		(uuid "7b2acf9a-2c97-5c5e-bbab-46f0e01e5b2c")
-		(property "Reference" "RI2"
-			(at 289.56 120.65 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "4.7k"
-			(at 289.56 123.19 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 285.242 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C23162"
-			(at 285.242 121.92 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF4701T5E"
-			(at 285.242 121.92 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 287.02 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 287.02 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_keywords" "R res resistor"
-			(at 287.02 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e8d95c18-63df-5be8-a79e-56bdc1de261a")
-		)
-		(pin "2"
-			(uuid "44d8138a-77f3-52d4-bc77-9944590ae2f6")
-		)
-		(instances
-			(project "intake-panel-smt"
-				(path "/a6f50535-0a93-506a-9081-531e4689aca7"
-					(reference "RI2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C_Polarized")
 		(at 147.32 109.22 0)
 		(unit 1)
@@ -7673,7 +7354,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "7b3b8d72-1921-5bf4-8157-00f4e3a49739")
 		(property "Reference" "C1"
 			(at 149.86 107.95 0)
@@ -7953,116 +7634,6 @@
 			(project "intake-panel-smt"
 				(path "/a6f50535-0a93-506a-9081-531e4689aca7"
 					(reference "SW2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 271.78 121.92 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp yes)
-		(uuid "84a9aefb-5039-5753-ae85-6def62e734b7")
-		(property "Reference" "RI1"
-			(at 274.32 120.65 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "4.7k"
-			(at 274.32 123.19 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 270.002 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C23162"
-			(at 270.002 121.92 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF4701T5E"
-			(at 270.002 121.92 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 271.78 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 271.78 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_keywords" "R res resistor"
-			(at 271.78 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "2c42f558-4b93-5351-9871-59e55a185c3f")
-		)
-		(pin "2"
-			(uuid "690c2348-594c-5aa6-bbdf-b9a5acfbe543")
-		)
-		(instances
-			(project "intake-panel-smt"
-				(path "/a6f50535-0a93-506a-9081-531e4689aca7"
-					(reference "RI1")
 					(unit 1)
 				)
 			)
@@ -10492,94 +10063,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 127 100.33 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "d3e214a2-02a3-59b4-a6df-69ac0736245a")
-		(property "Reference" "#PWR08"
-			(at 127 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 127 95.25 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 127 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 127 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 127 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_keywords" "global power"
-			(at 127 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "39fa3c36-7cf7-50e5-a25b-592257f83631")
-		)
-		(instances
-			(project "intake-panel-smt"
-				(path "/a6f50535-0a93-506a-9081-531e4689aca7"
-					(reference "#PWR08")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Connector_Generic:Conn_01x03")
 		(at 279.4 175.26 0)
 		(unit 1)
@@ -12434,7 +11917,7 @@
 		(at 124.46 66.04)
 		(uuid "7d6b5204-a2df-5648-8d4f-19d3e5ea2ad9")
 	)
-	(label "SPK+"
+	(label "AMP_OUT+"
 		(at 149.86 53.34 0)
 		(effects
 			(font
@@ -12444,7 +11927,7 @@
 		)
 		(uuid "c0d04489-7c7a-5058-a2ea-e9c1b1bc2865")
 	)
-	(label "SPK-"
+	(label "AMP_OUT-"
 		(at 149.86 55.88 0)
 		(effects
 			(font
@@ -12720,7 +12203,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x02")
-		(at 165.1 53.34 0)
+		(at 185.42 53.34 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12730,7 +12213,7 @@
 		(dnp no)
 		(uuid "c0705431-1aff-5fad-a6b3-11e67240d24c")
 		(property "Reference" "J6"
-			(at 165.1 50.8 0)
+			(at 185.42 50.8 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12740,7 +12223,7 @@
 			)
 		)
 		(property "Value" "SPEAKER"
-			(at 165.1 58.42 0)
+			(at 185.42 46.99 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12750,7 +12233,7 @@
 			)
 		)
 		(property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
-			(at 165.1 53.34 0)
+			(at 185.42 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12761,7 +12244,7 @@
 			)
 		)
 		(property "LCSC" "C158012"
-			(at 165.1 53.34 0)
+			(at 185.42 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12772,7 +12255,7 @@
 			)
 		)
 		(property "MPN" "B2B-XH-A(LF)(SN)"
-			(at 165.1 53.34 0)
+			(at 185.42 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12783,7 +12266,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 165.1 53.34 0)
+			(at 185.42 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12794,7 +12277,7 @@
 			)
 		)
 		(property "Description" "Speaker header, JST-XH 2-pin: + -"
-			(at 165.1 53.34 0)
+			(at 185.42 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12820,7 +12303,7 @@
 		)
 	)
 	(label "SPK+"
-		(at 160.02 53.34 180)
+		(at 180.34 53.34 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -12830,7 +12313,7 @@
 		(uuid "ba91f99d-eec7-584b-b2b6-bd1b93d99bb1")
 	)
 	(label "SPK-"
-		(at 160.02 55.88 180)
+		(at 180.34 55.88 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -12838,6 +12321,270 @@
 			(justify right bottom)
 		)
 		(uuid "4598c9fd-2cef-564a-889e-6db9d5304350")
+	)
+	(symbol
+		(lib_id "Device:FerriteBead_Small")
+		(at 162.56 53.34 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "84486260-de29-4763-9897-8f8dae046724")
+		(property "Reference" "FB1"
+			(at 162.56 48.26 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BLM18PG121"
+			(at 162.56 50.8 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Inductor_SMD:L_0603_1608Metric"
+			(at 162.56 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14709"
+			(at 162.56 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "BLM18PG121SN1D"
+			(at 162.56 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/fa365b03943947af82e802e86ce28761.pdf"
+			(at 162.56 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Ferrite bead 120 ohm at 100 MHz, 2 A, 0603: speaker output EMI hardening, fitted by JLCPCB"
+			(at 162.56 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "L ferrite bead inductor filter"
+			(at 162.56 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "89086b3d-5df4-414b-b47f-2353186e6499")
+		)
+		(pin "2"
+			(uuid "bb5450d3-ae7f-4c26-bb01-c5d9b02c8221")
+		)
+		(instances
+			(project "intake-panel-smt"
+				(path "/a6f50535-0a93-506a-9081-531e4689aca7"
+					(reference "FB1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:FerriteBead_Small")
+		(at 167.64 55.88 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "89dd73fb-48eb-4568-b9ae-3f36bebc2e7a")
+		(property "Reference" "FB2"
+			(at 167.64 58.42 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BLM18PG121"
+			(at 167.64 60.96 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Inductor_SMD:L_0603_1608Metric"
+			(at 167.64 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14709"
+			(at 167.64 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "BLM18PG121SN1D"
+			(at 167.64 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/fa365b03943947af82e802e86ce28761.pdf"
+			(at 167.64 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Ferrite bead 120 ohm at 100 MHz, 2 A, 0603: speaker output EMI hardening, fitted by JLCPCB"
+			(at 167.64 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "L ferrite bead inductor filter"
+			(at 167.64 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c7337c8e-b7eb-4e77-b02a-1d3b4004a584")
+		)
+		(pin "2"
+			(uuid "58b7a8e2-3352-4fc4-b46a-556e289a9ca4")
+		)
+		(instances
+			(project "intake-panel-smt"
+				(path "/a6f50535-0a93-506a-9081-531e4689aca7"
+					(reference "FB2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 149.86 53.34) (xy 160.02 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5faf1de9-7224-4dbc-a533-6f6c386f433b")
+	)
+	(wire
+		(pts
+			(xy 165.1 53.34) (xy 180.34 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fb04bd4e-2c07-4bf3-a081-8e2d06120b49")
+	)
+	(wire
+		(pts
+			(xy 149.86 55.88) (xy 165.1 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c5d17bb7-51c2-499f-8d02-e717a34bce3e")
+	)
+	(wire
+		(pts
+			(xy 170.18 55.88) (xy 180.34 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "40c69764-0004-4c1a-8fc5-ff7251f75755")
 	)
 	(symbol
 		(lib_id "Device:R")
