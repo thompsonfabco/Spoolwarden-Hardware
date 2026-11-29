@@ -1185,7 +1185,7 @@
 			)
 		)
 	)
-	(footprint "filament-kit:ElectroCookie_Full"
+	(footprint "spoolwarden:ElectroCookie_Full"
 		(layer "F.Cu")
 		(uuid "47a0e9bb-af88-476f-ab00-fa346be3da03")
 		(at 100 100)
@@ -10128,7 +10128,7 @@
 			)
 		)
 	)
-	(footprint "filament-kit:SOT-23_BS170_Pinout"
+	(footprint "spoolwarden:SOT-23_BS170_Pinout"
 		(layer "F.Cu")
 		(uuid "b9003c9a-b03a-4e36-9aa0-06e4f7a9db0f")
 		(at 177.5 132.5 -90)
@@ -10557,7 +10557,7 @@
 			)
 		)
 	)
-	(footprint "filament-kit:ESP32-C3_SuperMini_Socket"
+	(footprint "spoolwarden:ESP32-C3_SuperMini_Socket"
 		(layer "F.Cu")
 		(uuid "c866d45d-0137-4fa2-9b8e-d849cc0bd3a0")
 		(at 107.67 133.62 90)
@@ -10657,7 +10657,7 @@
 				)
 			)
 		)
-		(property "Pin_layout" "top view, USB at the top, pins down; right-side power module: pads 1-8 left row top to bottom GPIO5 GPIO6 GPIO7 GPIO8 GPIO9 GPIO10 GPIO20 GPIO21, pads 9-16 right row top to bottom 5V GND 3V3 GPIO4 GPIO3 GPIO2 GPIO1 GPIO0, footprint filament-kit:ESP32-C3_SuperMini_Socket. Rows 15.24 mm apart, 2.54 mm pitch"
+		(property "Pin_layout" "top view, USB at the top, pins down; right-side power module: pads 1-8 left row top to bottom GPIO5 GPIO6 GPIO7 GPIO8 GPIO9 GPIO10 GPIO20 GPIO21, pads 9-16 right row top to bottom 5V GND 3V3 GPIO4 GPIO3 GPIO2 GPIO1 GPIO0, footprint spoolwarden:ESP32-C3_SuperMini_Socket. Rows 15.24 mm apart, 2.54 mm pitch"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -11819,7 +11819,7 @@
 			)
 		)
 	)
-	(footprint "filament-kit:SOT-23_BS170_Pinout"
+	(footprint "spoolwarden:SOT-23_BS170_Pinout"
 		(layer "F.Cu")
 		(uuid "eabefb6d-9932-4c74-b9e8-d3a3f50dd528")
 		(at 163.5 132.5 -90)

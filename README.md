@@ -1,8 +1,8 @@
 If you enjoy what I do, consider supporting me! Every little bit means the world! https://ko-fi.com/thompsonfabco
 
-# Spoolwarden hardware (`filament-kit-hardware`)
+# Spoolwarden Hardware
 
-Hardware designs for the peripheral devices of [Spoolwarden](https://github.com/thompsonfabco/filament-kit): the
+Hardware designs for the peripheral devices of [Spoolwarden](https://github.com/thompsonfabco/Spoolwarden): the
 standard they share, build guides, wiring, parts, enclosures and bench results.
 
 Firmware and the Weigh Station code that talks to these devices live in Spoolwarden, not here.

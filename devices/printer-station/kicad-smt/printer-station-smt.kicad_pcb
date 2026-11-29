@@ -834,7 +834,7 @@
 			)
 		)
 	)
-	(footprint "filament-kit:ElectroCookie_Full"
+	(footprint "spoolwarden:ElectroCookie_Full"
 		(layer "F.Cu")
 		(uuid "5fc572d7-4078-43bc-828a-d1a88fffc507")
 		(at 100 100)
@@ -7057,7 +7057,7 @@
 			)
 		)
 	)
-	(footprint "filament-kit:ESP32-C3_SuperMini_Socket"
+	(footprint "spoolwarden:ESP32-C3_SuperMini_Socket"
 		(layer "F.Cu")
 		(uuid "a82879e6-f47c-42c4-be6f-23825ccc5801")
 		(at 107.67 133.62 90)
@@ -7623,7 +7623,7 @@
 			)
 		)
 	)
-	(footprint "filament-kit:SOT-23_BS170_Pinout"
+	(footprint "spoolwarden:SOT-23_BS170_Pinout"
 		(layer "F.Cu")
 		(uuid "b240d8cc-4f33-4bde-9eef-78cc778d297d")
 		(at 172 123.5 180)

@@ -1,25 +1,25 @@
 # Peripheral hardware standard and intake panel move to ESP32-C3: design
 
-Status: adopted. The devices are documented in `devices/`. Moved from `filament-kit` on 2026-11-09.
+Status: adopted. The devices are documented in `devices/`. Moved from `Spoolwarden` on 2026-11-09.
 
 ## Goal
 
-Every peripheral the kit talks to is built to one standard, checked the same way, and documented in one place. The
+Every peripheral Spoolwarden talks to is built to one standard, checked the same way, and documented in one place. The
 order of work is: update, standardize and validate, then document. The intake panel moves from the ESP8266 to the ESP32-C3.
 
-Priorities follow the kit's order: functionality, then ease of use, then security.
+Priorities follow Spoolwarden's order: functionality, then ease of use, then security.
 
 ## Where things live
 
-Hardware design lives in this repository, `filament-kit-hardware`, which is private. Firmware and the station code stay in
-`filament-kit`, which is public:
+Hardware design lives in this repository, `Spoolwarden-Hardware`, which is public. Firmware and the station code stay in
+`Spoolwarden`, which is public:
 
-| Kept here | Kept in filament-kit |
+| Kept here | Kept in Spoolwarden |
 |---|---|
 | The standard, device guides, catalogue files, wiring diagrams, enclosures, bench results | Panel and reader firmware, the bundled panel image, station code, firmware build and host tests |
 
-The kit's docs link here with one line. Because this repository is private, people using the public kit can't open that
-link, so the kit keeps enough in its own docs to install and run the station: which devices it supports, and how the
+Spoolwarden's docs link here with one line. Because this repository is public, people using the public Spoolwarden can open that
+link, but Spoolwarden still keeps enough in its own docs to install and run the station: which devices it supports, and how the
 station finds and updates them.
 
 ## Scope
@@ -35,7 +35,7 @@ Two pieces follow as their own designs, because each is a separate change that c
 - **Reader setup without a compiled-in network.** See "Follow-up: reader setup".
 - **Enclosures.** See "Follow-up: enclosures".
 
-Items 1 and 3 are done in this repository. Item 2 is mostly firmware and station work in `filament-kit`, plus the
+Items 1 and 3 are done in this repository. Item 2 is mostly firmware and station work in `Spoolwarden`, plus the
 panel's guide and catalogue file here.
 
 The printer's own NFC reader (nfc2klipper with a PN532) is third-party and stays out of scope. `docs/klipper.md` keeps
@@ -158,7 +158,7 @@ it does, raising them changes only the firmware and station code, not the hardwa
   per run, and never the reader's port.
 - **Old panels:** a panel whose `HELLO` has no chip token is an ESP8266 on firmware 9 or older. The station keeps using
   it, logs that it runs old firmware, and never flashes it. Firmware 10 onward is the C3 only.
-- **First flash:** `sudo filament-kit station flash-panel` writes a blank board. It stops the station service, lists the
+- **First flash:** `sudo spoolwarden weigh-station flash-display` writes a blank board. It stops the station service, lists the
   303A ports that give no `HELLO`, asks for confirmation naming the port, flashes it, and restarts the service. A blank
   board is never flashed without that confirmation, because a reader plugged in for power looks the same.
 
@@ -197,16 +197,16 @@ One file per device, `devices/<device>/catalogue.xml` in this repository. For th
 </device>
 ```
 
-The `firmware` paths are paths inside `filament-kit`. Bought devices use the same file with no `pins` or `firmware`,
-and with `<example model="..." source="..."/>` entries for models named in the kit's docs (a bench test is recorded in the guide's Bench results table, not here). These files are documentation and are not shipped to installed systems.
+The `firmware` paths are paths inside `Spoolwarden`. Bought devices use the same file with no `pins` or `firmware`,
+and with `<example model="..." source="..."/>` entries for models named in Spoolwarden's docs (a bench test is recorded in the guide's Bench results table, not here). These files are documentation and are not shipped to installed systems.
 
 ## Validation
 
 | Level | What it checks | Where it runs |
 |---|---|---|
-| Paper | Every catalogue pin matches the firmware constant and the guide's pin table; no strapping pin is used; `HELLO` name and chip match the source; every active part names its datasheet voltage and current limits | This repository's CI, which checks out the public `filament-kit` at its `main` branch to read the firmware |
-| Build | Both firmwares build; host tests pass, including the BME280 and AHT20 tests, which CI doesn't run today | `filament-kit` CI: a new `panel.yml` and the existing `reader.yml` |
-| Station | Port selection with fake sysfs entries, including a non-Espressif `ttyACM` board that must never be opened; chip token handling; old panel never flashed; write timeout recovery; first-flash confirmation; no C3 stream or cut-off fade ever leaves 128 at its start or end | `filament-kit` CI, in `server/tests` |
+| Paper | Every catalogue pin matches the firmware constant and the guide's pin table; no strapping pin is used; `HELLO` name and chip match the source; every active part names its datasheet voltage and current limits | This repository's CI, which checks out the public `Spoolwarden` at its `main` branch to read the firmware |
+| Build | Both firmwares build; host tests pass, including the BME280 and AHT20 tests, which CI doesn't run today | `Spoolwarden` CI: a new `panel.yml` and the existing `reader.yml` |
+| Station | Port selection with fake sysfs entries, including a non-Espressif `ttyACM` board that must never be opened; chip token handling; old panel never flashed; write timeout recovery; first-flash confirmation; no C3 stream or cut-off fade ever leaves 128 at its start or end | `Spoolwarden` CI, in `server/tests` |
 | Bench | Real hardware, by checklist | The builder, recording the firmware version and date in the catalogue file here |
 
 Bench checklist for the panel:
@@ -263,12 +263,12 @@ tools/                               the data scan and the paper check
 
 The devices are `intake-panel`, `printer-station`, `station-nfc`, `scale` and `webcam`.
 
-Moves out of `filament-kit`, done as kit changes:
+Moves out of `Spoolwarden`, done as Spoolwarden changes:
 
-- `station/PANEL.md` keeps the panel's serial protocol, speech format and firmware update notes, which the kit's code
+- `station/PANEL.md` keeps the panel's serial protocol, speech format and firmware update notes, which Spoolwarden's code
   and tests depend on. Its wiring, parts, speaker stage and build steps move to `devices/intake-panel/guide.md`.
 - `station/panel/wiring.svg` and `wiring.png` are redrawn for the C3 and move to `devices/intake-panel/images/`.
-- The kit's user guide keeps its supported-device list, corrects the old Hold and Discard wording to the yellow and
+- Spoolwarden's user guide keeps its supported-device list, corrects the old Hold and Discard wording to the yellow and
   red flow, and adds the one link line to this repository.
 - `reader/README.md` keeps the API and firmware build. Its hardware table moves to `devices/printer-station/guide.md`.
 - `THIRD-PARTY.md` changes the panel firmware's line from the ESP8266 core to the ESP32 core.
@@ -285,7 +285,7 @@ The hardware designs are kept in KiCad 10.
   - **Symbols:** ESP32-C3 Super Mini, the MAX98357 module, the BME280 and AHT20 boards, the SSD1306 module and the
     3-pin buzzer module.
   - **Footprints:** the same modules, plus `ElectroCookie_Full`.
-- Each kit-built device has a project at `devices/<device>/kicad/`. The bought devices have none.
+- Each Spoolwarden-built device has a project at `devices/<device>/kicad/`. The bought devices have none.
 - `ElectroCookie_Full` is the board as an outline: 89 x 52 mm, the two M3 holes at (7.75, 26) and (81.25, 26), the four
   M2 holes on the 78.25 x 35.5 mm rectangle, and the 2.54 mm hole grid as reference marks. The breadboard strips aren't
   modelled as copper, so the layout table in the guide stays the reference for strip connections.
@@ -346,5 +346,5 @@ opening in front of the speaker, with no baffle.
 
 - The rebuilt panel passes its bench checklist, with the result recorded in its catalogue file.
 - All five peripherals have a catalogue file and a guide under `devices/` in this repository.
-- This repository's CI runs the paper check, and the kit's CI runs the build and station checks.
+- This repository's CI runs the paper check, and Spoolwarden's CI runs the build and station checks.
 - The follow-up designs for reader setup and enclosures are written.

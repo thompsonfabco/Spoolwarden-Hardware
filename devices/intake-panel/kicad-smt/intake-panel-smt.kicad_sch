@@ -1619,7 +1619,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "filament-kit:AHT20_BMP280_Module"
+		(symbol "spoolwarden:AHT20_BMP280_Module"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -1822,7 +1822,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "filament-kit:AHT20"
+		(symbol "spoolwarden:AHT20"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -2014,7 +2014,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "filament-kit:BMP280_GY_6pin"
+		(symbol "spoolwarden:BMP280_GY_6pin"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -2242,7 +2242,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "filament-kit:Buzzer_3pin_Module"
+		(symbol "spoolwarden:Buzzer_3pin_Module"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -2416,7 +2416,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "filament-kit:ESP32-C3_SuperMini"
+		(symbol "spoolwarden:ESP32-C3_SuperMini"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -2442,7 +2442,7 @@
 					)
 				)
 			)
-			(property "Footprint" "filament-kit:ESP32-C3_SuperMini"
+			(property "Footprint" "spoolwarden:ESP32-C3_SuperMini"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2519,7 +2519,7 @@
 					)
 				)
 			)
-			(property "Pin_layout" "top view, USB at the top, pins down; right-side power module: pads 1-8 left row top to bottom GPIO5 GPIO6 GPIO7 GPIO8 GPIO9 GPIO10 GPIO20 GPIO21, pads 9-16 right row top to bottom 5V GND 3V3 GPIO4 GPIO3 GPIO2 GPIO1 GPIO0, footprint filament-kit:ESP32-C3_SuperMini_Socket. Rows 15.24 mm apart, 2.54 mm pitch"
+			(property "Pin_layout" "top view, USB at the top, pins down; right-side power module: pads 1-8 left row top to bottom GPIO5 GPIO6 GPIO7 GPIO8 GPIO9 GPIO10 GPIO20 GPIO21, pads 9-16 right row top to bottom 5V GND 3V3 GPIO4 GPIO3 GPIO2 GPIO1 GPIO0, footprint spoolwarden:ESP32-C3_SuperMini_Socket. Rows 15.24 mm apart, 2.54 mm pitch"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2835,7 +2835,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "filament-kit:SSD1306_I2C_Module"
+		(symbol "spoolwarden:SSD1306_I2C_Module"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -3027,7 +3027,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "filament-kit:PN532_I2C_Module"
+		(symbol "spoolwarden:PN532_I2C_Module"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -3774,7 +3774,7 @@
 			)
 			(embedded_fonts no)
 		)
-	(symbol "filament-kit:MAX98357A_TQFN" (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no) (property "Reference" "U" (at -8.89 11.43 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Value" "MAX98357A" (at 10.16 11.43 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "Package_DFN_QFN:TQFN-16-1EP_3x3mm_P0.5mm_EP1.23x1.23mm" (at -1.27 -2.54 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX98357A-MAX98357B.pdf" (at 0 -2.54 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "MAX98357A I2S class-D mono amplifier, TQFN-16 3x3 mm. The exposed pad (17) is passive so it can join GND" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "ki_keywords" "pcm tdm i2s left-justified amplifier audio dac" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "ki_fp_filters" "TQFN*3x3mm*P0.5mm*EP1.23x1.23mm*" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Vmax" "6" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))(property "Imax" "1.6" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))(property "Imax_basis" "MAX98357A absolute maximums: -0.3 to +6 V on VDD, LRCLK, BCLK and DIN, -0.3 V to VDD + 0.3 V on the other pins, +/-1.6 A continuous on VDD, GND and OUT; operating VDD 2.5 to 5.5 V" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))(symbol "MAX98357A_TQFN_1_1" (rectangle (start -10.16 10.16) (end 10.16 -10.16) (stroke (width 0.254) (type default)) (fill (type background))) (pin input line (at -12.7 7.62 0) (length 2.54) (name "DIN" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at -12.7 -5.08 0) (length 2.54) (name "GAIN_SLOT" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))) (pin power_in line (at -2.54 -12.7 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27))))) (pin input line (at -12.7 -2.54 0) (length 2.54) (name "~{SD_MODE}" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27))))) (pin no_connect line (at 10.16 2.54 180) (length 2.54) (hide yes) (name "NC" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27))))) (pin no_connect line (at 10.16 0 180) (length 2.54) (hide yes) (name "NC" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27))))) (pin power_in line (at 0 12.7 270) (length 2.54) (name "VDD" (effects (font (size 1.27 1.27)))) (number "7" (effects (font (size 1.27 1.27))))) (pin passive line (at 0 12.7 270) (length 2.54) (hide yes) (name "VDD" (effects (font (size 1.27 1.27)))) (number "8" (effects (font (size 1.27 1.27))))) (pin output line (at 12.7 7.62 180) (length 2.54) (name "OUTP" (effects (font (size 1.27 1.27)))) (number "9" (effects (font (size 1.27 1.27))))) (pin output line (at 12.7 5.08 180) (length 2.54) (name "OUTN" (effects (font (size 1.27 1.27)))) (number "10" (effects (font (size 1.27 1.27))))) (pin passive line (at -2.54 -12.7 90) (length 2.54) (hide yes) (name "GND" (effects (font (size 1.27 1.27)))) (number "11" (effects (font (size 1.27 1.27))))) (pin no_connect line (at 10.16 -5.08 180) (length 2.54) (hide yes) (name "NC" (effects (font (size 1.27 1.27)))) (number "12" (effects (font (size 1.27 1.27))))) (pin no_connect line (at 10.16 -7.62 180) (length 2.54) (hide yes) (name "NC" (effects (font (size 1.27 1.27)))) (number "13" (effects (font (size 1.27 1.27))))) (pin input line (at -12.7 2.54 0) (length 2.54) (name "LRCLK" (effects (font (size 1.27 1.27)))) (number "14" (effects (font (size 1.27 1.27))))) (pin passive line (at -2.54 -12.7 90) (length 2.54) (hide yes) (name "GND" (effects (font (size 1.27 1.27)))) (number "15" (effects (font (size 1.27 1.27))))) (pin input line (at -12.7 5.08 0) (length 2.54) (name "BCLK" (effects (font (size 1.27 1.27)))) (number "16" (effects (font (size 1.27 1.27))))) (pin passive line (at 2.54 -12.7 90) (length 2.54) (name "PAD" (effects (font (size 1.27 1.27)))) (number "17" (effects (font (size 1.27 1.27)))))) (embedded_fonts no))
+	(symbol "spoolwarden:MAX98357A_TQFN" (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no) (property "Reference" "U" (at -8.89 11.43 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Value" "MAX98357A" (at 10.16 11.43 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "Package_DFN_QFN:TQFN-16-1EP_3x3mm_P0.5mm_EP1.23x1.23mm" (at -1.27 -2.54 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX98357A-MAX98357B.pdf" (at 0 -2.54 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "MAX98357A I2S class-D mono amplifier, TQFN-16 3x3 mm. The exposed pad (17) is passive so it can join GND" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "ki_keywords" "pcm tdm i2s left-justified amplifier audio dac" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "ki_fp_filters" "TQFN*3x3mm*P0.5mm*EP1.23x1.23mm*" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Vmax" "6" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))(property "Imax" "1.6" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))(property "Imax_basis" "MAX98357A absolute maximums: -0.3 to +6 V on VDD, LRCLK, BCLK and DIN, -0.3 V to VDD + 0.3 V on the other pins, +/-1.6 A continuous on VDD, GND and OUT; operating VDD 2.5 to 5.5 V" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))(symbol "MAX98357A_TQFN_1_1" (rectangle (start -10.16 10.16) (end 10.16 -10.16) (stroke (width 0.254) (type default)) (fill (type background))) (pin input line (at -12.7 7.62 0) (length 2.54) (name "DIN" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at -12.7 -5.08 0) (length 2.54) (name "GAIN_SLOT" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))) (pin power_in line (at -2.54 -12.7 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27))))) (pin input line (at -12.7 -2.54 0) (length 2.54) (name "~{SD_MODE}" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27))))) (pin no_connect line (at 10.16 2.54 180) (length 2.54) (hide yes) (name "NC" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27))))) (pin no_connect line (at 10.16 0 180) (length 2.54) (hide yes) (name "NC" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27))))) (pin power_in line (at 0 12.7 270) (length 2.54) (name "VDD" (effects (font (size 1.27 1.27)))) (number "7" (effects (font (size 1.27 1.27))))) (pin passive line (at 0 12.7 270) (length 2.54) (hide yes) (name "VDD" (effects (font (size 1.27 1.27)))) (number "8" (effects (font (size 1.27 1.27))))) (pin output line (at 12.7 7.62 180) (length 2.54) (name "OUTP" (effects (font (size 1.27 1.27)))) (number "9" (effects (font (size 1.27 1.27))))) (pin output line (at 12.7 5.08 180) (length 2.54) (name "OUTN" (effects (font (size 1.27 1.27)))) (number "10" (effects (font (size 1.27 1.27))))) (pin passive line (at -2.54 -12.7 90) (length 2.54) (hide yes) (name "GND" (effects (font (size 1.27 1.27)))) (number "11" (effects (font (size 1.27 1.27))))) (pin no_connect line (at 10.16 -5.08 180) (length 2.54) (hide yes) (name "NC" (effects (font (size 1.27 1.27)))) (number "12" (effects (font (size 1.27 1.27))))) (pin no_connect line (at 10.16 -7.62 180) (length 2.54) (hide yes) (name "NC" (effects (font (size 1.27 1.27)))) (number "13" (effects (font (size 1.27 1.27))))) (pin input line (at -12.7 2.54 0) (length 2.54) (name "LRCLK" (effects (font (size 1.27 1.27)))) (number "14" (effects (font (size 1.27 1.27))))) (pin passive line (at -2.54 -12.7 90) (length 2.54) (hide yes) (name "GND" (effects (font (size 1.27 1.27)))) (number "15" (effects (font (size 1.27 1.27))))) (pin input line (at -12.7 5.08 0) (length 2.54) (name "BCLK" (effects (font (size 1.27 1.27)))) (number "16" (effects (font (size 1.27 1.27))))) (pin passive line (at 2.54 -12.7 90) (length 2.54) (name "PAD" (effects (font (size 1.27 1.27)))) (number "17" (effects (font (size 1.27 1.27)))))) (embedded_fonts no))
 	(symbol "Device:C"
 			(pin_numbers
 				(hide yes)
@@ -5923,7 +5923,7 @@
 		)
 	)
 	(symbol
-		(lib_id "filament-kit:ESP32-C3_SuperMini")
+		(lib_id "spoolwarden:ESP32-C3_SuperMini")
 		(at 60.96 60.96 0)
 		(unit 1)
 		(body_style 1)
@@ -5953,7 +5953,7 @@
 				)
 			)
 		)
-		(property "Footprint" "filament-kit:ESP32-C3_SuperMini_Socket"
+		(property "Footprint" "spoolwarden:ESP32-C3_SuperMini_Socket"
 			(at 60.96 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -6048,7 +6048,7 @@
 				)
 			)
 		)
-		(property "Pin_layout" "top view, USB at the top, pins down; right-side power module: pads 1-8 left row top to bottom GPIO5 GPIO6 GPIO7 GPIO8 GPIO9 GPIO10 GPIO20 GPIO21, pads 9-16 right row top to bottom 5V GND 3V3 GPIO4 GPIO3 GPIO2 GPIO1 GPIO0, footprint filament-kit:ESP32-C3_SuperMini_Socket. Rows 15.24 mm apart, 2.54 mm pitch"
+		(property "Pin_layout" "top view, USB at the top, pins down; right-side power module: pads 1-8 left row top to bottom GPIO5 GPIO6 GPIO7 GPIO8 GPIO9 GPIO10 GPIO20 GPIO21, pads 9-16 right row top to bottom 5V GND 3V3 GPIO4 GPIO3 GPIO2 GPIO1 GPIO0, footprint spoolwarden:ESP32-C3_SuperMini_Socket. Rows 15.24 mm apart, 2.54 mm pitch"
 			(at 60.96 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -6293,7 +6293,7 @@
 		)
 	)
 	(symbol
-		(lib_id "filament-kit:Buzzer_3pin_Module")
+		(lib_id "spoolwarden:Buzzer_3pin_Module")
 		(at 355.6 175.26 0)
 		(unit 1)
 		(body_style 1)
@@ -7211,7 +7211,7 @@
 		)
 	)
 	(symbol
-		(lib_id "filament-kit:BMP280_GY_6pin")
+		(lib_id "spoolwarden:BMP280_GY_6pin")
 		(at 355.6 71.12 0)
 		(unit 1)
 		(body_style 1)
@@ -7672,7 +7672,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "filament-kit:SOT-23_BS170_Pinout"
+		(property "Footprint" "spoolwarden:SOT-23_BS170_Pinout"
 			(at 71.12 164.465 0)
 			(hide yes)
 			(show_name no)
@@ -8950,7 +8950,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "filament-kit:SOT-23_BS170_Pinout"
+		(property "Footprint" "spoolwarden:SOT-23_BS170_Pinout"
 			(at 71.12 227.965 0)
 			(hide yes)
 			(show_name no)
@@ -9242,7 +9242,7 @@
 		)
 	)
 	(symbol
-		(lib_id "filament-kit:SSD1306_I2C_Module")
+		(lib_id "spoolwarden:SSD1306_I2C_Module")
 		(at 355.6 50.8 0)
 		(unit 1)
 		(body_style 1)
@@ -9459,7 +9459,7 @@
 		)
 	)
 	(symbol
-		(lib_id "filament-kit:AHT20_BMP280_Module")
+		(lib_id "spoolwarden:AHT20_BMP280_Module")
 		(at 355.6 91.44 0)
 		(unit 1)
 		(body_style 1)
@@ -9599,7 +9599,7 @@
 		)
 	)
 	(symbol
-		(lib_id "filament-kit:AHT20")
+		(lib_id "spoolwarden:AHT20")
 		(at 355.6 114.3 0)
 		(unit 1)
 		(body_style 1)
@@ -11587,7 +11587,7 @@
 		(uuid "68512277-8d3c-46e8-bcc2-b2e58df4af1e")
 	)
 	(symbol
-		(lib_id "filament-kit:PN532_I2C_Module")
+		(lib_id "spoolwarden:PN532_I2C_Module")
 		(at 355.6 142.24 0)
 		(unit 1)
 		(body_style 1)
@@ -11693,7 +11693,7 @@
 		)
 	)
 	(symbol
-		(lib_id "filament-kit:MAX98357A_TQFN")
+		(lib_id "spoolwarden:MAX98357A_TQFN")
 		(at 137.16 60.96 0)
 		(unit 1)
 		(body_style 1)

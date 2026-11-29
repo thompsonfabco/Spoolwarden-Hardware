@@ -3,7 +3,7 @@
   <components>
     <comp ref="U1">
       <value>ESP32-C3 Super Mini</value>
-      <footprint>filament-kit:ESP32-C3_SuperMini_Socket</footprint>
+      <footprint>spoolwarden:ESP32-C3_SuperMini_Socket</footprint>
     </comp>
     <comp ref="J1">
       <value>XH-3</value>

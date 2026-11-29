@@ -3,6 +3,7 @@ import re
 import shutil
 import subprocess
 import sys
+import zipfile
 import zlib
 from pathlib import Path
 
@@ -116,8 +117,8 @@ def walked_files(root: Path) -> list[Path]:
     return paths
 
 
-def repo_files(root: Path = ROOT) -> list[Path]:
-    """Every file outside archive/ and specs/ that may be read: git's tracked and new files when there is a checkout
+def repo_files(root: Path = ROOT, skipped=SKIPPED_FOLDERS) -> list[Path]:
+    """Every file outside the skipped folders (archive/ and specs/ unless told otherwise) that may be read: git's tracked and new files when there is a checkout
     (git's ignore rules apply), otherwise (or when git fails) the directory tree minus .git, caches, plans/, scratch/,
     the hidden tool folder, the owner-private files and what .git/info/exclude and the .gitignore files name.
     Owner-private files are never listed."""
@@ -129,7 +130,7 @@ def repo_files(root: Path = ROOT) -> list[Path]:
             paths = [Path(p) for p in done.stdout.decode("utf-8").split("\0") if p]
     if paths is None:
         paths = walked_files(root)
-    return [p for p in paths if p.parts[0] not in SKIPPED_FOLDERS and p.suffix.lower() not in PRIVATE_SUFFIXES
+    return [p for p in paths if p.parts[0] not in skipped and p.suffix.lower() not in PRIVATE_SUFFIXES
             and (root / p).is_file()]
 
 
@@ -167,6 +168,120 @@ def test_no_file_path_names_the_other_hand():
 
 def test_no_text_file_names_the_other_hand():
     assert wording_hits() == []
+
+
+# The product and its repositories are called Spoolwarden. No file outside archive/ may use the old name (specs/ is
+# scanned too: its dated text carries the new name now): not in a line of text, a PDF's drawn text, property popups or
+# raw bytes, a text member of a zip, a file or folder name, in any case, with a hyphen, underscore, space or no separator
+# at all. Built from parts so this file does not carry it. These identifiers are the only places the old name is still
+# the real spelling: (file, identifier on the line, why). Keep this list short.
+OLD_NAME = re.compile("filament" + "[-_ ]?" + "kit", re.IGNORECASE)
+OLD_NAME_ALLOWED = [
+    # The Python package folder in the Spoolwarden repository is still the old name with an underscore: the two station
+    # modules these guides point at (scale.py and nfc.py).
+    (re.compile(r"devices/(?:scale|station-nfc)/guide\.md"),
+     re.compile(r"server/filament" + r"_kit/station/(?:scale|nfc)\.py"), "a source path in the Spoolwarden repository"),
+    # The retired-words pattern that makes a generated protoboard sheet fail if it still carries the old title.
+    (re.compile(r"tests/test_protoboard\.py"), re.compile(r"\|filament" + r"-kit\|"), "a pattern that rejects the name"),
+]
+
+
+def old_name_texts(path: Path) -> list[str]:
+    """Every text in a file that could carry a name: a PDF's drawn text, raw bytes and inflated streams (property popups
+    live there), the member names and text members of a zip, and any file without a NUL byte as text."""
+    suffix = path.suffix.lower()
+    if suffix == ".zip":
+        try:
+            with zipfile.ZipFile(path) as z:
+                texts = ["\n".join(z.namelist())]
+                for info in z.infolist():
+                    data = z.read(info) if not info.is_dir() else b""
+                    if b"\0" not in data:
+                        texts.append(data.decode("utf-8", errors="replace"))
+                return texts
+        except (zipfile.BadZipFile, zlib.error, RuntimeError, NotImplementedError, EOFError, OSError):
+            return []
+    if suffix == ".pdf":
+        data = path.read_bytes()
+        texts = texts_of(path) + [data.decode("utf-8", errors="replace")]
+        if cod is not None:
+            texts += [cod.pdf_inflate(m.group(1)).decode("utf-8", errors="replace") for m in cod.PDF_STREAM.finditer(data)]
+        return texts
+    return texts_of(path)
+
+
+def old_name_hits(root: Path = ROOT, allowed=OLD_NAME_ALLOWED) -> list[str]:
+    found = []
+    for p in repo_files(root, skipped={"archive"}):
+        if OLD_NAME.search(p.as_posix()):
+            found.append(f"{p.as_posix()}:name")
+        for text in old_name_texts(root / p):
+            for number, line in enumerate(text.splitlines(), 1):
+                for where, identifier, _ in allowed:
+                    if where.fullmatch(p.as_posix()):
+                        line = identifier.sub("", line)
+                hit = f"{p.as_posix()}:{number}"
+                if OLD_NAME.search(line) and hit not in found:
+                    found.append(hit)
+    return found
+
+
+def test_no_file_uses_the_old_product_name():
+    assert old_name_hits() == []
+
+
+def test_the_old_name_is_found_in_any_case_and_spelling(tmp_path):
+    texts = {"a.md": "the Filament" + " Kit guide", "b.md": "FILAMENT" + "_KIT", "c.md": "sudo filament" + "-kit x",
+             "d.md": "fine\nrepo the Filament" + "-Kit-Hardware", "e.md": "the Filament" + "Kit guide",
+             "f.md": "import filament" + "_kit", "specs/g.md": "see Filament" + " Kit"}
+    for name, text in texts.items():
+        (tmp_path / name).parent.mkdir(exist_ok=True)
+        (tmp_path / name).write_text(text, encoding="utf-8")
+    assert sorted(old_name_hits(tmp_path)) == ["a.md:1", "b.md:1", "c.md:1", "d.md:2", "e.md:1", "f.md:1", "specs/g.md:1"]
+
+
+def test_the_old_name_in_a_file_or_folder_name_is_found(tmp_path):
+    for name in ("kicad/filament" + "-kit.kicad_sym", "Filament" + "Kit/a.md", "ok/b.md", "archive/filament" + "-kit/c.md"):
+        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / name).write_text("fine", encoding="utf-8")
+    assert sorted(old_name_hits(tmp_path)) == ["Filament" + "Kit/a.md:name", "kicad/filament" + "-kit.kicad_sym:name"]
+
+
+def test_the_old_name_in_a_zip_member_or_its_name_is_found(tmp_path):
+    with zipfile.ZipFile(tmp_path / "bad.zip", "w") as z:
+        z.writestr("a.gbr", "G04 made for filament" + "-kit*\n")
+    with zipfile.ZipFile(tmp_path / "named.zip", "w") as z:
+        z.writestr("filament" + "_kit.gbr", "G04 fine*\n")
+    with zipfile.ZipFile(tmp_path / "ok.zip", "w") as z:
+        z.writestr("a.gbr", "G04 made for Spoolwarden*\n")
+    assert sorted(old_name_hits(tmp_path)) == ["bad.zip:1", "named.zip:1"]
+
+
+def test_the_old_name_in_a_pdf_property_popup_is_found(tmp_path):
+    # the name outside the drawn text: in an annotation's /Contents, in plain bytes and in an inflated stream
+    popup = tmp_path / "popup.pdf"
+    popup.write_bytes(b"%PDF-1.4\n1 0 obj\n<< /Subtype /Text /Contents (Footprint = filament" + b"-kit:X) >>\nendobj\n%%EOF\n")
+    assert old_name_hits(tmp_path) == ["popup.pdf:3"]
+    stream = b"%PDF-1.4\n1 0 obj\n<< /Filter /FlateDecode >>\nstream\n"
+    popup.write_bytes(stream + zlib.compress(b"(Footprint = filament" + b"-kit:X)") + b"\nendstream\nendobj\n%%EOF\n")
+    assert old_name_hits(tmp_path) == ["popup.pdf:1"]
+    popup.write_bytes(pdf_with(b"Footprint = Spoolwarden:X"))
+    assert old_name_hits(tmp_path) == []
+
+
+def test_an_allowed_identifier_passes_only_in_its_own_file_and_only_as_the_identifier(tmp_path):
+    guide = "devices/scale/guide.md"
+    (tmp_path / "devices/scale").mkdir(parents=True)
+    path = "server/filament" + "_kit/station/scale.py"
+    (tmp_path / guide).write_text(f"see `{path}` here\nsee `{path}` and the filament" + "-kit repo\n", encoding="utf-8")
+    (tmp_path / "README.md").write_text(f"see `{path}` here\n", encoding="utf-8")
+    assert sorted(old_name_hits(tmp_path)) == ["README.md:1", f"{guide}:2"]
+
+
+def test_the_old_name_in_a_pdf_is_found(tmp_path):
+    (tmp_path / "bad.pdf").write_bytes(pdf_with(b"made for " + b"filament" + b"-kit"))
+    (tmp_path / "ok.pdf").write_bytes(pdf_with(b"made for Spoolwarden"))
+    assert old_name_hits(tmp_path) == ["bad.pdf:1"]
 
 
 NAMES = ["power-left", "PowerLeft", "POWER LEFT", "power_left"]  # wording-test: spells the pattern

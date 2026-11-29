@@ -9,7 +9,7 @@
 		(rev "B")
 	)
 	(lib_symbols
-		(symbol "filament-kit:ESP32-C3_SuperMini"
+		(symbol "spoolwarden:ESP32-C3_SuperMini"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -35,7 +35,7 @@
 					)
 				)
 			)
-			(property "Footprint" "filament-kit:ESP32-C3_SuperMini"
+			(property "Footprint" "spoolwarden:ESP32-C3_SuperMini"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -112,7 +112,7 @@
 					)
 				)
 			)
-			(property "Pin_layout" "top view, USB at the top, pins down; right-side power module: pads 1-8 left row top to bottom GPIO5 GPIO6 GPIO7 GPIO8 GPIO9 GPIO10 GPIO20 GPIO21, pads 9-16 right row top to bottom 5V GND 3V3 GPIO4 GPIO3 GPIO2 GPIO1 GPIO0, footprint filament-kit:ESP32-C3_SuperMini_Socket. Rows 15.24 mm apart, 2.54 mm pitch"
+			(property "Pin_layout" "top view, USB at the top, pins down; right-side power module: pads 1-8 left row top to bottom GPIO5 GPIO6 GPIO7 GPIO8 GPIO9 GPIO10 GPIO20 GPIO21, pads 9-16 right row top to bottom 5V GND 3V3 GPIO4 GPIO3 GPIO2 GPIO1 GPIO0, footprint spoolwarden:ESP32-C3_SuperMini_Socket. Rows 15.24 mm apart, 2.54 mm pitch"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -428,7 +428,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "filament-kit:PN532_I2C_Module"
+		(symbol "spoolwarden:PN532_I2C_Module"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -667,7 +667,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "filament-kit:SSD1306_I2C_Module"
+		(symbol "spoolwarden:SSD1306_I2C_Module"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -2817,7 +2817,7 @@
 		)
 	)
 	(symbol
-		(lib_id "filament-kit:ESP32-C3_SuperMini")
+		(lib_id "spoolwarden:ESP32-C3_SuperMini")
 		(at 101.6 101.6 0)
 		(unit 1)
 		(body_style 1)
@@ -2847,7 +2847,7 @@
 				)
 			)
 		)
-		(property "Footprint" "filament-kit:ESP32-C3_SuperMini_Socket"
+		(property "Footprint" "spoolwarden:ESP32-C3_SuperMini_Socket"
 			(at 101.6 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -2974,7 +2974,7 @@
 		)
 	)
 	(symbol
-		(lib_id "filament-kit:PN532_I2C_Module")
+		(lib_id "spoolwarden:PN532_I2C_Module")
 		(at 167.64 76.2 0)
 		(unit 1)
 		(body_style 1)
@@ -3110,7 +3110,7 @@
 		)
 	)
 	(symbol
-		(lib_id "filament-kit:SSD1306_I2C_Module")
+		(lib_id "spoolwarden:SSD1306_I2C_Module")
 		(at 167.64 106.68 0)
 		(unit 1)
 		(body_style 1)
@@ -4479,7 +4479,7 @@
 				)
 			)
 		)
-		(property "Footprint" "filament-kit:SOT-23_BS170_Pinout"
+		(property "Footprint" "spoolwarden:SOT-23_BS170_Pinout"
 			(at 190.5 142.24 0)
 			(hide yes)
 			(show_name no)

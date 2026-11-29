@@ -6,7 +6,7 @@ buzzer, on an ESP32-C3 Super Mini. It reaches the Hub over Wi-Fi and HTTPS, and 
 air.
 
 The Tag Reader's Hub API, firmware build and update steps are in
-[reader/README.md](https://github.com/thompsonfabco/filament-kit/blob/main/reader/README.md). This guide covers the
+[reader/README.md](https://github.com/thompsonfabco/Spoolwarden/blob/main/reader/README.md). This guide covers the
 build, wiring, case, first flash and bench checks. The parts to buy are in [bom.md](bom.md), the checked data is in
 [catalogue.xml](catalogue.xml), and the circuit is the KiCad schematic in [kicad/](kicad/), exported as
 [images/schematic.svg](images/schematic.svg) and [images/schematic.pdf](images/schematic.pdf).
@@ -222,7 +222,7 @@ up. The models are licensed CC BY-NC-SA 4.0 ([licence](../../enclosures/LICENSE)
 ## First build and flash
 
 The firmware needs the Wi-Fi details, the Hub's base URL, the reader token and the update public key compiled in. The
-steps are in [reader/README.md](https://github.com/thompsonfabco/filament-kit/blob/main/reader/README.md):
+steps are in [reader/README.md](https://github.com/thompsonfabco/Spoolwarden/blob/main/reader/README.md):
 
 1. Create `src/secrets.h` from `src/secrets.example.h` and fill it in. Never commit it.
 2. Create the update signing key once, and put its public key in `secrets.h`.

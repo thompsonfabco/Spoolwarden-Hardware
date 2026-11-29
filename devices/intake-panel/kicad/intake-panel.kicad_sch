@@ -1452,7 +1452,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "filament-kit:AHT20_BMP280_Module"
+		(symbol "spoolwarden:AHT20_BMP280_Module"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -1655,7 +1655,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "filament-kit:AHT20"
+		(symbol "spoolwarden:AHT20"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -1847,7 +1847,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "filament-kit:BMP280_GY_6pin"
+		(symbol "spoolwarden:BMP280_GY_6pin"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -2075,7 +2075,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "filament-kit:Buzzer_3pin_Module"
+		(symbol "spoolwarden:Buzzer_3pin_Module"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -2249,7 +2249,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "filament-kit:ESP32-C3_SuperMini"
+		(symbol "spoolwarden:ESP32-C3_SuperMini"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -2275,7 +2275,7 @@
 					)
 				)
 			)
-			(property "Footprint" "filament-kit:ESP32-C3_SuperMini"
+			(property "Footprint" "spoolwarden:ESP32-C3_SuperMini"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2352,7 +2352,7 @@
 					)
 				)
 			)
-			(property "Pin_layout" "top view, USB at the top, pins down; right-side power module: pads 1-8 left row top to bottom GPIO5 GPIO6 GPIO7 GPIO8 GPIO9 GPIO10 GPIO20 GPIO21, pads 9-16 right row top to bottom 5V GND 3V3 GPIO4 GPIO3 GPIO2 GPIO1 GPIO0, footprint filament-kit:ESP32-C3_SuperMini_Socket. Rows 15.24 mm apart, 2.54 mm pitch"
+			(property "Pin_layout" "top view, USB at the top, pins down; right-side power module: pads 1-8 left row top to bottom GPIO5 GPIO6 GPIO7 GPIO8 GPIO9 GPIO10 GPIO20 GPIO21, pads 9-16 right row top to bottom 5V GND 3V3 GPIO4 GPIO3 GPIO2 GPIO1 GPIO0, footprint spoolwarden:ESP32-C3_SuperMini_Socket. Rows 15.24 mm apart, 2.54 mm pitch"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2668,7 +2668,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "filament-kit:MAX98357_Module"
+		(symbol "spoolwarden:MAX98357_Module"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -2694,7 +2694,7 @@
 					)
 				)
 			)
-			(property "Footprint" "filament-kit:MAX98357_Module"
+			(property "Footprint" "spoolwarden:MAX98357_Module"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2950,7 +2950,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "filament-kit:SSD1306_I2C_Module"
+		(symbol "spoolwarden:SSD1306_I2C_Module"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -3142,7 +3142,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "filament-kit:PN532_I2C_Module"
+		(symbol "spoolwarden:PN532_I2C_Module"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -6028,7 +6028,7 @@
 		)
 	)
 	(symbol
-		(lib_id "filament-kit:ESP32-C3_SuperMini")
+		(lib_id "spoolwarden:ESP32-C3_SuperMini")
 		(at 60.96 60.96 0)
 		(unit 1)
 		(body_style 1)
@@ -6058,7 +6058,7 @@
 				)
 			)
 		)
-		(property "Footprint" "filament-kit:ESP32-C3_SuperMini_Socket"
+		(property "Footprint" "spoolwarden:ESP32-C3_SuperMini_Socket"
 			(at 60.96 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -6135,7 +6135,7 @@
 				)
 			)
 		)
-		(property "Pin_layout" "top view, USB at the top, pins down; right-side power module: pads 1-8 left row top to bottom GPIO5 GPIO6 GPIO7 GPIO8 GPIO9 GPIO10 GPIO20 GPIO21, pads 9-16 right row top to bottom 5V GND 3V3 GPIO4 GPIO3 GPIO2 GPIO1 GPIO0, footprint filament-kit:ESP32-C3_SuperMini_Socket. Rows 15.24 mm apart, 2.54 mm pitch"
+		(property "Pin_layout" "top view, USB at the top, pins down; right-side power module: pads 1-8 left row top to bottom GPIO5 GPIO6 GPIO7 GPIO8 GPIO9 GPIO10 GPIO20 GPIO21, pads 9-16 right row top to bottom 5V GND 3V3 GPIO4 GPIO3 GPIO2 GPIO1 GPIO0, footprint spoolwarden:ESP32-C3_SuperMini_Socket. Rows 15.24 mm apart, 2.54 mm pitch"
 			(at 60.96 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -6380,7 +6380,7 @@
 		)
 	)
 	(symbol
-		(lib_id "filament-kit:Buzzer_3pin_Module")
+		(lib_id "spoolwarden:Buzzer_3pin_Module")
 		(at 355.6 175.26 0)
 		(unit 1)
 		(body_style 1)
@@ -7566,7 +7566,7 @@
 		)
 	)
 	(symbol
-		(lib_id "filament-kit:BMP280_GY_6pin")
+		(lib_id "spoolwarden:BMP280_GY_6pin")
 		(at 355.6 71.12 0)
 		(unit 1)
 		(body_style 1)
@@ -8835,7 +8835,7 @@
 		)
 	)
 	(symbol
-		(lib_id "filament-kit:MAX98357_Module")
+		(lib_id "spoolwarden:MAX98357_Module")
 		(at 137.16 60.96 0)
 		(unit 1)
 		(body_style 1)
@@ -8865,7 +8865,7 @@
 				)
 			)
 		)
-		(property "Footprint" "filament-kit:MAX98357_Module_Socket"
+		(property "Footprint" "spoolwarden:MAX98357_Module_Socket"
 			(at 137.16 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -9828,7 +9828,7 @@
 		)
 	)
 	(symbol
-		(lib_id "filament-kit:SSD1306_I2C_Module")
+		(lib_id "spoolwarden:SSD1306_I2C_Module")
 		(at 355.6 50.8 0)
 		(unit 1)
 		(body_style 1)
@@ -10133,7 +10133,7 @@
 		)
 	)
 	(symbol
-		(lib_id "filament-kit:AHT20_BMP280_Module")
+		(lib_id "spoolwarden:AHT20_BMP280_Module")
 		(at 355.6 91.44 0)
 		(unit 1)
 		(body_style 1)
@@ -10273,7 +10273,7 @@
 		)
 	)
 	(symbol
-		(lib_id "filament-kit:AHT20")
+		(lib_id "spoolwarden:AHT20")
 		(at 355.6 114.3 0)
 		(unit 1)
 		(body_style 1)
@@ -12241,7 +12241,7 @@
 		(uuid "68512277-8d3c-46e8-bcc2-b2e58df4af1e")
 	)
 	(symbol
-		(lib_id "filament-kit:PN532_I2C_Module")
+		(lib_id "spoolwarden:PN532_I2C_Module")
 		(at 355.6 142.24 0)
 		(unit 1)
 		(body_style 1)

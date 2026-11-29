@@ -81,7 +81,8 @@ BAN_KEYS = ("plain", "code_plain", "ota_plain")  # string lists in the JSON form
 # The project's public account name, allowed only as the account part of these link forms (host/account, or the bare
 # account/repo form tools use). Hosts are matched whole (github.com, www.github.com, ko-fi.com; no subdomain).
 PUBLIC_ACCOUNT_LINKS = ("github.com/thompsonfabco", "www.github.com/thompsonfabco", "ko-fi.com/thompsonfabco",
-                        "thompsonfabco/filament-kit", "thompsonfabco/filament-library")
+                        "thompsonfabco/spoolwarden", "thompsonfabco/spoolwarden-hardware",
+                        "thompsonfabco/spoolwarden-ha", "thompsonfabco/filament-library")
 PUBLIC_ACCOUNT = PUBLIC_ACCOUNT_LINKS[0].split("/", 1)[1]
 HOST_BEFORE = "_.-"  # with letters, digits and combining marks: what makes a host part of a longer name
 BARE_BEFORE = "\"'([<`"  # with whitespace: the only characters (besides the line start) that may precede the bare form

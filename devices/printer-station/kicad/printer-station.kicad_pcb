@@ -935,7 +935,7 @@
 			)
 		)
 	)
-	(footprint "filament-kit:ElectroCookie_Full"
+	(footprint "spoolwarden:ElectroCookie_Full"
 		(layer "F.Cu")
 		(uuid "5fc572d7-4078-43bc-828a-d1a88fffc507")
 		(at 100 100)
@@ -7132,7 +7132,7 @@
 			)
 		)
 	)
-	(footprint "filament-kit:ESP32-C3_SuperMini_Socket"
+	(footprint "spoolwarden:ESP32-C3_SuperMini_Socket"
 		(layer "F.Cu")
 		(uuid "a82879e6-f47c-42c4-be6f-23825ccc5801")
 		(at 107.67 133.62 90)

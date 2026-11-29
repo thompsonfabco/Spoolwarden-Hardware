@@ -6,7 +6,7 @@ optional PN532 tag reader. It is built on an ESP32-C3 Super Mini and plugs into 
 covers firmware 11 and later.
 
 The display's behaviour, its serial protocol, the speech format and the firmware update notes are in Spoolwarden's
-[station/PANEL.md](https://github.com/thompsonfabco/filament-kit/blob/main/station/PANEL.md). This guide covers the
+[station/PANEL.md](https://github.com/thompsonfabco/Spoolwarden/blob/main/station/PANEL.md). This guide covers the
 parts, wiring, assembly, first flash and bench checks. The checked data for this device is in
 [catalogue.xml](catalogue.xml), and the parts to buy, with Amazon listing links, are in [bom.md](bom.md). The
 through-hole board's circuit is the KiCad schematic in [kicad/](kicad/), exported as
@@ -122,7 +122,7 @@ Make each harness with the header's pin order at the plug.
 3. Plug each harness into its labelled header with pin 1 to pin 1.
 
 J3 and J4 carry the same signals, as do J1, J2 and J7. If the buttons end up swapped, set `panel_swap` as
-[PANEL.md](https://github.com/thompsonfabco/filament-kit/blob/main/station/PANEL.md) describes instead of rewiring.
+[PANEL.md](https://github.com/thompsonfabco/Spoolwarden/blob/main/station/PANEL.md) describes instead of rewiring.
 
 ## Order the through-hole board
 
@@ -400,7 +400,7 @@ A new C3 has no firmware, so it can't answer `HELLO`.
 2. Plug the display into the Weigh Station and run:
 
    ```
-   sudo filament-kit station flash-panel
+   sudo spoolwarden weigh-station flash-display
    ```
 
 3. The command stops the Weigh Station service and lists the C3 ports that give no `HELLO`. It names each port and asks

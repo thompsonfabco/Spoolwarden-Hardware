@@ -18,7 +18,7 @@ jobs:
       # of this repository.
       - uses: actions/checkout@v4
         with:
-          repository: thompsonfabco/filament-kit
+          repository: thompsonfabco/Spoolwarden
           ref: main
           path: kit
 
@@ -53,7 +53,7 @@ jobs:
 
       - uses: actions/checkout@v4
         with:
-          repository: thompsonfabco/filament-kit
+          repository: thompsonfabco/Spoolwarden
           ref: main
           path: kit
 

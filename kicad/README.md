@@ -4,11 +4,11 @@ If you enjoy what I do, consider supporting me! Every little bit means the world
 
 The parts the stock KiCad 10 libraries don't have, shared by every device project under `devices/<device>/kicad/`.
 
-- `filament-kit.kicad_sym`: the symbol library, nickname `filament-kit`.
-- `filament-kit.pretty/`: the footprint library, nickname `filament-kit`.
+- `spoolwarden.kicad_sym`: the symbol library, nickname `spoolwarden`.
+- `spoolwarden.pretty/`: the footprint library, nickname `spoolwarden`.
 
 Add both to a project's library tables with the paths relative to the project, for example
-`${KIPRJMOD}/../../../kicad/filament-kit.kicad_sym`.
+`${KIPRJMOD}/../../../kicad/spoolwarden.kicad_sym`.
 
 Every module symbol carries `Vmax` (volts), `Imax` (amperes), `Imax_basis` and `Datasheet`, copied from
 [the Weigh Station display catalogue](../devices/intake-panel/catalogue.xml). Where the catalogue says UNCONFIRMED, so does the symbol.
@@ -17,8 +17,8 @@ Every module symbol carries `Vmax` (volts), `Imax` (amperes), `Imax_basis` and `
 
 | Symbol | What it is | Pins | Footprint | Source |
 |---|---|---|---|---|
-| `ESP32-C3_SuperMini` | ESP32-C3 Super Mini board (U1) | 1-8 GPIO5 GPIO6 GPIO7 GPIO8 GPIO9 GPIO10 GPIO20 GPIO21 (the GPIO row), 9-16 5V GND 3V3 GPIO4 GPIO3 GPIO2 GPIO1 GPIO0 (the power row), each top to bottom with USB at the top. Seen from above with USB at the top, the power row is on the right (see [Module](#module)). GPIO11-19 aren't on the header | `filament-kit:ESP32-C3_SuperMini` | Limits: catalogue U1, ESP32-C3 datasheet. Pin order, row spacing and pitch: photo and measurement of the board in hand |
-| `MAX98357_Module` | AITRIP MAX98357 I2S amplifier module (U2) | 1 LRC, 2 BCLK, 3 DIN, 4 GAIN, 5 SD, 6 GND, 7 VIN (header), 8 OUT- and 9 OUT+ (screw terminal - and +) | `filament-kit:MAX98357_Module` | Limits: catalogue U2, MAX98357A datasheet. Pin order: photo of the board in hand (silk V914) |
+| `ESP32-C3_SuperMini` | ESP32-C3 Super Mini board (U1) | 1-8 GPIO5 GPIO6 GPIO7 GPIO8 GPIO9 GPIO10 GPIO20 GPIO21 (the GPIO row), 9-16 5V GND 3V3 GPIO4 GPIO3 GPIO2 GPIO1 GPIO0 (the power row), each top to bottom with USB at the top. Seen from above with USB at the top, the power row is on the right (see [Module](#module)). GPIO11-19 aren't on the header | `spoolwarden:ESP32-C3_SuperMini` | Limits: catalogue U1, ESP32-C3 datasheet. Pin order, row spacing and pitch: photo and measurement of the board in hand |
+| `MAX98357_Module` | AITRIP MAX98357 I2S amplifier module (U2) | 1 LRC, 2 BCLK, 3 DIN, 4 GAIN, 5 SD, 6 GND, 7 VIN (header), 8 OUT- and 9 OUT+ (screw terminal - and +) | `spoolwarden:MAX98357_Module` | Limits: catalogue U2, MAX98357A datasheet. Pin order: photo of the board in hand (silk V914) |
 | `MAX98357A_TQFN` | MAX98357A I2S class-D amplifier chip (U2 on the Weigh Station display's JLCPCB board) | 1 DIN, 2 GAIN_SLOT, 3/11/15 GND, 4 SD_MODE, 5/6/12/13 NC, 7/8 VDD, 9 OUTP, 10 OUTN, 14 LRCLK, 16 BCLK, 17 exposed pad | stock `Package_DFN_QFN:TQFN-16-1EP_3x3mm_P0.5mm_EP1.23x1.23mm` | The stock `Audio:MAX98357A` symbol with the exposed pad (17) made passive, so it can join GND without an ERC warning. Limits: MAX98357A datasheet |
 | `SSD1306_I2C_Module` | SSD1306 128x64 OLED module, I2C 0x3C (U3) | 1 GND, 2 VCC, 3 SCL, 4 SDA | stock `PinHeader_1x04_P2.54mm_Vertical` | Limits: catalogue U3, SSD1306 datasheet. Pin order: photo of the board in hand |
 | `BMP280_GY_6pin` | GY-BME/P280 board carrying a BMP280 (U4): temperature and pressure only. For humidity, fit the AHT20 + BMP280 board (U5) instead | 1 VCC, 2 GND, 3 SCL, 4 SDA, 5 CSB, 6 SDO | stock `PinHeader_1x06_P2.54mm_Vertical` | `Vmax` 4.25 V: BMP280 datasheet (catalogue's BMP280 entry). Board name and pin order: photo; the chip is confirmed as a BMP280 (the photo alone can't tell BME280 from BMP280). The board has its own resistors: CSB is pulled high (I2C), SDO sets address 0x76 or 0x77 and the firmware tries both, so the Weigh Station display leaves CSB and SDO unconnected |

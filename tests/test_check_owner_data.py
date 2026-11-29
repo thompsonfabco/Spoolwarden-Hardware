@@ -374,15 +374,15 @@ def test_two_word_term_drawn_as_positioned_tj_without_space_is_found(tmp_path):
 # this file does not trip the owner scan itself.
 NAME = "thompson" + "fabco"
 BS = chr(92)
-HOST_LINKS = [f"github.com/{NAME}", f"ko-fi.com/{NAME}", f"{NAME}/filament-kit", f"{NAME}/filament-library",
-              f"{NAME}/filament-kit-hardware"]
+HOST_LINKS = [f"github.com/{NAME}", f"ko-fi.com/{NAME}", f"{NAME}/spoolwarden", f"{NAME}/filament-library",
+              f"{NAME}/spoolwarden-hardware"]
 
 
 @pytest.mark.parametrize("line", [
     f"github.com/{NAME}",
     f"GitHub.com/{NAME.upper()}/Some-Repo",
     f"Ko-Fi.com/{NAME.title()}",
-    f"https://github.com/{NAME}/filament-kit-hardware",
+    f"https://github.com/{NAME}/spoolwarden-hardware",
     f"https://www.github.com/{NAME}",
     f"https://ko-fi.com/{NAME}",
     f"[Support](https://ko-fi.com/{NAME})",
@@ -391,14 +391,21 @@ HOST_LINKS = [f"github.com/{NAME}", f"ko-fi.com/{NAME}", f"{NAME}/filament-kit",
     f"see https://github.com/{NAME}.",
     f"see github.com/{NAME} now",
     f"see github.com/{NAME}\tnow",
-    f"clone {NAME}/filament-kit",
+    f"clone {NAME}/spoolwarden",
     f"clone {NAME.upper()}/FILAMENT-LIBRARY please",
-    f"uses {NAME}/filament-kit-hardware.",
-    f'"{NAME}/filament-kit"',
-    f"({NAME}/filament-kit)",
+    f"uses {NAME}/spoolwarden-hardware.",
+    f'"{NAME}/spoolwarden"',
+    f"({NAME}/spoolwarden)",
 ])
 def test_account_name_inside_its_own_links_passes(line):
     assert cod.scan_text("f", line, [NAME]) == []
+
+
+@pytest.mark.parametrize("repo", ["Spoolwarden", "Spoolwarden-Hardware", "Spoolwarden-HA", "spoolwarden-ha"])
+def test_account_name_inside_a_link_to_each_spoolwarden_repository_passes(repo):
+    assert cod.scan_text("f", f"https://github.com/{NAME}/{repo}", [NAME]) == []
+    assert cod.scan_text("f", f"clone {NAME}/{repo}", [NAME]) == []
+    assert term_hits(f"made by {NAME}/x{repo}", [NAME]) == ["f:1: owner term #1"]
 
 
 def term_hits(text, words):
@@ -411,7 +418,7 @@ def term_hits(text, words):
     f"user@{NAME}.com",
     f"{NAME}.local",
     f"{NAME}.github.io",
-    f"/home/{NAME}/filament-kit",
+    f"/home/{NAME}/spoolwarden",
     f"C:{BS}Users{BS}{NAME}",
     f"notgithub.com/{NAME}/x",
     f"github.com.example.org/{NAME}",
@@ -428,22 +435,22 @@ def term_hits(text, words):
     f"{NAME} and https://ko-fi.com/{NAME}",
     f"github.com/other/{NAME}",
     f"github.com/{NAME[:-1]}/x {NAME}",
-    f"x{NAME}/filament-kit",
-    f"-{NAME}/filament-kit",
-    f".{NAME}/filament-kit",
-    f"/{NAME}/filament-kit",
-    f"{BS}{NAME}{BS}filament-kit",
-    f"a@{NAME}/filament-kit",
+    f"x{NAME}/spoolwarden",
+    f"-{NAME}/spoolwarden",
+    f".{NAME}/spoolwarden",
+    f"/{NAME}/spoolwarden",
+    f"{BS}{NAME}{BS}spoolwarden",
+    f"a@{NAME}/spoolwarden",
     f"{NAME}/other-repo",
     f"{NAME}/filament",
-    f"{NAME}x/filament-kit",
+    f"{NAME}x/spoolwarden",
 ])
 def test_account_name_elsewhere_stays_a_hit(line):
     assert term_hits(line, [NAME]) == ["f:1: owner term #1"]
 
 
 def test_longer_repository_name_with_an_allowed_prefix_is_covered():
-    assert cod.scan_text("f", f"{NAME}/filament-kitchen-sink", [NAME]) == []
+    assert cod.scan_text("f", f"{NAME}/spoolwarden-kitchen-sink", [NAME]) == []
 
 
 def test_another_term_in_an_allowed_link_is_still_a_hit():
@@ -467,10 +474,10 @@ def test_dotted_capital_i_term_is_matched_as_without_the_allowance():  # L2
 
 
 @pytest.mark.parametrize("line", [
-    f"~{NAME}/filament-kit",
-    f"C:{NAME}/filament-kit",
-    f"nas:{NAME}/filament-kit",
-    f"HOME={NAME}/filament-kit",
+    f"~{NAME}/spoolwarden",
+    f"C:{NAME}/spoolwarden",
+    f"nas:{NAME}/spoolwarden",
+    f"HOME={NAME}/spoolwarden",
     f"x_github.com/{NAME}",
     f"_ko-fi.com/{NAME}",
     f"İgithub.com/{NAME}",
@@ -483,7 +490,7 @@ def test_boundary_before_a_link_form_is_a_whitelist(line):  # L3
 
 @pytest.mark.parametrize("line", [
     f"gıthub.com/{NAME}",
-    f"{NAME}/fılament-kit",
+    f"{NAME}/fılament-library",
     f"ko-fı.com/{NAME}",
 ])
 def test_dotless_i_does_not_complete_a_link_form(line):  # L4
@@ -505,7 +512,7 @@ def test_what_follows_the_account_name_in_a_host_form_is_a_whitelist(line):  # L
 @pytest.mark.parametrize("line", [
     f"github.com/{NAME}.", f"github.com/{NAME}. next", f"github.com/{NAME}.)", f"github.com/{NAME}, ok",
     f"(github.com/{NAME}).", f"github.com/{NAME}?x", f"github.com/{NAME}#top", f"see ko-fi.com/{NAME}!",
-    f"`{NAME}/filament-kit`", f"<{NAME}/filament-kit>", f"[{NAME}/filament-kit]",
+    f"`{NAME}/spoolwarden`", f"<{NAME}/spoolwarden>", f"[{NAME}/spoolwarden]",
 ])
 def test_usual_punctuation_around_a_link_is_excused(line):
     assert cod.scan_text("f", line, [NAME]) == []
@@ -513,7 +520,7 @@ def test_usual_punctuation_around_a_link_is_excused(line):
 
 def test_dotless_i_forms_are_hits_and_plain_forms_are_not():  # L4 (exact strings)
     assert term_hits(f"gıthub.com/{NAME}", [NAME]) == ["f:1: owner term #1"]
-    assert term_hits(f"{NAME}/fılament-kit", [NAME]) == ["f:1: owner term #1"]
+    assert term_hits(f"{NAME}/fılament-library", [NAME]) == ["f:1: owner term #1"]
     assert term_hits(f"github.com/{NAME}", [NAME]) == []
 
 
@@ -558,7 +565,7 @@ def drawn(tmp_path, first, second):
 def test_account_links_in_pdf_text_split_over_runs(tmp_path):
     for first, second in [(f"see github.com/{NAME[:6]}", f"{NAME[6:]}/x)"),
                           (f"see Ko-Fi.com/{NAME[:6]}", f"{NAME[6:]}"),
-                          (f"clone {NAME[:6]}", f"{NAME[6:]}/filament-kit"),
+                          (f"clone {NAME[:6]}", f"{NAME[6:]}/spoolwarden"),
                           (f"https://github.com/{NAME[:6]}", f"{NAME[6:]}.")]:
         p = drawn(tmp_path, first, second)
         assert [t for _, t in cod.pdf_text(p.read_bytes())] == [[first, second]]
@@ -622,7 +629,7 @@ def test_split_mention_is_reported_even_beside_a_whole_mention_in_a_link(tmp_pat
 @pytest.mark.parametrize("runs", [
     [f"github.com/{NAME}"],
     [f"github.com/{NAME} and ko-fi.com/{NAME}"],
-    [f"github.com/{NAME} ", f"ko-fi.com/{NAME} ", f"{NAME}/filament-kit"],
+    [f"github.com/{NAME} ", f"ko-fi.com/{NAME} ", f"{NAME}/spoolwarden"],
 ])
 def test_whole_mentions_only_inside_links_report_nothing_in_a_pdf(tmp_path, runs):
     assert cod.scan_file(drawn_runs(tmp_path, runs), "k.pdf", [NAME]) == []
@@ -656,11 +663,11 @@ TWO_WORDS = f"{NAME[:8].title()} {NAME[8:].title()}"  # the name spelled as two 
     ["See", f"github.com/{NAME}"],
     [f"github.com/{NAME}", "Support"],
     [f"ko-fi.com/{NAME}", "and more"],
-    ["clone", f"{NAME}/filament-kit"],
-    ["x", f"https://github.com/{NAME}/filament-kit-hardware", "y"],
-    [f"github.com/{NAME[:6]}", f"{NAME[6:]}/filament-kit"],
+    ["clone", f"{NAME}/spoolwarden"],
+    ["x", f"https://github.com/{NAME}/spoolwarden-hardware", "y"],
+    [f"github.com/{NAME[:6]}", f"{NAME[6:]}/spoolwarden"],
     [f"github.com/{NAME[:6]}", NAME[6:]],
-    [f"{NAME[:6]}", f"{NAME[6:]}/filament-kit"],
+    [f"{NAME[:6]}", f"{NAME[6:]}/spoolwarden"],
     [f"ko-fi.com/{NAME} ", f"github.com/{NAME[:4]}", f"{NAME[4:]}/x"],
 ])
 def test_whole_link_in_a_run_of_its_own_next_to_a_run_without_a_space_reports_nothing(tmp_path, runs):  # M
@@ -673,7 +680,7 @@ def test_whole_link_in_a_run_of_its_own_next_to_a_run_without_a_space_reports_no
     [f"github.com/{NAME[:6]}", f"{NAME[6:]}x"],
     [f"seegithub.com/{NAME[:6]}", f"{NAME[6:]}"],
     [NAME[:6], f"{NAME[6:]}", f"ko-fi.com/{NAME}"],
-    [f"x{NAME[:6]}", f"{NAME[6:]}/filament-kit"],
+    [f"x{NAME[:6]}", f"{NAME[6:]}/spoolwarden"],
 ])
 def test_split_mention_without_spaces_is_still_reported(tmp_path, runs):  # M
     assert pdf_hits(tmp_path, runs) == JOINED
@@ -687,9 +694,9 @@ def test_split_mention_without_spaces_is_still_reported(tmp_path, runs):  # M
     [f"ko-fi.com/ {NAME[:6]}", NAME[6:]],
     [f"github.com/{NAME[:6]} ", f" {NAME[6:]}"],
     [f"github.com/ {NAME[:6]}", f"{NAME[6:]}"],
-    [f"{NAME[:6]} ", f"{NAME[6:]}/filament-kit"],
-    [f"{NAME[:6]}", f" {NAME[6:]}/filament-kit"],
-    ["x ", NAME[:6], f"{NAME[6:]}/filament -kit"],
+    [f"{NAME[:6]} ", f"{NAME[6:]}/spoolwarden"],
+    [f"{NAME[:6]}", f" {NAME[6:]}/spoolwarden"],
+    ["x ", NAME[:6], f"{NAME[6:]}/filament -library"],
 ])
 def test_whitespace_inside_a_link_form_is_not_a_link(tmp_path, runs):  # L1
     assert pdf_hits(tmp_path, runs) == JOINED
@@ -717,14 +724,14 @@ def test_a_mention_the_glued_text_does_not_hold_is_judged_as_before(tmp_path, mo
 @pytest.mark.parametrize("line", [
     f"Ko-fi.com/{NAME}",
     f"KO-FI.COM/{NAME}",
-    f"{NAME}/filament-Kit",
-    f"{NAME}/filament-KIT",
+    f"{NAME}/ſpoolwarden",
+    f"{NAME}/ſpoolwarden-hardware",
     f"gİthub.com/{NAME}",
     f"gıthub.com/{NAME}",
     f"github.com/{NAME}ſ",
     f"github.com/{NAME}K",
-    f"ſ{NAME}/filament-kit",
-    f"K{NAME}/filament-kit",
+    f"ſ{NAME}/spoolwarden",
+    f"K{NAME}/spoolwarden",
     f"github.com/{NAME}/x K{NAME}",
 ])
 def test_non_ascii_letters_do_not_complete_or_surround_a_link_form(line):  # L2
@@ -733,14 +740,14 @@ def test_non_ascii_letters_do_not_complete_or_surround_a_link_form(line):  # L2
 
 def test_non_ascii_letters_do_not_complete_a_link_form_in_a_pdf(tmp_path):  # L2
     assert pdf_hits(tmp_path, ["x", "see Ko-fi.com/" + NAME[:6], NAME[6:]]) == JOINED
-    assert pdf_hits(tmp_path, [NAME[:6], f"{NAME[6:]}/filament-Kit"]) == JOINED
+    assert pdf_hits(tmp_path, [NAME[:6], f"{NAME[6:]}/ſpoolwarden"]) == JOINED
 
 
 @pytest.mark.parametrize("line", [
     f"`github.com/{NAME}`",
     f"`https://ko-fi.com/{NAME}`",
     f"`github.com/{NAME}.`",
-    f"`{NAME}/filament-kit`",
+    f"`{NAME}/spoolwarden`",
 ])
 def test_a_backtick_around_a_link_is_excused(line):  # L4
     assert term_hits(line, [NAME]) == []
@@ -748,7 +755,7 @@ def test_a_backtick_around_a_link_is_excused(line):  # L4
 
 PRINTABLE = [chr(c) for c in range(32, 127)]
 HOSTS = ["github.com", "www.github.com", "ko-fi.com"]
-BARES = [f"{NAME}/filament-kit", f"{NAME}/filament-library"]
+BARES = [f"{NAME}/spoolwarden", f"{NAME}/filament-library"]
 # every character a form accepts at each position; the tests below assert a hit for every other printable ASCII character
 BEFORE_HOST_OK = " !\"#$%&'()*+,/:;<=>?@[\\]^`{|}~"  # all but letters, digits and _ . -
 AFTER_NAME_OK = " )]}>\"',;:!?#/`."  # a "." is excused at the end of the line; AFTER_DOT_OK is what may follow it
@@ -793,8 +800,8 @@ def test_every_character_before_a_bare_form(bare):  # L5
 
 @pytest.mark.parametrize("term", [NAME.title(), NAME.upper(), NAME[:6] + NAME[6:].upper()])
 def test_account_term_in_any_case_is_excused_only_in_links(term):  # L5
-    for line in (f"github.com/{NAME}", f"Ko-Fi.com/{NAME.upper()}/x", f"{NAME}/filament-kit",
-                 f"see {NAME.title()}/Filament-Kit"):
+    for line in (f"github.com/{NAME}", f"Ko-Fi.com/{NAME.upper()}/x", f"{NAME}/spoolwarden",
+                 f"see {NAME.title()}/Spoolwarden"):
         assert cod.scan_text("f", line, [term]) == [], line
     assert term_hits(f"made by {NAME}", [term]) == ["f:1: owner term #1"]
     assert term_hits(f"made by {NAME.upper()} github.com/{NAME}", [term]) == ["f:1: owner term #1"]
@@ -813,9 +820,9 @@ def head_hits(text, words):
     ("Ko", ["k"]),
     ("ſ", ["s"]),
     ("ſo", ["so"]),
-    ("ﬁlament-kit", ["filament-kit"]),
-    ("filament-Kit", ["filament-kit"]),
-    ("filament-Kit", ["filament-Kit"]),
+    ("ﬁlament-library", ["filament-library"]),
+    ("spoolwarden-Kit", ["spoolwarden-kit"]),
+    ("spoolwarden-Kit", ["spoolwarden-Kit"]),
     ("İzmir", ["izmir", "İzmir", "i̇zmir"]),
     ("i̇zmir ızmir", ["izmir", "İZMIR", "ızmir"]),
     ("straße", ["strasse", "STRAẞE"]),
