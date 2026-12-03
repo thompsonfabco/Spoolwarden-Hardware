@@ -342,7 +342,7 @@ The I2C bus (SDA, SCL) needs pull-up resistors to 3V3; one set on the bus serves
 - **Through-hole board:** keep the sensor board's, or fit RI1 and RI2 (4.7 kΩ) if no module has any.
 - **Protoboard:** keep the sensor board's. The build has no RI1 or RI2.
 - **JLCPCB board:** the board has no pull-ups and no pull-up pads. It relies on the OLED, air sensor and PN532 modules
-  carrying their own, and whether the modules you have do is UNVERIFIED: nothing in this repo has checked them.
+  providing pull-ups; their presence must be verified on the actual modules.
 
 Check each module before you wire it, SDA and SCL separately. With the module unpowered and not connected to the board,
 put a multimeter on resistance, the red lead on the module's VCC (or VIN) pin and the black lead on SDA, read it, then
@@ -498,7 +498,7 @@ The STEP files are named differently from the parts:
 1. Screw the board to the Base Plate's mount points on its two M3 holes, each 7.75 mm in from a short edge
    ([standard](../../standard.md#assembly-and-enclosures)), on standoffs. The four M2 holes are free.
 2. Put the Yellow Button, the Red Button and the OLED in their holes in the Main Housing. On the full case, put the
-   buzzer in its front hole; on the simple case the repo gives no buzzer position, so place it as you choose.
+   buzzer in its front hole; on the simple case choose a suitable buzzer position.
 3. Hold the climate sensor at its side hole with the Sensor Clip (simple case) or the Sensor Hold-down strap (full case).
 4. On the full case, mount the speaker on the Speaker mount inside the Main Housing and fit the Speaker Grille on its
    mount. On the simple case, which has no Speaker mount or grille, place the speaker as you choose.
