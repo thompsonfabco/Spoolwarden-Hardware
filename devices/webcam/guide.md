@@ -10,7 +10,7 @@ recognise the spool. The webcam is a bought part with no Spoolwarden firmware. T
 |---|---|---|---|
 | CAM1 | USB webcam that gives 1080p MJPEG | 1 | Spool picture |
 
-Its electrical limits are UNCONFIRMED in [catalogue.xml](catalogue.xml): no source was read for them. It is
+Electrical limits remain UNCONFIRMED; see [catalogue.xml](catalogue.xml). It is
 bus-powered from the Weigh Station's USB. Choose a camera that offers 1920x1080 in MJPEG.
 
 ## How the Weigh Station finds it
