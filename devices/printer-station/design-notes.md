@@ -1,7 +1,6 @@
 # Tag Reader design notes
 
-Maintainer notes for the Tag Reader (`printer-station`): the reasoning, datasheet figures and open points behind
-[guide.md](guide.md). The guide holds every build step.
+Design rationale, datasheet specifications and outstanding validation for the Tag Reader (`printer-station`). See the [build guide](guide.md) for assembly instructions.
 
 ## Pins
 
@@ -54,8 +53,7 @@ The C3 drives the gate at only 3.3 V, and the BS170 barely conducts there:
   3.3 V. Both are estimates read from the curves (UNCONFIRMED as figures), not ratings.
 - The 500 mA rating is for full gate drive and doesn't apply here.
 
-So the buzzer's 119 mA peak may be more than a BS170 passes at a 3.3 V gate, and the [bench check](guide.md#buzzer-driver)
-settles it. If the BS170 is weak, the [guide](guide.md#buzzer-driver) says how to replace it with a logic-level N-MOSFET, for example an AO3400A
+So the buzzer's 119 mA peak may be more than a BS170 passes at a 3.3 V gate, Verify this using the [bench check](guide.md#buzzer-driver). If the BS170 is weak, the [guide](guide.md#buzzer-driver) says how to replace it with a logic-level N-MOSFET, for example an AO3400A
 on a SOT-23 adapter. Add the replacement to the catalogue with its datasheet limits. The 2N7000 is not a fix here: its
 gate threshold and RDS(on) ratings are about the same as the BS170's.
 
@@ -108,7 +106,7 @@ carries its antenna; the board keeps tracks, vias and the GND pour out from unde
   of the two public KiCad rotation tables checked has a correction for it, but correct it in the preview if the band
   shows elsewhere.
 - **Q1:** the CPL gives Q1 a rotation of 0 where the KiCad board has 180. The 180° offset is the same correction the
-  Weigh Station display's JLCPCB board uses for its SOT-23 parts, and the preview check settles it: correct the
+  Weigh Station display's JLCPCB board uses for its SOT-23 parts, Verify the placement preview and correct the
   rotation if a part shows otherwise.
 
 ## Protoboard drawing check
@@ -133,7 +131,7 @@ with the columns, and the link pads sit beside the M3 holes as drawn.
 Power comes from the USB 5 V into the C3. The C3's 3V3 regulator feeds every module except the buzzer, which
 runs from the C3's 5V pin and draws up to 119 mA while it sounds. The PN532 is the largest load on 3V3: its short
 form data sheet (Rev. 1.2, Table 1) gives a continuous total current of 91 mA typical and 140 mA at most. The Super
-Mini's 3V3 regulator rating is not in the sources found (UNCONFIRMED), so the bench checklist measures the USB
+Mini's 3V3 regulator rating remains unconfirmed, so the bench checklist measures the USB
 current and the 3V3 rail during a tag read.
 
 ## Case
