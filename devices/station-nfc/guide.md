@@ -15,7 +15,7 @@ the Weigh Station counts the same tag from either reader within 2 s as one tap.
 |---|---|---|---|
 | U1 | Teyleten PN532 V2.0 USB NFC reader, on-board CH340E | 1 | Tag reader and USB link to the Weigh Station |
 
-The datasheet limits of U1 are UNCONFIRMED in [catalogue.xml](catalogue.xml): no source was read for them. It is
+U1's datasheet limits remain UNCONFIRMED; see [catalogue.xml](catalogue.xml). It is
 bus-powered from the Weigh Station's USB 5 V.
 
 ## Setup
@@ -60,7 +60,9 @@ Teyleten board that port is the on-board CH340E's (vendor `1a86`), but any other
 same way. The display is an ESP32-C3 on a native USB port, so it doesn't appear as a `ttyUSB` port. To pin a port, set
 `NFC_DEVICE` to an nfcpy path such as `tty:USB0:pn532`.
 
-## Baud rate and the 921600 wedge
+<a id="baud-rate-and-the-921600-wedge"></a>
+
+## Baud rate recovery
 
 The PN532 keeps its UART speed until it loses power. nfcpy opens it at 115200, moves it to 921600 baud, and sets it
 back to 115200 when it closes. If the Weigh Station stops without that close, the reader stays at 921600 and every
