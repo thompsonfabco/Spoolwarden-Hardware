@@ -106,7 +106,7 @@ carries its antenna; the board keeps tracks, vias and the GND pour out from unde
   of the two public KiCad rotation tables checked has a correction for it, but correct it in the preview if the band
   shows elsewhere.
 - **Q1:** the CPL gives Q1 a rotation of 0 where the KiCad board has 180. The 180° offset is the same correction the
-  Weigh Station display's JLCPCB board uses for its SOT-23 parts, Verify the placement preview and correct the
+  Weigh Station display's JLCPCB board uses for its SOT-23 parts. Verify the placement preview and correct the
   rotation if a part shows otherwise.
 
 ## Protoboard drawing check
