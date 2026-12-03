@@ -1,7 +1,6 @@
 # Weigh Station NFC reader guide (Teyleten PN532 V2.0, USB)
 
-The external USB reader for the Weigh Station is the Teyleten PN532 V2.0. It is a bought part with no Spoolwarden
-firmware: it has a mini USB socket and an on-board CH340E, so it plugs straight into the Weigh Station and
+The external USB reader for the Weigh Station is the Teyleten PN532 V2.0. It is a commercially available USB device that does not run Spoolwarden firmware: it has a mini USB socket and an on-board CH340E, so it plugs straight into the Weigh Station and
 needs no adapter or wiring. The Weigh Station talks to it with nfcpy. The checked data is in
 [catalogue.xml](catalogue.xml), and the parts to buy, with Amazon listing links, are in [bom.md](bom.md).
 
@@ -84,8 +83,7 @@ Any PN532 board in HSU mode on a CH340 or PL2303 USB serial adapter works, becau
 four female to female jumper wires.
 
 1. With the board unpowered, set its interface switches (usually labelled SEL0 and SEL1 or I0 and I1) both OFF (0) for
-   HSU. This is the setting on common boards, but it is UNCONFIRMED for yours: check the table printed on its
-   silkscreen.
+   HSU. Verify the setting against the module's silkscreen; switch assignments vary by board.
 2. Wire the board to the adapter, crossing TX and RX (the adapter's TX goes to the board's RX, and the adapter's RX
    goes to the board's TX). On an Elechouse NFC Module V3 the back of its 4-pin header is labelled GND VCC TXD RXD: TXD
    goes to the adapter's RX, and RXD goes to the adapter's TX.
