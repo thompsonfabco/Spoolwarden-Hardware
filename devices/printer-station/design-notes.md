@@ -63,8 +63,7 @@ gate threshold and RDS(on) ratings are about the same as the BS170's.
 JLCPCB schematic (`kicad-smt/printer-station-smt.kicad_sch`) names Q1 AO3400A and the through-hole schematic names the
 BS170; the footprint, part number and data differ with it. Its SOT-23 footprint numbers the pads to the BS170's drain,
 gate and source, so the wiring is the same. Its LCSC listing gives VDS 30 V, ID 5.7 A, a gate threshold of 1.45 V and RDS(on) 48 mΩ at VGS = 2.5 V, so unlike the BS170 it
-is specified below the C3's 3.3 V gate. The bench check still applies to it: nothing here has measured the buzzer on
-this board.
+is specified below the C3's 3.3 V gate. The bench check still applies to it: buzzer operation on this board remains unverified.
 
 ## Module pin orders
 
@@ -143,7 +142,7 @@ The case's fit against this build is unchecked. Record the result in the [guide'
 
 ## To confirm
 
-Values marked UNCONFIRMED in these notes, the catalogue or the schematic, and the photos that would settle them:
+Outstanding component and assembly validation:
 
 - **PN532 supply:** which pin VCC feeds on this module (VBAT direct or through a regulator), from a photo of the
   module's back.
@@ -154,8 +153,8 @@ Values marked UNCONFIRMED in these notes, the catalogue or the schematic, and th
 - **BS170 at a 3.3 V gate:** whether it passes the buzzer's 119 mA peak ([Buzzer driver](#buzzer-driver)).
 - **JLCPCB placement rotation of D1 and Q1:** whether the CPL rotations match JLCPCB's convention for the SMA and
   SOT-23 packages, from the placement preview.
-- **M7 datasheet:** not read; its figures come from the LCSC listing.
-- **AO3400A datasheet:** not read; its figures come from the LCSC listing.
+- **M7:** electrical figures are from the LCSC listing and remain unverified against the datasheet.
+- **AO3400A:** electrical figures are from the LCSC listing and remain unverified against the datasheet.
 - **Case fit** against this build.
 - **Antenna position** on the Super Mini: the board's keep-out assumes the antenna is at the end away from the
   USB socket.
