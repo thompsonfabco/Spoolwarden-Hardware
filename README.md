@@ -5,11 +5,11 @@ If you enjoy what I do, consider supporting me! Every little bit means the world
 Hardware designs for the peripheral devices of [Spoolwarden](https://github.com/thompsonfabco/Spoolwarden): the
 standard they share, build guides, wiring, parts, enclosures and bench results.
 
-Firmware and the Weigh Station code that talks to these devices live in Spoolwarden, not here.
+Firmware and Weigh Station device integration are maintained in the Spoolwarden repository.
 
 ## Devices
 
-Each name links to the device's build guide. Directory names are in brackets.
+Each device links to its build guide; repository directory names are in parentheses.
 
 | Device | What it is | Boards and status |
 |---|---|---|
