@@ -78,13 +78,11 @@ holds the top paste layer for the stencil.
 ## JLCPCB order
 
 The CPL gives Q1 and Q2 a rotation of 90 where the KiCad board has -90. The 180° offset is intended: it is the usual
-correction for JLCPCB's SOT-23 orientation, and the [placement preview check](guide.md#order-the-jlcpcb-board)
-settles it.
+correction for JLCPCB's SOT-23 orientation, Verify the rotation using the [placement preview check](guide.md#order-the-jlcpcb-board).
 
 The CPL gives U2 a rotation of 90 where the KiCad board has 180. The -90° offset corrects for JLCPCB's orientation of
 this TQFN package: with KiCad's 180 the placement preview showed the chip's pin 1 dot a quarter turn from the
-silkscreen's pin 1 mark. No board has been assembled with the corrected file, so the
-[placement preview check](guide.md#order-the-jlcpcb-board) still settles it.
+silkscreen's pin 1 mark. No board has been assembled with the corrected file, so verify the rotation using the [placement preview check](guide.md#order-the-jlcpcb-board).
 
 JLCPCB's design check may flag via-in-pad on U2. The four vias in its exposed pad are thermal vias and belong there:
 they are open on top, under the chip, and covered by solder mask on the bottom, and the paste stencil keeps 0.05 mm
@@ -187,8 +185,7 @@ maker's board. If the swap fixes a silent module, note it in the bench results.
 ### MAX98357A chip on the JLCPCB board
 
 The JLCPCB board carries the MAX98357A chip in place of the module: MAX98357AETE+T, TQFN-16 3 x 3 mm, LCSC C910544 (a
-JLCPCB extended part). With its parts and J6 it takes well under half the module's area. It is kept because it is
-smaller. In cash, with the ferrite beads and C1 counted, it costs more than the module at 2 and 3 boards and less at 4
+JLCPCB extended part). With its parts and J6 it takes well under half the module's area. The chip was selected to reduce board area. In estimated parts cost, with the ferrite beads and C1 counted, it costs more than the module at 2 and 3 boards and less at 4
 and 5. All figures are estimates. Prices are JLCPCB parts-list prices for 20-piece minimums: chip $1.33 each; C2, C3 and
 RSD2 about $1.70 together; two ferrite beads (C14709, $0.0139 each x 20) $0.28; C1 (C335982, $0.0311 each x 20) $0.62; and
 one $3.00 extended-part fee each for U2 and C1. The module is $7.99 per 3-pack and its column leaves out the optional
