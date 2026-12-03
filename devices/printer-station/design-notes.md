@@ -53,7 +53,7 @@ The C3 drives the gate at only 3.3 V, and the BS170 barely conducts there:
   3.3 V. Both are estimates read from the curves (UNCONFIRMED as figures), not ratings.
 - The 500 mA rating is for full gate drive and doesn't apply here.
 
-So the buzzer's 119 mA peak may be more than a BS170 passes at a 3.3 V gate, Verify this using the [bench check](guide.md#buzzer-driver). If the BS170 is weak, the [guide](guide.md#buzzer-driver) says how to replace it with a logic-level N-MOSFET, for example an AO3400A
+So the buzzer's 119 mA peak may be more than a BS170 passes at a 3.3 V gate. Verify this using the [bench check](guide.md#buzzer-driver). If the BS170 is weak, the [guide](guide.md#buzzer-driver) says how to replace it with a logic-level N-MOSFET, for example an AO3400A
 on a SOT-23 adapter. Add the replacement to the catalogue with its datasheet limits. The 2N7000 is not a fix here: its
 gate threshold and RDS(on) ratings are about the same as the BS170's.
 
