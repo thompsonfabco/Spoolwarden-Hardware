@@ -483,8 +483,7 @@ The STEP files are named differently from the parts:
   Button; the sides have the Climate Sensor and USB Port holes; inside are the Speaker mount and the Speaker Grille
   mount.
 - **Simple case, Main Housing:** the USB Port and Climate Sensor holes are on one side, and the Yellow Button, the Red
-  Button and the OLED Display on the other. The repo does not say where the buzzer or the speaker goes in this case:
-  that placement is the builder's choice.
+  Button and the OLED Display on the other. The buzzer and speaker have no fixed mounting positions in this case. Select suitable locations during assembly.
 - **Base Plate (both cases):** carries the mount points for the circuit board.
 - **PN532 reader (U7):** on the full case it sits on the Speaker Grille, under the RFID Reader Cover, and its cable runs
   down through the grille's cutout to J7. On the simple case it sits inside the Main Housing, against the underside of
@@ -504,5 +503,4 @@ The STEP files are named differently from the parts:
    mount. On the simple case, which has no Speaker mount or grille, place the speaker as you choose.
 5. If U7 is fitted, place it as the [Case](#case) section describes for the PN532 reader (U7).
 
-Why the boards and circuits are the way they are, datasheet figures and open items are in the
-[design notes](design-notes.md).
+See the [design notes](design-notes.md) for circuit design rationale, datasheet limits and outstanding validation.
