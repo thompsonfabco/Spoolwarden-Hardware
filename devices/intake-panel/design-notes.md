@@ -78,7 +78,7 @@ holds the top paste layer for the stencil.
 ## JLCPCB order
 
 The CPL gives Q1 and Q2 a rotation of 90 where the KiCad board has -90. The 180° offset is intended: it is the usual
-correction for JLCPCB's SOT-23 orientation, Verify the rotation using the [placement preview check](guide.md#order-the-jlcpcb-board).
+correction for JLCPCB's SOT-23 orientation. Verify the rotation using the [placement preview check](guide.md#order-the-jlcpcb-board).
 
 The CPL gives U2 a rotation of 90 where the KiCad board has 180. The -90° offset corrects for JLCPCB's orientation of
 this TQFN package: with KiCad's 180 the placement preview showed the chip's pin 1 dot a quarter turn from the
