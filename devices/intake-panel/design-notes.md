@@ -1,7 +1,7 @@
 # Weigh Station display design notes
 
 Maintainer notes for the [build guide](guide.md): why the boards and circuits are the way they are, datasheet
-figures and open items. The guide holds every build step. Statements marked UNCONFIRMED have no source behind them yet.
+figures and open items. The guide holds every build step. UNCONFIRMED identifies values that still require verification.
 
 ## Pins and names
 
@@ -37,7 +37,9 @@ amplifier supply and the button LEDs). Both copper layers stay clear of each mou
 Each zip holds the Gerbers and the drill files (plated and unplated holes in separate files); the JLCPCB zip also
 holds the top paste layer for the stencil.
 
-## What sits on the board, and why
+<a id="what-sits-on-the-board-and-why"></a>
+
+## Component placement
 
 - **U1, the C3**, plugs into two 1x8 female headers (XU1) and is never soldered to the board. It sits at the board's
   left end with its USB-C facing off the short edge, by the "USB" arrows inside the socket, so a cable reaches it in a
@@ -124,9 +126,8 @@ The PN532 is the largest 3V3 load: its short form data sheet (Rev. 1.2, Table 1)
 
 On the JLCPCB board C1 (470 µF) and C3 (10 µF) are always on the 5 V rail, so plugging into a USB port draws an inrush
 current. USB 2.0 limits the capacitance a device may present at attach (10 µF, from section 7.2.4.1 of the USB 2.0
-specification, recalled and not checked against the text), so hot-plugging into the Weigh Station's port could brown it out: UNVERIFIED, not tested. The
-bench checklist measures running current only. The Super Mini's 3V3 regulator rating and the path
-from USB to its 5V pin are not in the sources found (UNCONFIRMED), so the current and rail check on the bench covers
+specification, not verified against the specification), so hot-plugging into the Weigh Station's port could brown it out: UNVERIFIED, not tested. The
+bench checklist measures running current only. The Super Mini's 3V3 regulator rating and USB-to-5V power path remain UNCONFIRMED, so the current and rail check on the bench covers
 both.
 
 ## LED MOSFET stages
