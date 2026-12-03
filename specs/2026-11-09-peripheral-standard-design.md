@@ -1,6 +1,6 @@
 # Peripheral hardware standard and intake panel move to ESP32-C3: design
 
-Status: adopted. The devices are documented in `devices/`. Moved from `Spoolwarden` on 2026-11-09.
+Status: adopted. Historical design record dated 2026-11-09. For current build instructions, see `devices/` and [standard.md](../standard.md).
 
 ## Goal
 
@@ -18,9 +18,7 @@ Hardware design lives in this repository, `Spoolwarden-Hardware`, which is publi
 |---|---|
 | The standard, device guides, catalogue files, wiring diagrams, enclosures, bench results | Panel and reader firmware, the bundled panel image, station code, firmware build and host tests |
 
-Spoolwarden's docs link here with one line. Because this repository is public, people using the public Spoolwarden can open that
-link, but Spoolwarden still keeps enough in its own docs to install and run the station: which devices it supports, and how the
-station finds and updates them.
+Spoolwarden's docs link here with one line. Spoolwarden retains the installation, discovery, compatibility and firmware update instructions needed to operate the station.
 
 ## Scope
 
@@ -342,7 +340,9 @@ The printer station's case is the printer scan station: Body, Face and Retainer 
 mounted on its M3 holes, using hole positions measured from a real board. The intake station's case files (Controller, Simple Controller and Camera Stand) are in `enclosures/intake-station/`. The speaker's body is already sealed, so the enclosure needs only a mount using its two holes and an
 opening in front of the speaker, with no baffle.
 
-## Done means
+<a id="done-means"></a>
+
+## Acceptance criteria
 
 - The rebuilt panel passes its bench checklist, with the result recorded in its catalogue file.
 - All five peripherals have a catalogue file and a guide under `devices/` in this repository.
