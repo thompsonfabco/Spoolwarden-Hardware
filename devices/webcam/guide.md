@@ -1,7 +1,7 @@
 # Weigh Station webcam guide (USB camera)
 
 The Weigh Station takes a picture of a new spool when yellow is pressed at the camera step. The Hub uses it to
-recognise the spool. The webcam is a bought part with no Spoolwarden firmware. The checked data is in
+recognise the spool. The webcam is a commercially available USB device; it does not run Spoolwarden firmware. The checked data is in
 [catalogue.xml](catalogue.xml), and the camera options, with Amazon listing links, are in [bom.md](bom.md).
 
 ## Parts
