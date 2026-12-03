@@ -38,3 +38,7 @@ A tag `<group>-vX.Y` (for example `intake-station-v1.0`) releases one group: onl
 Everything outside `enclosures/` is licensed under GPL-3.0-only ([LICENSE](LICENSE)), (c) 2026 thompsonfabco.
 
 The model files in `enclosures/` are licensed under CC BY-NC-SA 4.0 ([enclosures/LICENSE](enclosures/LICENSE)). You are free to use, share and adapt them for any non-commercial purpose, with attribution, and adaptations must be shared under the same licence. No commercial use without permission.
+
+## Project website
+
+Visit [Spoolwarden — Thompson FabCo](https://thompsonfabco.com/) for feature overviews, documentation and project architecture.
