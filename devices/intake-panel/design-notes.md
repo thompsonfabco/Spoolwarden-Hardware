@@ -199,7 +199,7 @@ would cost $0.71 in place of $0.28.
 | 4 | 5.32 + 7.26 = about $12.58 | $15.98 (two packs) |
 | 5 | 6.65 + 7.26 = about $13.91 | $15.98 |
 
-Without C1 and its fee the chip column reads $7.64, $8.97, $10.30 and $11.63, but the JLCPCB board always carries C1.
+Without C1 and its fee the chip column reads $6.30, $7.63, $8.96 and $10.29, but the JLCPCB board always carries C1.
 
 The schematic for the JLCPCB board names the chip U2 with the circuit from the chip's datasheet (Maxim 19-6779 Rev 7,
 the [catalogue's](catalogue.xml) U2 datasheet), set as the module is set:
