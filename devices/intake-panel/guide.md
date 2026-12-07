@@ -344,7 +344,7 @@ The I2C bus (SDA, SCL) needs pull-up resistors to 3V3; one set on the bus serves
 - **Through-hole board:** keep the sensor board's, or fit RI1 and RI2 (4.7 kΩ) if no module has any.
 - **Protoboard:** keep the sensor board's. The build has no RI1 or RI2.
 - **JLCPCB board:** the board has no pull-ups and no pull-up pads. It relies on the OLED, air sensor and PN532 modules
-  carrying their own, and whether the modules you have do is UNVERIFIED: nothing in this repo has checked them.
+  providing pull-ups; their presence must be verified on the actual modules.
 
 Check each module before you wire it, SDA and SCL separately. With the module unpowered and not connected to the board,
 put a multimeter on resistance, the red lead on the module's VCC (or VIN) pin and the black lead on SDA, read it, then
@@ -485,8 +485,7 @@ The STEP files are named differently from the parts:
   Button; the sides have the Climate Sensor and USB Port holes; inside are the Speaker mount and the Speaker Grille
   mount.
 - **Simple case, Main Housing:** the USB Port and Climate Sensor holes are on one side, and the Yellow Button, the Red
-  Button and the OLED Display on the other. The repo does not say where the buzzer or the speaker goes in this case:
-  that placement is the builder's choice.
+  Button and the OLED Display on the other. The buzzer and speaker have no fixed mounting positions in this case. Select suitable locations during assembly.
 - **Base Plate (both cases):** carries the mount points for the circuit board.
 - **PN532 reader (U7):** on the full case it sits on the Speaker Grille, under the RFID Reader Cover, and its cable runs
   down through the grille's cutout to J7. On the simple case it sits inside the Main Housing, against the underside of
@@ -500,11 +499,10 @@ The STEP files are named differently from the parts:
 1. Screw the board to the Base Plate's mount points on its two M3 holes, each 7.75 mm in from a short edge
    ([standard](../../standard.md#assembly-and-enclosures)), on standoffs. The four M2 holes are free.
 2. Put the Yellow Button, the Red Button and the OLED in their holes in the Main Housing. On the full case, put the
-   buzzer in its front hole; on the simple case the repo gives no buzzer position, so place it as you choose.
+   buzzer in its front hole; on the simple case choose a suitable buzzer position.
 3. Hold the climate sensor at its side hole with the Sensor Clip (simple case) or the Sensor Hold-down strap (full case).
 4. On the full case, mount the speaker on the Speaker mount inside the Main Housing and fit the Speaker Grille on its
    mount. On the simple case, which has no Speaker mount or grille, place the speaker as you choose.
 5. If U7 is fitted, place it as the [Case](#case) section describes for the PN532 reader (U7).
 
-Why the boards and circuits are the way they are, datasheet figures and open items are in the
-[design notes](design-notes.md).
+See the [design notes](design-notes.md) for circuit design rationale, datasheet limits and outstanding validation.

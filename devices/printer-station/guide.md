@@ -1,7 +1,6 @@
 # Tag Reader build guide (ESP32-C3)
 
-The Tag Reader is a small box by the printer. Tap a spool's NFC tag, pick the printer and slot with a knob, and the
-Hub links that spool to the slot. It has a PN532 NFC module, a 128x64 OLED, a rotary encoder with a push switch and a
+The Tag Reader assigns NFC-tagged spools to printer slots. Select a printer and slot with the rotary encoder, then scan the spool's tag. It has a PN532 NFC module, a 128x64 OLED, a rotary encoder with a push switch and a
 buzzer, on an ESP32-C3 Super Mini. It reaches the Hub over Wi-Fi and HTTPS, and takes signed firmware updates over the
 air.
 
@@ -92,7 +91,7 @@ JLCPCB board:
 5. In the same preview, check Q1: its single drain pin is on the side toward D1 and J4 (the BZ- track), and its gate
    and source pins are on the other side. RG1 and RP1 have no polarity. Correct a rotation in the preview if a part
    shows otherwise.
-6. Pay for the order. [bom.md](bom.md#jlcpcb-assembly-board) lists what JLCPCB fits and what you still buy.
+6. [bom.md](bom.md#jlcpcb-assembly-board) lists what JLCPCB fits and what you still buy.
 
 Both boards are 89 x 52 mm, the ElectroCookie full-board outline and holes
 ([hole positions](../../standard.md#assembly-and-enclosures)), so they fit cases made for it.
@@ -260,4 +259,4 @@ the result in the [bench results](#bench-results) table below.
 |---|---|---|---|---|
 | | | | | |
 
-The reasoning, datasheet figures and open points behind this guide are in [design-notes.md](design-notes.md).
+See [design notes](design-notes.md) for circuit design rationale, datasheet limits and outstanding validation.

@@ -1,7 +1,7 @@
 # Weigh Station scale guide (DYMO M10)
 
 The Weigh Station weighs a spool on a DYMO M10, the DYMO Digital Postal Scale, 10-Pound (model 1772057). The scale is
-a bought part with no Spoolwarden firmware. The Weigh Station reads it as a USB HID device. The checked data is in
+a commercially available USB device; it does not run Spoolwarden firmware. The Weigh Station reads it as a USB HID device. The checked data is in
 [catalogue.xml](catalogue.xml), and the listing link is in [bom.md](bom.md).
 
 ## Parts
@@ -10,7 +10,7 @@ a bought part with no Spoolwarden firmware. The Weigh Station reads it as a USB 
 |---|---|---|---|
 | SC1 | DYMO M10, Digital Postal Scale, 10-Pound (model 1772057) | 1 | Spool weight |
 
-Its electrical limits are UNCONFIRMED in [catalogue.xml](catalogue.xml): no source was read for them. It is
+Electrical limits remain UNCONFIRMED; see [catalogue.xml](catalogue.xml). It is
 bus-powered from the Weigh Station's USB.
 
 The Weigh Station is standardized on the DYMO M10; no bench test is recorded for it yet. Other DYMO USB postal scales
@@ -27,13 +27,12 @@ Reading `hidraw` needs a udev rule, which the Weigh Station installer adds.
 
 ## Auto power-off
 
-A DYMO shows up on USB only while it is switched on, and it switches itself off after a few minutes. So:
+A DYMO shows up on USB only while it is switched on, and it switches itself off after a few minutes. Follow these steps:
 
 1. Switch the scale on before the Weigh Station starts.
 2. If the scale has gone off, press its button. It comes back on USB and the Weigh Station finds it again.
 
-Until the scale has sent something, the Weigh Station status shows `station scale not seen`. That is information, not
-a failure.
+Until the scale has sent something, the Weigh Station status shows `station scale not seen`. This status indicates that the station has not received a scale report.
 
 ## Bench checklist
 

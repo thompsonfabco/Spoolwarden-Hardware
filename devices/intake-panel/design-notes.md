@@ -1,7 +1,7 @@
 # Weigh Station display design notes
 
 Maintainer notes for the [build guide](guide.md): why the boards and circuits are the way they are, datasheet
-figures and open items. The guide holds every build step. Statements marked UNCONFIRMED have no source behind them yet.
+figures and open items. The guide holds every build step. UNCONFIRMED identifies values that still require verification.
 
 ## Pins and names
 
@@ -37,7 +37,9 @@ amplifier supply and the button LEDs). Both copper layers stay clear of each mou
 Each zip holds the Gerbers and the drill files (plated and unplated holes in separate files); the JLCPCB zip also
 holds the top paste layer for the stencil.
 
-## What sits on the board, and why
+<a id="what-sits-on-the-board-and-why"></a>
+
+## Component placement
 
 - **U1, the C3**, plugs into two 1x8 female headers (XU1) and is never soldered to the board. It sits at the board's
   left end with its USB-C facing off the short edge, by the "USB" arrows inside the socket, so a cable reaches it in a
@@ -76,13 +78,11 @@ holds the top paste layer for the stencil.
 ## JLCPCB order
 
 The CPL gives Q1 and Q2 a rotation of 90 where the KiCad board has -90. The 180° offset is intended: it is the usual
-correction for JLCPCB's SOT-23 orientation, and the [placement preview check](guide.md#order-the-jlcpcb-board)
-settles it.
+correction for JLCPCB's SOT-23 orientation. Verify the rotation using the [placement preview check](guide.md#order-the-jlcpcb-board).
 
 The CPL gives U2 a rotation of 90 where the KiCad board has 180. The -90° offset corrects for JLCPCB's orientation of
 this TQFN package: with KiCad's 180 the placement preview showed the chip's pin 1 dot a quarter turn from the
-silkscreen's pin 1 mark. No board has been assembled with the corrected file, so the
-[placement preview check](guide.md#order-the-jlcpcb-board) still settles it.
+silkscreen's pin 1 mark. No board has been assembled with the corrected file, so verify the rotation using the [placement preview check](guide.md#order-the-jlcpcb-board).
 
 JLCPCB's design check may flag via-in-pad on U2. The four vias in its exposed pad are thermal vias and belong there:
 they are open on top, under the chip, and covered by solder mask on the bottom, and the paste stencil keeps 0.05 mm
@@ -124,9 +124,8 @@ The PN532 is the largest 3V3 load: its short form data sheet (Rev. 1.2, Table 1)
 
 On the JLCPCB board C1 (470 µF) and C3 (10 µF) are always on the 5 V rail, so plugging into a USB port draws an inrush
 current. USB 2.0 limits the capacitance a device may present at attach (10 µF, from section 7.2.4.1 of the USB 2.0
-specification, recalled and not checked against the text), so hot-plugging into the Weigh Station's port could brown it out: UNVERIFIED, not tested. The
-bench checklist measures running current only. The Super Mini's 3V3 regulator rating and the path
-from USB to its 5V pin are not in the sources found (UNCONFIRMED), so the current and rail check on the bench covers
+specification, not verified against the specification), so hot-plugging into the Weigh Station's port could brown it out: UNVERIFIED, not tested. The
+bench checklist measures running current only. The Super Mini's 3V3 regulator rating and USB-to-5V power path remain UNCONFIRMED, so the current and rail check on the bench covers
 both.
 
 ## LED MOSFET stages
@@ -186,8 +185,7 @@ maker's board. If the swap fixes a silent module, note it in the bench results.
 ### MAX98357A chip on the JLCPCB board
 
 The JLCPCB board carries the MAX98357A chip in place of the module: MAX98357AETE+T, TQFN-16 3 x 3 mm, LCSC C910544 (a
-JLCPCB extended part). With its parts and J6 it takes well under half the module's area. It is kept because it is
-smaller. In cash, with the ferrite beads and C1 counted, it costs more than the module at 2 and 3 boards and less at 4
+JLCPCB extended part). With its parts and J6 it takes well under half the module's area. The chip was selected to reduce board area. In estimated parts cost, with the ferrite beads and C1 counted, it costs more than the module at 2 and 3 boards and less at 4
 and 5. All figures are estimates. Prices are JLCPCB parts-list prices for 20-piece minimums: chip $1.33 each; C2, C3 and
 RSD2 about $0.36 together; two ferrite beads (C14709, $0.0139 each x 20) $0.28; C1 (C335982, $0.0311 each x 20) $0.62; and
 one $3.00 extended-part fee each for U2 and C1. The module is $7.99 per 3-pack and its column leaves out the optional

@@ -1,7 +1,6 @@
 # Weigh Station NFC reader guide (Teyleten PN532 V2.0, USB)
 
-The external USB reader for the Weigh Station is the Teyleten PN532 V2.0. It is a bought part with no Spoolwarden
-firmware: it has a mini USB socket and an on-board CH340E, so it plugs straight into the Weigh Station and
+The external USB reader for the Weigh Station is the Teyleten PN532 V2.0. It is a commercially available USB device that does not run Spoolwarden firmware: it has a mini USB socket and an on-board CH340E, so it plugs straight into the Weigh Station and
 needs no adapter or wiring. The Weigh Station talks to it with nfcpy. The checked data is in
 [catalogue.xml](catalogue.xml), and the parts to buy, with Amazon listing links, are in [bom.md](bom.md).
 
@@ -15,7 +14,7 @@ the Weigh Station counts the same tag from either reader within 2 s as one tap.
 |---|---|---|---|
 | U1 | Teyleten PN532 V2.0 USB NFC reader, on-board CH340E | 1 | Tag reader and USB link to the Weigh Station |
 
-The datasheet limits of U1 are UNCONFIRMED in [catalogue.xml](catalogue.xml): no source was read for them. It is
+U1's datasheet limits remain UNCONFIRMED; see [catalogue.xml](catalogue.xml). It is
 bus-powered from the Weigh Station's USB 5 V.
 
 ## Setup
@@ -60,7 +59,9 @@ Teyleten board that port is the on-board CH340E's (vendor `1a86`), but any other
 same way. The display is an ESP32-C3 on a native USB port, so it doesn't appear as a `ttyUSB` port. To pin a port, set
 `NFC_DEVICE` to an nfcpy path such as `tty:USB0:pn532`.
 
-## Baud rate and the 921600 wedge
+<a id="baud-rate-and-the-921600-wedge"></a>
+
+## Baud rate recovery
 
 The PN532 keeps its UART speed until it loses power. nfcpy opens it at 115200, moves it to 921600 baud, and sets it
 back to 115200 when it closes. If the Weigh Station stops without that close, the reader stays at 921600 and every
@@ -82,8 +83,7 @@ Any PN532 board in HSU mode on a CH340 or PL2303 USB serial adapter works, becau
 four female to female jumper wires.
 
 1. With the board unpowered, set its interface switches (usually labelled SEL0 and SEL1 or I0 and I1) both OFF (0) for
-   HSU. This is the setting on common boards, but it is UNCONFIRMED for yours: check the table printed on its
-   silkscreen.
+   HSU. Verify the setting against the module's silkscreen; switch assignments vary by board.
 2. Wire the board to the adapter, crossing TX and RX (the adapter's TX goes to the board's RX, and the adapter's RX
    goes to the board's TX). On an Elechouse NFC Module V3 the back of its 4-pin header is labelled GND VCC TXD RXD: TXD
    goes to the adapter's RX, and RXD goes to the adapter's TX.

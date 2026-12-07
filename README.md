@@ -5,11 +5,11 @@ If you enjoy what I do, consider supporting me! Every little bit means the world
 Hardware designs for the peripheral devices of [Spoolwarden](https://github.com/thompsonfabco/Spoolwarden): the
 standard they share, build guides, wiring, parts, enclosures and bench results.
 
-Firmware and the Weigh Station code that talks to these devices live in Spoolwarden, not here.
+Firmware and Weigh Station device integration are maintained in the Spoolwarden repository.
 
 ## Devices
 
-Each name links to the device's build guide. Directory names are in brackets.
+Each device links to its build guide; repository directory names are in parentheses.
 
 | Device | What it is | Boards and status |
 |---|---|---|
@@ -38,3 +38,7 @@ A tag `<group>-vX.Y` (for example `intake-station-v1.0`) releases one group: onl
 Everything outside `enclosures/` is licensed under GPL-3.0-only ([LICENSE](LICENSE)), (c) 2026 thompsonfabco.
 
 The model files in `enclosures/` are licensed under CC BY-NC-SA 4.0 ([enclosures/LICENSE](enclosures/LICENSE)). You are free to use, share and adapt them for any non-commercial purpose, with attribution, and adaptations must be shared under the same licence. No commercial use without permission.
+
+## Project website
+
+Visit [Spoolwarden — Thompson FabCo](https://thompsonfabco.com/) for feature overviews, documentation and project architecture.

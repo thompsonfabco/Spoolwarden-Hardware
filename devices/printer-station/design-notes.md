@@ -1,7 +1,6 @@
 # Tag Reader design notes
 
-Maintainer notes for the Tag Reader (`printer-station`): the reasoning, datasheet figures and open points behind
-[guide.md](guide.md). The guide holds every build step.
+Design rationale, datasheet specifications and outstanding validation for the Tag Reader (`printer-station`). See the [build guide](guide.md) for assembly instructions.
 
 ## Pins
 
@@ -54,8 +53,7 @@ The C3 drives the gate at only 3.3 V, and the BS170 barely conducts there:
   3.3 V. Both are estimates read from the curves (UNCONFIRMED as figures), not ratings.
 - The 500 mA rating is for full gate drive and doesn't apply here.
 
-So the buzzer's 119 mA peak may be more than a BS170 passes at a 3.3 V gate, and the [bench check](guide.md#buzzer-driver)
-settles it. If the BS170 is weak, the [guide](guide.md#buzzer-driver) says how to replace it with a logic-level N-MOSFET, for example an AO3400A
+So the buzzer's 119 mA peak may be more than a BS170 passes at a 3.3 V gate. Verify this using the [bench check](guide.md#buzzer-driver). If the BS170 is weak, the [guide](guide.md#buzzer-driver) says how to replace it with a logic-level N-MOSFET, for example an AO3400A
 on a SOT-23 adapter. Add the replacement to the catalogue with its datasheet limits. The 2N7000 is not a fix here: its
 gate threshold and RDS(on) ratings are about the same as the BS170's.
 
@@ -63,8 +61,7 @@ gate threshold and RDS(on) ratings are about the same as the BS170's.
 JLCPCB schematic (`kicad-smt/printer-station-smt.kicad_sch`) names Q1 AO3400A and the through-hole schematic names the
 BS170; the footprint, part number and data differ with it. Its SOT-23 footprint numbers the pads to the BS170's drain,
 gate and source, so the wiring is the same. Its LCSC listing gives VDS 30 V, ID 5.7 A, a gate threshold of 1.45 V and RDS(on) 48 mΩ at VGS = 2.5 V, so unlike the BS170 it
-is specified below the C3's 3.3 V gate. The bench check still applies to it: nothing here has measured the buzzer on
-this board.
+is specified below the C3's 3.3 V gate. The bench check still applies to it: buzzer operation on this board remains unverified.
 
 ## Module pin orders
 
@@ -109,7 +106,7 @@ carries its antenna; the board keeps tracks, vias and the GND pour out from unde
   of the two public KiCad rotation tables checked has a correction for it, but correct it in the preview if the band
   shows elsewhere.
 - **Q1:** the CPL gives Q1 a rotation of 0 where the KiCad board has 180. The 180° offset is the same correction the
-  Weigh Station display's JLCPCB board uses for its SOT-23 parts, and the preview check settles it: correct the
+  Weigh Station display's JLCPCB board uses for its SOT-23 parts. Verify the placement preview and correct the
   rotation if a part shows otherwise.
 
 ## Protoboard drawing check
@@ -134,7 +131,7 @@ with the columns, and the link pads sit beside the M3 holes as drawn.
 Power comes from the USB 5 V into the C3. The C3's 3V3 regulator feeds every module except the buzzer, which
 runs from the C3's 5V pin and draws up to 119 mA while it sounds. The PN532 is the largest load on 3V3: its short
 form data sheet (Rev. 1.2, Table 1) gives a continuous total current of 91 mA typical and 140 mA at most. The Super
-Mini's 3V3 regulator rating is not in the sources found (UNCONFIRMED), so the bench checklist measures the USB
+Mini's 3V3 regulator rating remains unconfirmed, so the bench checklist measures the USB
 current and the 3V3 rail during a tag read.
 
 ## Case
@@ -143,7 +140,7 @@ The case's fit against this build is unchecked. Record the result in the [guide'
 
 ## To confirm
 
-Values marked UNCONFIRMED in these notes, the catalogue or the schematic, and the photos that would settle them:
+Outstanding component and assembly validation:
 
 - **PN532 supply:** which pin VCC feeds on this module (VBAT direct or through a regulator), from a photo of the
   module's back.
@@ -154,8 +151,8 @@ Values marked UNCONFIRMED in these notes, the catalogue or the schematic, and th
 - **BS170 at a 3.3 V gate:** whether it passes the buzzer's 119 mA peak ([Buzzer driver](#buzzer-driver)).
 - **JLCPCB placement rotation of D1 and Q1:** whether the CPL rotations match JLCPCB's convention for the SMA and
   SOT-23 packages, from the placement preview.
-- **M7 datasheet:** not read; its figures come from the LCSC listing.
-- **AO3400A datasheet:** not read; its figures come from the LCSC listing.
+- **M7:** electrical figures are from the LCSC listing and remain unverified against the datasheet.
+- **AO3400A:** electrical figures are from the LCSC listing and remain unverified against the datasheet.
 - **Case fit** against this build.
 - **Antenna position** on the Super Mini: the board's keep-out assumes the antenna is at the end away from the
   USB socket.
