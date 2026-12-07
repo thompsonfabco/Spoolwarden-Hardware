@@ -7,7 +7,7 @@
 <device id="printer-station" schema="1">
   <board model="ESP32-C3 Super Mini" family="esp32-c3"/>
   <link type="wifi-https"/>
-  <firmware source="reader/src/main.cpp" update="ota-signed"/>
+  <firmware source="reader/src/main.cpp" pins="reader/src/reader_config.h" update="ota-signed"/>
   <!-- Mounting is not recorded yet: the case's fit against the current build is unchecked. -->
   <mount/>
   <enclosure path="enclosures/printer-station/" fit="unchecked"/>

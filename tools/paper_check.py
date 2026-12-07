@@ -7,7 +7,9 @@ Devices are the directories under devices/ that hold a catalogue.xml. A device w
 kicad/*.kicad_sch project is checked from its exported netlist (kicad-cli, found on PATH or
 through the KICAD_CLI environment variable); any other device from its catalogue pins and parts.
 Spoolwarden-built devices (those with a <firmware> element) are also checked against the source in the
-Spoolwarden checkout.
+Spoolwarden checkout. The pins and the HELLO print are read from the <firmware> source; where the firmware keeps
+them elsewhere, pins="FILE" adds a header the source includes, and hello="FILE" with hello-call="NAME" adds the
+file that builds the HELLO line (the source includes its header and calls NAME).
 Exit 0 when clean, 1 with problems, 2 for a bad --kit, a Spoolwarden device with no --kit, or a KiCad
 project with no kicad-cli.
 """
@@ -31,7 +33,7 @@ ACTIVE_ATTRS = ("vmax", "imax", "datasheet")
 # is active too.
 ACTIVE_PREFIXES = ("U", "Q", "D", "IC", "A", "PS", "DS", "K")
 
-_PIN_CONST = re.compile(r"static\s+const\s+(?:uint8_t|int|gpio_num_t)\s+(PIN_\w+)\s*=\s*(\d+)\s*;")
+_PIN_CONST = re.compile(r"static\s+const(?:expr)?\s+(?:uint8_t|int|gpio_num_t)\s+(PIN_\w+)\s*=\s*(\d+)\s*;")
 _PIN_DEFINE = re.compile(r"^\s*#\s*define\s+(PIN_\w+)\s+(\d+)\b", re.M)
 # A string literal (kept whole, so "//" inside it is not a comment) or a comment.
 _TOKEN = re.compile(r'"(?:[^"\\\n]|\\.)*"|//[^\n]*|/\*.*?\*/', re.S)
@@ -71,6 +73,9 @@ class Catalogue:
     hello: str = ""
     link_type: str = ""
     firmware_source: str = ""
+    pins_source: str = ""
+    hello_source: str = ""
+    hello_call: str = ""
     family: str = ""
     pins: list = field(default_factory=list)
     parts: list = field(default_factory=list)
@@ -95,6 +100,9 @@ def load_catalogue(path: Path) -> Catalogue:
         hello=link.get("hello", "") if link is not None else "",
         link_type=link.get("type", "") if link is not None else "",
         firmware_source=fw.get("source", "") if fw is not None else "",
+        pins_source=fw.get("pins", "") if fw is not None else "",
+        hello_source=fw.get("hello", "") if fw is not None else "",
+        hello_call=fw.get("hello-call", "") if fw is not None else "",
     )
     for p in root.findall("./pins/pin"):
         try:
@@ -117,11 +125,16 @@ def strip_comments(text: str) -> str:
 
 
 def firmware_pins(source: Path) -> dict:
-    """PIN_* constants in code, not comments: `static const uint8_t|int|gpio_num_t PIN_X = N;` and `#define PIN_X N`."""
+    """PIN_* constants in code, not comments: `static const|constexpr uint8_t|int|gpio_num_t PIN_X = N;` and `#define PIN_X N`."""
     text = strip_comments(source.read_text(encoding="utf-8", errors="replace"))
     pins = {m.group(1): int(m.group(2)) for m in _PIN_DEFINE.finditer(text)}
     pins.update({m.group(1): int(m.group(2)) for m in _PIN_CONST.finditer(text)})
     return pins
+
+
+def includes(code: str, name: str) -> bool:
+    """Whether comment-stripped code has an #include of a file with this name."""
+    return bool(re.search(r'^\s*#\s*include\s*["<](?:[^">\n]*/)?' + re.escape(name) + r'[">]', code, re.M))
 
 
 def guide_pins(guide: Path) -> dict:
@@ -362,6 +375,31 @@ def check_device(dir: Path, kit, export=export_netlist) -> list:
             bad(f"firmware source {cat.firmware_source} not found in the Spoolwarden checkout")
             return out
         fw = firmware_pins(src)
+        code = strip_comments(src.read_text(encoding="utf-8", errors="replace"))
+        hellos = hello_prints(code)
+        if cat.pins_source:
+            extra = kit / cat.pins_source
+            if not extra.is_file():
+                bad(f"firmware pins file {cat.pins_source} not found in the Spoolwarden checkout")
+                return out
+            if not includes(code, extra.name):
+                bad(f"{cat.firmware_source} does not include the pins file {cat.pins_source}")
+            for name, gpio in firmware_pins(extra).items():
+                if fw.setdefault(name, gpio) != gpio:
+                    bad(f"{name} is GPIO {fw[name]} in {cat.firmware_source} but {gpio} in {cat.pins_source}")
+        if cat.hello_source:
+            extra = kit / cat.hello_source
+            if not extra.is_file():
+                bad(f"firmware hello file {cat.hello_source} not found in the Spoolwarden checkout")
+                return out
+            header = extra.with_suffix(".h").name
+            if not includes(code, header):
+                bad(f"{cat.firmware_source} does not include {header} for the hello file {cat.hello_source}")
+            if not cat.hello_call:
+                bad("<firmware> has a hello file but no hello-call")
+            elif not re.search(r"\b" + re.escape(cat.hello_call) + r"\s*\(", _STRING.sub('""', code)):
+                bad(f"{cat.firmware_source} does not call {cat.hello_call}")
+            hellos += hello_prints(extra.read_text(encoding="utf-8", errors="replace"))
         for name, gpio in cat_pins.items():
             if name not in fw:
                 bad(f"{name} is not in the firmware")
@@ -370,10 +408,11 @@ def check_device(dir: Path, kit, export=export_netlist) -> list:
         for name in fw:
             if name not in cat_pins:
                 bad(f"{name} is in the firmware but not {source}")
-        hellos = hello_prints(src.read_text(encoding="utf-8", errors="replace"))
-        if cat.hello and not any(re.search(r"HELLO\s+" + re.escape(cat.hello), h) for h in hellos):
+        # Every HELLO print must be right, not just one: a firmware may build the line in more than one way.
+        name_re = r"HELLO\s+" + re.escape(cat.hello) + r"(?![\w-])"
+        if cat.hello and not (hellos and all(re.search(name_re, h) for h in hellos)):
             bad(f"HELLO {cat.hello} not found in the firmware's HELLO print")
-        if cat.hello and cat.chip and not any(cat.chip in h for h in hellos):
+        if cat.hello and cat.chip and not (hellos and all(cat.chip in h for h in hellos)):
             bad(f"chip token {cat.chip} not found in the firmware's HELLO print")
     return out
 

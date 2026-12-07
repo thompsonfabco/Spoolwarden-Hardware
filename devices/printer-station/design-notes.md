@@ -10,7 +10,7 @@ header's RSTO is the chip's reset output, not its reset input. Wiring these pins
 The firmware still names GPIO 7 and 10 for them (`PN532_IRQ`, `PN532_RESET`), but nothing is wired to those pins.
 
 GPIO 2, 8 and 9 are strapping pins and GPIO 18 and 19 are the USB pair, so none is used. The pins and polarities are in
-the CONFIG block at the top of the firmware's `src/main.cpp`.
+the firmware's `src/reader_config.h`.
 
 The I2C bus needs pull-ups. Common PN532 and OLED modules have their own, which is enough (UNCONFIRMED for these
 modules). At boot the firmware prints the idle levels of SDA and SCL to the USB serial port (`I2C idle: ...`). Both

@@ -6,7 +6,7 @@
 <device id="intake-panel" schema="1">
   <board family="esp32-c3" model="ESP32-C3 Super Mini"/>
   <link type="usb-serial" vendor="303a" hello="intake-panel"/>
-  <firmware source="station/panel/src/main.cpp" bundled="station/panel/firmware/VERSION" update="station-usb"/>
+  <firmware source="station/panel/src/main.cpp" hello="station/panel/lib/panel_core/src/panel_cfg.cpp" hello-call="helloLine" bundled="station/panel/firmware/VERSION" update="station-usb"/>
   <!-- Measured on a sample board. positions are x,y in mm from one corner, x along the 89 mm length.
        The two M3 holes sit on the long centerline, 26 mm in from each long edge; the case mounts on these.
        The four M2 holes form a rectangle centered on the board, 78.25 x 35.5 mm center to center. -->

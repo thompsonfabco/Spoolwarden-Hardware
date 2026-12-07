@@ -432,3 +432,89 @@ def test_catalogue_kind_checked_without_schematic(tree):
     j = text.index('"', i + 6)
     path.write_text(text[:i] + 'kind="Active' + text[j:])
     assert any("must be exactly active or passive" in p for p in pc.check_device(dev(tree), tree[1]))
+
+
+# --- pins and HELLO kept outside the main source --------------------------------------------------
+
+SRC = "station/panel/src/main.cpp"
+CFG = "station/panel/src/config.h"
+HELLO_CPP = "station/panel/lib/core/src/cfg.cpp"
+
+
+@pytest.fixture
+def split(tree):
+    """The fixture firmware split up: pins in a header, the HELLO line built in a library file."""
+    kit = tree[1]
+    (kit / CFG).write_text("static constexpr int PIN_SDA = 5;\nstatic constexpr int  PIN_SCL    = 6;\n"
+                           "static constexpr int PIN_BUZZER = 0;\n", encoding="utf-8")
+    (kit / HELLO_CPP).parent.mkdir(parents=True)
+    (kit / HELLO_CPP).write_text(
+        'size_t helloLine(char *out, size_t n, const char *v, const char *t) {\n'
+        '  int w = t ? snprintf(out, n, "HELLO demo-panel %s esp32c3 %s", v, t)\n'
+        '            : snprintf(out, n, "HELLO demo-panel %s esp32c3", v);\n'
+        '  return w;\n}\n', encoding="utf-8")
+    (kit / SRC).write_text('#include "config.h"\n#include "cfg.h"\n'
+                           'static void hello() { helloLine(l, sizeof l, VERSION, nullptr); }\n', encoding="utf-8")
+    edit(dev(tree) / "catalogue.xml", f'source="{SRC}"',
+         f'source="{SRC}" pins="{CFG}" hello="{HELLO_CPP}" hello-call="helloLine"')
+    return tree
+
+
+def sproblems(split):
+    return " | ".join(pc.check_device(dev(split), split[1]))
+
+
+def test_split_firmware_is_clean(split):
+    assert pc.check_device(dev(split), split[1]) == []
+
+
+def test_split_wrong_pin_number_reported(split):
+    edit(split[1] / CFG, "PIN_SDA = 5", "PIN_SDA = 4")
+    assert "PIN_SDA is GPIO 5 in the catalogue but 4 in the firmware" in sproblems(split)
+
+
+def test_split_missing_pin_reported(split):
+    edit(split[1] / CFG, "static constexpr int PIN_BUZZER = 0;", "// static constexpr int PIN_BUZZER = 0;")
+    assert "PIN_BUZZER is not in the firmware" in sproblems(split)
+
+
+def test_split_extra_pin_reported(split):
+    edit(split[1] / CFG, "PIN_BUZZER = 0;", "PIN_BUZZER = 0;\nstatic constexpr int PIN_NEW = 7;")
+    assert "PIN_NEW is in the firmware" in sproblems(split)
+
+
+def test_split_conflicting_pin_reported(split):
+    edit(split[1] / SRC, '#include "cfg.h"', '#include "cfg.h"\n#define PIN_SDA 4')
+    assert f"PIN_SDA is GPIO 4 in {SRC} but 5 in {CFG}" in sproblems(split)
+
+
+@pytest.mark.parametrize("old,new,message", [
+    ('%s esp32c3 %s"', '%s esp32s3 %s"', "chip token esp32c3"),
+    ('%s esp32c3", v', '%s esp32s3", v', "chip token esp32c3"),
+    ('demo-panel %s esp32c3 %s', 'other-panel %s esp32c3 %s', "HELLO demo-panel not found"),
+    ('demo-panel %s esp32c3", v', 'demo-panel2 %s esp32c3", v', "HELLO demo-panel not found"),
+])
+def test_split_wrong_hello_reported(split, old, new, message):
+    edit(split[1] / HELLO_CPP, old, new)
+    assert message in sproblems(split)
+
+
+@pytest.mark.parametrize("old,message", [
+    ('#include "config.h"', "does not include the pins file"),
+    ('#include "cfg.h"', "does not include cfg.h"),
+    ('helloLine(l, sizeof l, VERSION, nullptr);', "does not call helloLine"),
+])
+def test_split_file_must_be_used_by_the_source(split, old, message):
+    edit(split[1] / SRC, old, "// " + old + "\n")
+    assert message in sproblems(split)
+
+
+def test_split_hello_needs_hello_call(split):
+    edit(dev(split) / "catalogue.xml", ' hello-call="helloLine"', "")
+    assert "no hello-call" in sproblems(split)
+
+
+@pytest.mark.parametrize("path", [CFG, HELLO_CPP])
+def test_split_file_missing_reported(split, path):
+    (split[1] / path).unlink()
+    assert f"{path} not found" in sproblems(split)
