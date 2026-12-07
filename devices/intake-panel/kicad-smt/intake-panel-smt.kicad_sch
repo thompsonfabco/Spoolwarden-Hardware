@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "Weigh Station display")
-		(rev "C")
+		(rev "D")
 	)
 	(lib_symbols
 		(symbol "Connector_Generic:Conn_01x03"

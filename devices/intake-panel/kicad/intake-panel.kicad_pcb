@@ -9,7 +9,7 @@
 	(paper "A4")
 	(title_block
 		(title "Spoolwarden Weigh Station display, through-hole board")
-		(rev "B")
+		(rev "C")
 		(company "Spoolwarden")
 		(comment 1 "C3 POWER-RIGHT")
 	)
@@ -12567,7 +12567,7 @@
 			)
 		)
 	)
-	(gr_text "THT rev B"
+	(gr_text "THT rev C"
 		(at 175.5 119 0)
 		(layer "F.SilkS")
 		(uuid "4804390c-503a-47fb-9d11-f9ca10409142")

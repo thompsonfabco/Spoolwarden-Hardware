@@ -135,7 +135,7 @@ J3 and J4 carry the same signals. J1, J2 and J7 each have their own pin order. I
 ## Order the JLCPCB board
 
 1. On jlcpcb.com, upload [board/gerbers-smt-power-right.zip](board/gerbers-smt-power-right.zip): 2 layers, 1.6 mm. JLCPCB
-   reads the size from the Gerbers. Order revision C: the silkscreen reads "JLCPCB rev C".
+   reads the size from the Gerbers. Order revision D: the silkscreen reads "JLCPCB rev D".
 2. Turn on assembly, top side. Every part in the BOM is surface-mount, so the economic assembly service is enough.
 3. Upload [board/jlcpcb-bom-smt-power-right.csv](board/jlcpcb-bom-smt-power-right.csv) and
    [board/jlcpcb-cpl-smt-power-right.csv](board/jlcpcb-cpl-smt-power-right.csv).

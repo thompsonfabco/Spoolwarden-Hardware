@@ -9,7 +9,7 @@
 	(paper "A4")
 	(title_block
 		(title "Spoolwarden Weigh Station display, JLCPCB assembly board")
-		(rev "C")
+		(rev "D")
 		(company "Spoolwarden")
 		(comment 1 "C3 POWER-RIGHT")
 	)
@@ -12590,7 +12590,7 @@
 			)
 		)
 	)
-	(gr_text "JLCPCB rev C"
+	(gr_text "JLCPCB rev D"
 		(at 175.5 119 0)
 		(layer "F.SilkS")
 		(uuid "4804390c-503a-47fb-9d11-f9ca10409142")

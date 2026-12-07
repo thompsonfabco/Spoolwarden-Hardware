@@ -9,7 +9,7 @@
 	(paper "A4")
 	(title_block
 		(title "Spoolwarden Tag Reader, through-hole board")
-		(rev "B")
+		(rev "C")
 		(company "Spoolwarden")
 		(comment 1 "C3 POWER-RIGHT")
 	)
@@ -8703,7 +8703,7 @@
 		(layer "F.SilkS")
 		(uuid "69a0a8e9-ce8a-45c0-84b2-e0cd8244f133")
 	)
-	(gr_text "THT rev B"
+	(gr_text "THT rev C"
 		(at 182 136.5 0)
 		(layer "F.SilkS")
 		(uuid "9d2f4837-d0ad-443c-827c-d63df693e68b")

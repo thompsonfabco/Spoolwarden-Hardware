@@ -97,8 +97,8 @@ can't touch the pour.
 
 Each zip holds the Gerbers and the drill files (plated and unplated holes in separate files); the JLCPCB zip also
 holds the top paste layer for the stencil. The files in the through-hole zip are named `printer-station-*` and those
-in the JLCPCB zip `printer-station-smt-*`. The silkscreen under the board's name reads "THT rev B" on the through-hole
-board and "JLCPCB rev B" on the JLCPCB board.
+in the JLCPCB zip `printer-station-smt-*`. The silkscreen under the board's name reads "THT rev C" on the through-hole
+board and "JLCPCB rev C" on the JLCPCB board.
 
 U1 sits at one short end of the board with its USB-C facing off that edge. The end of U1 away from the USB socket
 carries its antenna; the board keeps tracks, vias and the GND pour out from under that end.
