@@ -59,17 +59,18 @@ header's function and each pin above it, and puts its reference and a dot under 
 | Ref | Type | Pin order (pin 1 first) | To |
 |---|---|---|---|
 | J1 | JST-XH 4-pin | GND 3V3 SDA SCL | PN532 (U2): GND, VCC, SDA, SCL |
-| J2 | JST-XH 4-pin | GND 3V3 SDA SCL | OLED (U3): GND, VCC, SDA, SCL |
-| J3 | JST-XH 5-pin | A B C SW 3V3 | Encoder (SW1): A, B, C, S1, S2 |
+| J2 | JST-XH 4-pin | GND 3V3 SCL SDA | OLED (U3): GND, VCC, SCL, SDA |
+| J3 | JST-XH 5-pin | A C B SW 3V3 | Encoder (SW1): A, C, B, S1, S2 |
 | J4 | JST-XH 2-pin | 5V BZ- | Buzzer (BZ1): +, - |
 
 J1 is turned round, so its pin 1 (GND) is the end nearest J2: follow the silkscreen, not the position. J1 and J2
-carry the same signals, so their plugs are interchangeable. J3 is the only 5-pin header.
+are both 4-pin but differ in their last two pins, so put each plug in its own header. J3 is the only 5-pin header.
 
 1. Crimp each harness with the header's pin order at the plug.
 2. Wire the other end to the module by name, not by position.
 3. Buzzer: 5V to its + lead and BZ- to its - lead.
-4. Encoder: A and B to its A and B pins, C to its common, SW to switch leg S1 and 3V3 to switch leg S2.
+4. Encoder: A and B to its A and B pins, C to its common, SW to switch leg S1 and 3V3 to switch leg S2. J3's order is
+   the EC11's leg order: A C B, then S1 S2.
 
 ## Order the board
 

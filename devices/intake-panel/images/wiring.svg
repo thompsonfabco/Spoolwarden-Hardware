@@ -103,7 +103,7 @@
   <text x="740" y="626" text-anchor="middle" font-size="10" fill="#555">front view, pins down</text>
   <g font-size="10" fill="#555">
     <text x="838" y="522">low-level trigger</text>
-    <text x="838" y="548">J5 plug order:</text><text x="838" y="560">GND 3V3 S</text>
+    <text x="838" y="548">J5 plug order:</text><text x="838" y="560">3V3 S GND</text>
   </g>
 
   <!-- ===== left of U1: I2C and red LED labels ===== -->
@@ -240,8 +240,10 @@
     <text x="170" y="776" text-anchor="middle">SCL</text><text x="215" y="776" text-anchor="middle">SDA</text></g>
   <text x="150" y="798" text-anchor="middle" font-weight="600" fill="#4a3a6a">Room air (J2)</text>
   <text x="150" y="812" text-anchor="middle" font-size="10" fill="#555">BMP280, or BMP280 + AHT20 (0x38)</text>
-  <text x="270" y="790" font-size="11" fill="#555">J1, J2, J7 (4-pin) plug order:</text>
-  <text x="270" y="804" font-size="11" fill="#555">GND 3V3 SDA SCL</text>
+  <text x="270" y="776" font-size="11" fill="#555">4-pin plug orders:</text>
+  <text x="270" y="790" font-size="11" fill="#555">J1: GND 3V3 SCL SDA</text>
+  <text x="270" y="804" font-size="11" fill="#555">J2: 3V3 GND SCL SDA</text>
+  <text x="270" y="818" font-size="11" fill="#555">J7: GND 3V3 SDA SCL</text>
   <g font-size="10" fill="#555">
     <text x="50" y="832">Drawn for the GY-BMP280: VCC GND SCL SDA, CSB and SDO left open. Pin order as printed on the module; check the names before wiring.</text>
     <text x="50" y="845">BMP280 + AHT20 board: pin order unconfirmed: follow the names printed on the module.</text>
@@ -293,7 +295,7 @@
   <!-- ===== notes ===== -->
   <line x1="30" y1="1030" x2="970" y2="1030" stroke="#ddd"/>
   <g fill="#333" font-size="12">
-    <text x="30" y="1052"><tspan font-weight="600">Pin order:</tspan> U1, U2 and the buzzer are drawn in the view printed beside them; the rest as printed on the module (check the names); J1-J7 plug order differs.</text>
+    <text x="30" y="1052"><tspan font-weight="600">Pin order:</tspan> U1, U2 and the buzzer are drawn in the view printed beside them; the rest as printed on the module (check the names); J1-J7 plug orders are in the guide.</text>
     <text x="30" y="1070"><tspan font-weight="600">Parts:</tspan> Q1, Q2 BS170 (TO-92, flat face toward you, legs D G S left to right; a 2N7000 is S G D, so turn it round), AO3400A on the JLCPCB board.</text>
     <text x="30" y="1088">RG 220 Ω gate resistors; RP 100 kΩ gate pull-downs keep the LEDs dark while the C3 resets.</text>
     <text x="30" y="1106"><tspan font-weight="600">LEDs:</tspan> each button LED is 5 V with its series resistor built in: 10 to 20 mA, at most 50 mA.</text>

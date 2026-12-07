@@ -190,7 +190,7 @@ One file per device, `devices/<device>/catalogue.xml` in this repository. For th
     <part ref="Q1" name="BS170" qty="1" use="yellow LED switch"/>
   </parts>
   <connectors>
-    <connector ref="J1" type="JST-XH-4" order="GND 3V3 SDA SCL" to="OLED"/>
+    <connector ref="J1" type="JST-XH-4" order="GND 3V3 SCL SDA" to="OLED"/>
   </connectors>
   <power measured_ma=""/>
   <validated firmware="" date=""/>

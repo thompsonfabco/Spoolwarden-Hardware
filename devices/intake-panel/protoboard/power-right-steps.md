@@ -22,11 +22,11 @@ Build order (lowest parts first). The numbers are the callouts on the drawing; w
 - Part 7, Q2 (BS170): D in G26, G in G27, S in G28, flat face toward the bottom edge (the A side).
 - Part 8, U1 sockets: two 1x8 female headers in D1-D8, H1-H8. Plug U1 in while soldering to keep them square, then take it out.
 - Part 9, U2 socket: a 1x7 female header in D10-D16. Plug U2 in while soldering to keep it square, then take it out.
-- Device wires 10-13, OLED: 10 GND in bottom − rail at number 22, 11 3V3 in bottom + rail at number 22, 12 SDA in D18, 13 SCL in D19. Solder each wire from the top, then tie the bundle to the board edge.
-- Device wires 14-17, AIR: 14 GND in bottom − rail at number 25, 15 3V3 in bottom + rail at number 25, 16 SDA in B18, 17 SCL in B19. Solder each wire from the top, then tie the bundle to the board edge.
+- Device wires 10-13, OLED: 10 GND in bottom − rail at number 22, 11 3V3 in bottom + rail at number 22, 12 SCL in D19, 13 SDA in D18. Solder each wire from the top, then tie the bundle to the board edge.
+- Device wires 14-17, AIR: 14 3V3 in bottom + rail at number 25, 15 GND in bottom − rail at number 25, 16 SCL in B19, 17 SDA in B18. Solder each wire from the top, then tie the bundle to the board edge.
 - Device wires 18-21, YELLOW: 18 GND in top − rail at number 9, 19 HOLD in I5, 20 5V in top + rail at number 9, 21 LED− Y in J10. Solder each wire from the top, then tie the bundle to the board edge.
 - Device wires 22-25, RED: 22 GND in top − rail at number 23, 23 DISC in J4, 24 5V in top + rail at number 23, 25 LED− R in J26. Solder each wire from the top, then tie the bundle to the board edge.
-- Device wires 26-28, BUZZER: 26 GND in top − rail at number 7, 27 3V3 in I3, 28 BUZ in J8. Solder each wire from the top, then tie the bundle to the board edge.
+- Device wires 26-28, BUZZER: 26 3V3 in I3, 27 BUZ in J8, 28 GND in top − rail at number 7. Solder each wire from the top, then tie the bundle to the board edge.
 - Device wires 29-32, NFC: 29 GND in bottom − rail at number 28, 30 3V3 in bottom + rail at number 28, 31 SDA in E18, 32 SCL in C19. Solder each wire from the top, then tie the bundle to the board edge.
 - Leave the + rail link pads beside the left M3 hole open: the top + rail is 5V and the bottom + rail is 3V3. Joining them would short 5V to 3V3. Check with a meter: no short from 5V, 3V3 or SDA/SCL to GND, no short from 5V to 3V3. Then plug U1 in, USB-C toward the board edge as drawn. Plug U2 in with its screw terminal toward the bottom edge.
 
@@ -59,9 +59,9 @@ Parts fitted only when needed (marked DNP on the drawing): leave their holes fre
 | 7 | Q2 BS170 | D G26, G G27, S G28 |
 | 8 | U1 sockets | D1-D8, H1-H8 |
 | 9 | U2 socket | D10-D16 |
-| 10-13 | OLED wires | 10 GND bottom − rail at number 22, 11 3V3 bottom + rail at number 22, 12 SDA D18, 13 SCL D19 |
-| 14-17 | AIR wires | 14 GND bottom − rail at number 25, 15 3V3 bottom + rail at number 25, 16 SDA B18, 17 SCL B19 |
+| 10-13 | OLED wires | 10 GND bottom − rail at number 22, 11 3V3 bottom + rail at number 22, 12 SCL D19, 13 SDA D18 |
+| 14-17 | AIR wires | 14 3V3 bottom + rail at number 25, 15 GND bottom − rail at number 25, 16 SCL B19, 17 SDA B18 |
 | 18-21 | YELLOW wires | 18 GND top − rail at number 9, 19 HOLD I5, 20 5V top + rail at number 9, 21 LED− Y J10 |
 | 22-25 | RED wires | 22 GND top − rail at number 23, 23 DISC J4, 24 5V top + rail at number 23, 25 LED− R J26 |
-| 26-28 | BUZZER wires | 26 GND top − rail at number 7, 27 3V3 I3, 28 BUZ J8 |
+| 26-28 | BUZZER wires | 26 3V3 I3, 27 BUZ J8, 28 GND top − rail at number 7 |
 | 29-32 | NFC wires | 29 GND bottom − rail at number 28, 30 3V3 bottom + rail at number 28, 31 SDA E18, 32 SCL C19 |

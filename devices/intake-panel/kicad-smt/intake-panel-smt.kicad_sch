@@ -1722,7 +1722,7 @@
 					)
 				)
 			)
-			(property "Pin_order" "module pin numbering UNCONFIRMED: it varies by maker; the Weigh Station display harness order is GND 3V3 SDA SCL"
+			(property "Pin_order" "module pin numbering UNCONFIRMED: it varies by maker; the Weigh Station display harness order is 3V3 GND SCL SDA"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2106,7 +2106,7 @@
 					)
 				)
 			)
-			(property "Pin_order" "GY-BME/P280 board, pins 1-6 left to right: VCC GND SCL SDA CSB SDO (confirmed from the board); the Weigh Station display harness order is GND 3V3 SDA SCL"
+			(property "Pin_order" "GY-BME/P280 board, pins 1-6 left to right: VCC GND SCL SDA CSB SDO (confirmed from the board); the Weigh Station display harness order is 3V3 GND SCL SDA"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2334,7 +2334,7 @@
 					)
 				)
 			)
-			(property "Pin_order" "pins 1-3 left to right, front view, pins down: VCC S GND (confirmed from the board, marked low-level trigger); the Weigh Station display harness order is GND 3V3 S"
+			(property "Pin_order" "pins 1-3 left to right, front view, pins down: VCC S GND (confirmed from the board, marked low-level trigger); the Weigh Station display harness order is 3V3 S GND"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2927,7 +2927,7 @@
 					)
 				)
 			)
-			(property "Pin_order" "pins 1-4 left to right: GND VCC SCL SDA (confirmed from the board); the Weigh Station display harness order is GND 3V3 SDA SCL"
+			(property "Pin_order" "pins 1-4 left to right: GND VCC SCL SDA (confirmed from the board); the Weigh Station display harness order is GND 3V3 SCL SDA"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4932,7 +4932,7 @@
 		)
 		(uuid "386b99e5-8fa9-5697-9bd4-e6408e84364a")
 	)
-	(label "SDA"
+	(label "SCL"
 		(at 269.24 53.34 180)
 		(effects
 			(font
@@ -4953,7 +4953,7 @@
 		(uuid "3c8732b4-b18a-5e2f-9d64-4dd30cd26bc3")
 	)
 	(label "BUZZER"
-		(at 269.24 177.8 180)
+		(at 269.24 175.26 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5032,7 +5032,7 @@
 		)
 		(uuid "655a63c5-1d17-5a45-be48-432e944cf4d4")
 	)
-	(label "SCL"
+	(label "SDA"
 		(at 269.24 55.88 180)
 		(effects
 			(font
@@ -5042,7 +5042,7 @@
 		)
 		(uuid "662845c3-2d13-566a-be21-2118f936baf1")
 	)
-	(label "SDA"
+	(label "SCL"
 		(at 269.24 78.74 180)
 		(effects
 			(font
@@ -5252,7 +5252,7 @@
 		)
 		(uuid "c807601e-61e3-5cb6-8d27-c68f6e66e031")
 	)
-	(label "SCL"
+	(label "SDA"
 		(at 269.24 81.28 180)
 		(effects
 			(font
@@ -5546,7 +5546,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 269.24 76.2 90)
+		(at 269.24 73.66 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5556,7 +5556,7 @@
 		(dnp no)
 		(uuid "1b9fa551-d306-557c-9efe-1c9c1fa67fdc")
 		(property "Reference" "#PWR14"
-			(at 269.24 76.2 0)
+			(at 269.24 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5567,7 +5567,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 261.62 76.2 90)
+			(at 261.62 73.66 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5577,7 +5577,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 269.24 76.2 0)
+			(at 269.24 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5588,7 +5588,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 269.24 76.2 0)
+			(at 269.24 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5599,7 +5599,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 269.24 76.2 0)
+			(at 269.24 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5610,7 +5610,7 @@
 			)
 		)
 		(property "ki_keywords" "global power"
-			(at 269.24 76.2 0)
+			(at 269.24 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6389,7 +6389,7 @@
 				)
 			)
 		)
-		(property "Pin_order" "pins 1-3 left to right, front view, pins down: VCC S GND (confirmed from the board, marked low-level trigger); the Weigh Station display harness order is GND 3V3 S"
+		(property "Pin_order" "pins 1-3 left to right, front view, pins down: VCC S GND (confirmed from the board, marked low-level trigger); the Weigh Station display harness order is 3V3 S GND"
 			(at 355.6 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -7307,7 +7307,7 @@
 				)
 			)
 		)
-		(property "Pin_order" "GY-BME/P280 board, pins 1-6 left to right: VCC GND SCL SDA CSB SDO (confirmed from the board); the Weigh Station display harness order is GND 3V3 SDA SCL"
+		(property "Pin_order" "GY-BME/P280 board, pins 1-6 left to right: VCC GND SCL SDA CSB SDO (confirmed from the board); the Weigh Station display harness order is 3V3 GND SCL SDA"
 			(at 355.6 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -7457,7 +7457,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 269.24 175.26 90)
+		(at 269.24 172.72 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7467,7 +7467,7 @@
 		(dnp no)
 		(uuid "7c785a2e-78bb-5ed9-8dfa-dd843cbc44fe")
 		(property "Reference" "#PWR24"
-			(at 269.24 175.26 0)
+			(at 269.24 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7478,7 +7478,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 261.62 175.26 90)
+			(at 261.62 172.72 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7488,7 +7488,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 269.24 175.26 0)
+			(at 269.24 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7499,7 +7499,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 269.24 175.26 0)
+			(at 269.24 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7510,7 +7510,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 269.24 175.26 0)
+			(at 269.24 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7521,7 +7521,7 @@
 			)
 		)
 		(property "ki_keywords" "global power"
-			(at 269.24 175.26 0)
+			(at 269.24 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8651,7 +8651,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 269.24 172.72 270)
+		(at 269.24 177.8 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8661,7 +8661,7 @@
 		(dnp no)
 		(uuid "a64fb18c-5778-5928-a300-819e8ae064ca")
 		(property "Reference" "#PWR23"
-			(at 269.24 172.72 0)
+			(at 269.24 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8672,7 +8672,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 261.62 172.72 270)
+			(at 261.62 177.8 270)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8682,7 +8682,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 269.24 172.72 0)
+			(at 269.24 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8693,7 +8693,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 269.24 172.72 0)
+			(at 269.24 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8704,7 +8704,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 269.24 172.72 0)
+			(at 269.24 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8715,7 +8715,7 @@
 			)
 		)
 		(property "ki_keywords" "global power"
-			(at 269.24 172.72 0)
+			(at 269.24 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9067,7 +9067,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 269.24 73.66 270)
+		(at 269.24 76.2 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9077,7 +9077,7 @@
 		(dnp no)
 		(uuid "bc7d7be3-c6f5-5b5d-98fd-ef7c6596ae53")
 		(property "Reference" "#PWR13"
-			(at 269.24 73.66 0)
+			(at 269.24 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9088,7 +9088,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 261.62 73.66 270)
+			(at 261.62 76.2 270)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9098,7 +9098,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 269.24 73.66 0)
+			(at 269.24 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9109,7 +9109,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 269.24 73.66 0)
+			(at 269.24 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9120,7 +9120,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 269.24 73.66 0)
+			(at 269.24 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9131,7 +9131,7 @@
 			)
 		)
 		(property "ki_keywords" "global power"
-			(at 269.24 73.66 0)
+			(at 269.24 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9338,7 +9338,7 @@
 				)
 			)
 		)
-		(property "Pin_order" "pins 1-4 left to right: GND VCC SCL SDA (confirmed from the board); the Weigh Station display harness order is GND 3V3 SDA SCL"
+		(property "Pin_order" "pins 1-4 left to right: GND VCC SCL SDA (confirmed from the board); the Weigh Station display harness order is GND 3V3 SCL SDA"
 			(at 355.6 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -9566,7 +9566,7 @@
 				)
 			)
 		)
-		(property "Pin_order" "module pin numbering UNCONFIRMED: it varies by maker; the Weigh Station display harness order is GND 3V3 SDA SCL"
+		(property "Pin_order" "module pin numbering UNCONFIRMED: it varies by maker; the Weigh Station display harness order is 3V3 GND SCL SDA"
 			(at 355.6 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -9706,7 +9706,7 @@
 				)
 			)
 		)
-		(property "Pin_order" "U6 is the same module header as U5 (one board); module pin numbering UNCONFIRMED: it varies by maker; the Weigh Station display harness order is GND 3V3 SDA SCL"
+		(property "Pin_order" "U6 is the same module header as U5 (one board); module pin numbering UNCONFIRMED: it varies by maker; the Weigh Station display harness order is 3V3 GND SCL SDA"
 			(at 355.6 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -13099,7 +13099,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 180.34 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -13110,7 +13110,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C15850"
+		(property "LCSC" "C19702"
 			(at 180.34 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -13132,7 +13132,7 @@
 				)
 			)
 		)
-		(property "Description" "VDD bypass, 25 V X5R"
+		(property "Description" "VDD bypass, 10 V X5R"
 			(at 180.34 78.74 0)
 			(hide yes)
 			(show_name no)

@@ -759,7 +759,7 @@
 					)
 				)
 			)
-			(property "Pin_order" "pins 1-4 left to right: GND VCC SCL SDA (confirmed from the board); the Weigh Station display harness order is GND 3V3 SDA SCL"
+			(property "Pin_order" "pins 1-4 left to right: GND VCC SCL SDA (confirmed from the board); the Weigh Station display harness order is GND 3V3 SCL SDA"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3668,7 +3668,7 @@
 		(at 177.79999999999998 83.82000000000001)
 		(uuid "979084d9-5cd6-42e3-bd63-de153a322fcc")
 	)
-	(text "Tag Reader. Firmware: reader/src/main.cpp (Spoolwarden).\nPower: the C3's USB 5 V; every module on the C3's 3V3 pin; the buzzer on its 5V pin.\nI2C: Elechouse NFC Module V3 PN532 (0x24, switch 1 ON, switch 2 OFF) and OLED (0x3C) share SDA/SCL.\nPN532 IRQ and RSTO stay unconnected (firmware polls over I2C).\nEncoder: A/B to GPIO 3/4 with internal pull-ups, common C to GND;\npush switch S1-S2 between GPIO 1 and 3V3, internal pull-down.\nBuzzer: 12085 magnetic, 42 ohm, on 5 V; BS170 Q1 low side, 220 ohm gate RG1, 100k pull-down RP1,\n1N4001 flyback D1. GPIO 0 high = on, idles low.\nUNCONFIRMED: PN532 supply pin.\nBoard: U1 plugs into two 1x8 female headers. Off-board modules plug into JST-XH headers:\nJ1 PN532 and J2 OLED (GND 3V3 SDA SCL), J3 encoder (A B C SW 3V3), J4 buzzer (5V BZ-).\nU2, U3, SW1 and BZ1 are off the board (not placed on the PCB)."
+	(text "Tag Reader. Firmware: reader/src/main.cpp (Spoolwarden).\nPower: the C3's USB 5 V; every module on the C3's 3V3 pin; the buzzer on its 5V pin.\nI2C: Elechouse NFC Module V3 PN532 (0x24, switch 1 ON, switch 2 OFF) and OLED (0x3C) share SDA/SCL.\nPN532 IRQ and RSTO stay unconnected (firmware polls over I2C).\nEncoder: A/B to GPIO 3/4 with internal pull-ups, common C to GND;\npush switch S1-S2 between GPIO 1 and 3V3, internal pull-down.\nBuzzer: 12085 magnetic, 42 ohm, on 5 V; BS170 Q1 low side, 220 ohm gate RG1, 100k pull-down RP1,\n1N4001 flyback D1. GPIO 0 high = on, idles low.\nUNCONFIRMED: PN532 supply pin.\nBoard: U1 plugs into two 1x8 female headers. Off-board modules plug into JST-XH headers:\nJ1 PN532 (GND 3V3 SDA SCL), J2 OLED (GND 3V3 SCL SDA), J3 encoder (A C B S1 3V3), J4 buzzer (5V BZ-).\nU2, U3, SW1 and BZ1 are off the board (not placed on the PCB)."
 		(exclude_from_sim no)
 		(at 30.48 152.4 0)
 		(effects
@@ -4076,7 +4076,7 @@
 		)
 		(uuid "92e902c7-6278-40f8-865e-b0d934ce2016")
 	)
-	(label "SDA"
+	(label "SCL"
 		(at 220.98 93.98 180)
 		(effects
 			(font
@@ -4086,7 +4086,7 @@
 		)
 		(uuid "2f2ce979-0ecc-486c-95a5-5d0960e323b8")
 	)
-	(label "SCL"
+	(label "SDA"
 		(at 220.98 96.52 180)
 		(effects
 			(font
@@ -4106,7 +4106,7 @@
 		)
 		(uuid "4c45ab94-b19c-4fc6-a7c8-eb5d4dc9c0b0")
 	)
-	(label "ENC_DT"
+	(label "GND"
 		(at 220.98 106.67999999999999 180)
 		(effects
 			(font
@@ -4116,7 +4116,7 @@
 		)
 		(uuid "fe932ccb-a54c-4146-845d-7d2f61de497a")
 	)
-	(label "GND"
+	(label "ENC_DT"
 		(at 220.98 109.22 180)
 		(effects
 			(font

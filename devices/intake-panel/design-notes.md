@@ -189,24 +189,24 @@ The JLCPCB board carries the MAX98357A chip in place of the module: MAX98357AETE
 JLCPCB extended part). With its parts and J6 it takes well under half the module's area. It is kept because it is
 smaller. In cash, with the ferrite beads and C1 counted, it costs more than the module at 2 and 3 boards and less at 4
 and 5. All figures are estimates. Prices are JLCPCB parts-list prices for 20-piece minimums: chip $1.33 each; C2, C3 and
-RSD2 about $1.70 together; two ferrite beads (C14709, $0.0139 each x 20) $0.28; C1 (C335982, $0.0311 each x 20) $0.62; and
+RSD2 about $0.36 together; two ferrite beads (C14709, $0.0139 each x 20) $0.28; C1 (C335982, $0.0311 each x 20) $0.62; and
 one $3.00 extended-part fee each for U2 and C1. The module is $7.99 per 3-pack and its column leaves out the optional
 C1. JLCPCB may also bill a minimum placement quantity for a part, so check the quote. A 50-piece minimum for the beads
 would cost $0.71 in place of $0.28.
 
-| Boards | Chip: 1.33 x boards, then 1.70 + 3.00 + 0.28 + 0.62 + 3.00 = 8.60 | Module, cash |
+| Boards | Chip: 1.33 x boards, then 0.36 + 3.00 + 0.28 + 0.62 + 3.00 = 7.26 | Module, cash |
 |---|---|---|
-| 2 | 2.66 + 8.60 = about $11.26 | $7.99 (one pack) |
-| 3 | 3.99 + 8.60 = about $12.59 | $7.99 |
-| 4 | 5.32 + 8.60 = about $13.92 | $15.98 (two packs) |
-| 5 | 6.65 + 8.60 = about $15.25 | $15.98 |
+| 2 | 2.66 + 7.26 = about $9.92 | $7.99 (one pack) |
+| 3 | 3.99 + 7.26 = about $11.25 | $7.99 |
+| 4 | 5.32 + 7.26 = about $12.58 | $15.98 (two packs) |
+| 5 | 6.65 + 7.26 = about $13.91 | $15.98 |
 
 Without C1 and its fee the chip column reads $7.64, $8.97, $10.30 and $11.63, but the JLCPCB board always carries C1.
 
 The schematic for the JLCPCB board names the chip U2 with the circuit from the chip's datasheet (Maxim 19-6779 Rev 7,
 the [catalogue's](catalogue.xml) U2 datasheet), set as the module is set:
 
-- **VDD** (pins 7 and 8) from 5 V, bypassed to GND by C2, 100 nF X7R 0603, and C3, 10 µF X5R 0805, the datasheet's
+- **VDD** (pins 7 and 8) from 5 V, bypassed to GND by C2, 100 nF X7R 0603, and C3, 10 µF X5R 0603, the datasheet's
   0.1 µF and 10 µF.
 - **SD_MODE** (pin 4) pulled up to 5 V through RSD2, 1 MΩ, for left and right mixed. The datasheet sizes this resistor
   as 222.2 x VDDIO - 100 kΩ, 1011 kΩ for 5 V; with the chip's 100 kΩ pull-down, 1 MΩ puts SD at about 0.45 V (0.40 to
@@ -237,7 +237,7 @@ U2 is the module, Q1 and Q2 are the BS170 and J6 is listed as the speaker connec
 no per-board variant, so the MAX98357A chip (also U2) and the AO3400A (also Q1 and Q2) are not listed; the chip's limits
 are below and the AO3400A's are above. The passive parts only the JLCPCB board has (C2, C3, RSD2, FB1, FB2 and the JST-XH J6) are
 listed with their boards. All of them are in the JLCPCB schematic, the [bill of materials](bom.md) and
-[kicad-smt/parity-exceptions.txt](kicad-smt/parity-exceptions.txt). C2 is rated 50 V and C3 25 V, both well above the
+[kicad-smt/parity-exceptions.txt](kicad-smt/parity-exceptions.txt). C2 is rated 50 V and C3 10 V, both well above the
 5 V rail; RSD2 dissipates about 25 µW at 5 V, against 0.1 W for an 0603 resistor.
 
 The chip's datasheet limits: VDD, LRCLK, BCLK and DIN -0.3 to +6 V absolute maximum, every other pin -0.3 V to

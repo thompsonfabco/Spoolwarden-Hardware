@@ -60,8 +60,8 @@
        module to module, as the guide shows. U1 sits on two 1x8 female headers and is never soldered. -->
   <connectors>
     <connector ref="J1" type="JST-XH-4" order="GND 3V3 SDA SCL" to="PN532 reader (U2)"/>
-    <connector ref="J2" type="JST-XH-4" order="GND 3V3 SDA SCL" to="OLED (U3)"/>
-    <connector ref="J3" type="JST-XH-5" order="A B C SW 3V3" to="encoder SW1: A to GPIO 3, B to GPIO 4, C to GND, SW (switch S1) to GPIO 1, 3V3 to switch S2"/>
+    <connector ref="J2" type="JST-XH-4" order="GND 3V3 SCL SDA" to="OLED (U3)"/>
+    <connector ref="J3" type="JST-XH-5" order="A C B SW 3V3" to="encoder SW1: A to GPIO 3, C to GND, B to GPIO 4, SW (switch S1) to GPIO 1, 3V3 to switch S2"/>
     <connector ref="J4" type="JST-XH-2" order="5V BZ-" to="buzzer BZ1: 5V to +, BZ- (Q1's drain) to -"/>
   </connectors>
   <power measured_ma=""/>

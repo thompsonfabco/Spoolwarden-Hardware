@@ -29,8 +29,9 @@ Electrical types for ERC: the C3's 5V and 3V3 are power outputs (they feed the W
 input, so a schematic needs a `PWR_FLAG` on GND. Module supply pins are power inputs, SDA is bidirectional, and SCL,
 S and the amplifier's I2S, SD and GAIN pins are inputs. The amplifier's OUT+ and OUT- are outputs.
 
-Module pin order varies by maker. The Weigh Station display's harness order is GND 3V3 SDA SCL for the I2C boards and GND 3V3 S for the
-buzzer; the J1-J5 headers fix that order, whatever order a module's own pins are in.
+Module pin order varies by maker. The harness order, pin 1 first, is GND 3V3 SCL SDA for the OLED (J1), 3V3 GND SCL SDA
+for the air sensor (J2), GND 3V3 SDA SCL for the PN532 reader (J7) and 3V3 S GND for the buzzer (J5). The headers fix that
+order, whatever order a module's own pins are in.
 
 ## Module
 

@@ -99,11 +99,11 @@ board, in the holes [power-right-steps.md](protoboard/power-right-steps.md) list
 
 | Ref | Type | Pin order (pin 1 first) | To |
 |---|---|---|---|
-| J1 | JST-XH 4-pin | GND 3V3 SDA SCL | OLED U3 (header OLED) |
-| J2 | JST-XH 4-pin | GND 3V3 SDA SCL | Air sensor U4, or U5 and U6 (header AIR) |
+| J1 | JST-XH 4-pin | GND 3V3 SCL SDA | OLED U3 (header OLED) |
+| J2 | JST-XH 4-pin | 3V3 GND SCL SDA | Air sensor U4, or U5 and U6 (header AIR) |
 | J3 | JST-XH 4-pin | GND SW 5V LED- | Yellow button SW1: SW to GPIO 3, LED- to Q1's drain (header YELLOW) |
 | J4 | JST-XH 4-pin | GND SW 5V LED- | Red button SW2: SW to GPIO 4, LED- to Q2's drain (header RED) |
-| J5 | JST-XH 3-pin | GND 3V3 S | Buzzer BZ1: S to GPIO 0 (header BUZZER) |
+| J5 | JST-XH 3-pin | 3V3 S GND | Buzzer BZ1: S to GPIO 0 (header BUZZER) |
 | J6 | JST-XH 2-pin, JLCPCB board only | + - | Speaker LS1 (header SPEAKER). On the other builds the speaker goes into the amplifier module's screw terminal |
 | J7 | JST-XH 4-pin | GND 3V3 SDA SCL | PN532 reader U7, optional (header NFC) |
 
@@ -111,17 +111,19 @@ Make each harness with the header's pin order at the plug.
 
 > **Warning:** a plug fits any header with the same pin count, and a smaller XH plug can also be forced into a larger
 > header offset by one pin. Any plug in a header of another function connects the wrong wires. A buzzer plug in a button
-> header (J3 or J4) puts 5 V on the buzzer's S pin, or on its 3V3 pin if it is offset by one. An OLED or sensor plug in a
-> button header puts 5 V on a 3.3 V part. A button plug in an I2C header (J1, J2 or J7) joins 3V3 to the button's switch
-> wire, so pressing the button shorts 3V3 to G. Before you plug any harness in, check each plug against its header's label.
+> header (J3 or J4) puts 5 V on the buzzer's GND pin, or on its S pin if it is offset by one. An OLED or sensor plug in a
+> button header puts 5 V on a 3.3 V part. A button plug in an I2C header (J1, J2 or J7) puts 3V3 and G across the button's
+> switch, so pressing the button shorts them. An air sensor plug in J1 or J7, or an OLED or PN532 plug in J2, reverses the
+> module's power. Before you plug any harness in, check each plug against its header's label.
 
 1. Read each header's label on the board (OLED, AIR, NFC, YELLOW, RED, BUZZER, and SPEAKER on the JLCPCB board).
-2. Find pin 1 on the header: the pin at the header's pin-1 dot (J5 is turned round, so its pin 1 is its rightmost pin),
-   carrying GND. Find pin 1 on the plug: the triangle or the cavity number 1 moulded on the housing, which takes the GND
-   wire. If the header has no mark, mate a plug before soldering and solder GND under the plug's cavity 1.
+2. Find pin 1 on the header: the pin at the header's pin-1 dot (J5 is turned round, so its pin 1 is its rightmost pin).
+   Find pin 1 on the plug: the triangle or the cavity number 1 moulded on the housing. It takes the wire the table lists
+   first: 3V3 on J2 and J5, GND on J1, J3, J4 and J7. If the header has no mark, mate a plug before soldering and solder
+   that wire under the plug's cavity 1.
 3. Plug each harness into its labelled header with pin 1 to pin 1.
 
-J3 and J4 carry the same signals, as do J1, J2 and J7. If the buttons end up swapped, set `panel_swap` as
+J3 and J4 carry the same signals. J1, J2 and J7 each have their own pin order. If the buttons end up swapped, set `panel_swap` as
 [PANEL.md](https://github.com/thompsonfabco/Spoolwarden/blob/main/station/PANEL.md) describes instead of rewiring.
 
 ## Order the through-hole board
@@ -178,7 +180,7 @@ Keep parts and wires clear of the area around each M3 mounting hole, where the s
    and J4 it puts 5 V on the button's switch wire and GND on the LED's - wire, and pressing a lit button then shorts
    5 V to GND through the MOSFET.
 5. Before fitting anything else, check with a meter that 3V3, 5V and GND are not shorted to each other (on J5: pin 1
-   GND, pin 2 3V3; on J3: pin 3 5V). On the JLCPCB board C1 (470 µF) is always on the 5 V rail, so with the meter in
+   3V3, pin 3 GND; on J3: pin 3 5V). On the JLCPCB board C1 (470 µF) is always on the 5 V rail, so with the meter in
    resistance or continuity mode the 5 V to GND reading starts near 0 Ω and climbs as the capacitor charges: that is
    not a short. A short is a steady near-zero reading that does not climb.
 6. Check the silkscreen reads "C3 POWER-RIGHT" like your module, then plug in U1 with its USB-C socket at the board edge,
@@ -354,8 +356,8 @@ known, as the BOM listings do not state it. A module with its own regulator may 
 SDA and SCL to G instead, where about 3.3 V means pulled up (inference, not tested).
 
 If no module has pull-ups, solder one 2.2 kΩ resistor from SDA to 3V3 and one from SCL to 3V3, once on the bus: two
-resistors serve the whole bus. Solder them at any module's header pins, or at the board's J1 pins 2 (3V3), 3 (SDA)
-and 4 (SCL). The value is for the 400 kHz bus the firmware runs: the bus capacitance is estimated at 60 to 100 pF
+resistors serve the whole bus. Solder them at any module's header pins, or at the board's J1 pins 2 (3V3), 3 (SCL)
+and 4 (SDA). The value is for the 400 kHz bus the firmware runs: the bus capacitance is estimated at 60 to 100 pF
 (estimate, not measured), where 4.7 kΩ only just meets the 300 ns rise-time limit and 2.2 kΩ covers it. With both lines
 low, two 2.2 kΩ pull-ups draw about 1.5 mA at 3.3 V.
 

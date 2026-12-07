@@ -124,11 +124,11 @@
           use="speaker leads into U2's screw terminal, on the through-hole board and the protoboard build; not the JLCPCB board"/>
   </parts>
   <connectors>
-    <connector ref="J1" type="JST-XH-4" order="GND 3V3 SDA SCL" to="OLED (U3)"/>
-    <connector ref="J2" type="JST-XH-4" order="GND 3V3 SDA SCL" to="air sensor (U4, or U5 and U6)"/>
+    <connector ref="J1" type="JST-XH-4" order="GND 3V3 SCL SDA" to="OLED (U3)"/>
+    <connector ref="J2" type="JST-XH-4" order="3V3 GND SCL SDA" to="air sensor (U4, or U5 and U6)"/>
     <connector ref="J3" type="JST-XH-4" order="GND SW 5V LED-" to="yellow button SW1: SW to GPIO 3, LED- to Q1 drain"/>
     <connector ref="J4" type="JST-XH-4" order="GND SW 5V LED-" to="red button SW2: SW to GPIO 4, LED- to Q2 drain"/>
-    <connector ref="J5" type="JST-XH-3" order="GND 3V3 S" to="buzzer BZ1: S to GPIO 0"/>
+    <connector ref="J5" type="JST-XH-3" order="3V3 S GND" to="buzzer BZ1: S to GPIO 0"/>
     <connector ref="J6" type="screw-terminal-2 or JST-XH-2" order="+ -" to="speaker LS1: red to +, black to -. Through-hole board and protoboard: the amplifier module's screw terminal. JLCPCB board: J6, a JST-XH 2-pin header on the board"/>
     <connector ref="J7" type="JST-XH-4" order="GND 3V3 SDA SCL" to="PN532 reader (U7), optional"/>
   </connectors>

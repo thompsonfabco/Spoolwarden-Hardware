@@ -34,14 +34,14 @@
   <part ref="J1" kind="leads" label="OLED">
     <pin n="1" hole="B-22" />
     <pin n="2" hole="B+22" />
-    <pin n="3" hole="D18" />
-    <pin n="4" hole="D19" />
+    <pin n="3" hole="D19" />
+    <pin n="4" hole="D18" />
   </part>
   <part ref="J2" kind="leads" label="AIR">
-    <pin n="1" hole="B-25" />
-    <pin n="2" hole="B+25" />
-    <pin n="3" hole="B18" />
-    <pin n="4" hole="B19" />
+    <pin n="1" hole="B+25" />
+    <pin n="2" hole="B-25" />
+    <pin n="3" hole="B19" />
+    <pin n="4" hole="B18" />
   </part>
   <part ref="J7" kind="leads" label="NFC">
     <pin n="1" hole="B-28" />
@@ -62,9 +62,9 @@
     <pin n="4" hole="J26" />
   </part>
   <part ref="J5" kind="leads" label="BUZZER">
-    <pin n="1" hole="T-7" />
-    <pin n="2" hole="I3" />
-    <pin n="3" hole="J8" />
+    <pin n="1" hole="I3" />
+    <pin n="2" hole="J8" />
+    <pin n="3" hole="T-7" />
   </part>
   <part ref="Q1" kind="to92" value="BS170" flat="down">
     <pin n="1" hole="H10" />

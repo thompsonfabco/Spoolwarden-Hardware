@@ -36,13 +36,13 @@
   <part ref="J2" kind="leads" label="OLED">
     <pin n="1" hole="T-6"/>
     <pin n="2" hole="I3"/>
-    <pin n="3" hole="B1"/>
-    <pin n="4" hole="B2"/>
+    <pin n="3" hole="B2"/>
+    <pin n="4" hole="B1"/>
   </part>
   <part ref="J3" kind="leads" label="encoder">
     <pin n="1" hole="H5"/>
-    <pin n="2" hole="H4"/>
-    <pin n="3" hole="T-8"/>
+    <pin n="2" hole="T-8"/>
+    <pin n="3" hole="H4"/>
     <pin n="4" hole="H7"/>
     <pin n="5" hole="J3"/>
   </part>

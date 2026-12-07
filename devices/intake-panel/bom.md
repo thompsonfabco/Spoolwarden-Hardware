@@ -46,7 +46,8 @@ library to see the part. The same rows are in
 [board/jlcpcb-bom-smt-power-right.csv](board/jlcpcb-bom-smt-power-right.csv). JLCPCB fits surface-mount parts only. The
 board replaces the through-hole PCB, C1, Q1, Q2, RG1, RG2, RP1, RP2 and the amplifier module U2 in the
 [Parts to buy](#parts-to-buy) list; you fit the through-hole headers (XU1, J1-J7) from that list, and the other modules,
-U1, the buttons, the speaker and the harness parts still come from it too. U2 and C1 are the extended parts, so the order pays two extended-part fees. Stock is
+U1, the buttons, the speaker and the harness parts still come from it too. U2 and C1 are the extended parts, so the order pays two extended-part fees; JLCPCB
+lists no basic or preferred part that replaces either. Stock is
 JLCPCB's figure from its October 2026 parts list, except where a source and date are given, and changes daily; check it
 when ordering.
 
@@ -58,7 +59,7 @@ when ordering.
 | U2 | MAX98357A I2S class-D amplifier, TQFN-16 3 x 3 mm | 1 | Analog Devices (Maxim) MAX98357AETE+T | C910544 | Extended | 22,133 |
 | RSD2 | 1 MΩ resistor, 1%, 0603, SD_MODE pull-up | 1 | UNI-ROYAL 0603WAF1004T5E | C22935 | Basic | 5,647,551 |
 | C2 | 100 nF capacitor, 50 V X7R, 0603, VDD bypass | 1 | YAGEO CC0603KRX7R9BB104 | C14663 | Basic | 50,349,394 |
-| C3 | 10 µF capacitor, 25 V X5R, 0805, VDD bypass | 1 | Samsung Electro-Mechanics, 0805 X5R | C15850 | Basic | 3,710,191 |
+| C3 | 10 µF capacitor, 10 V X5R, 0603, VDD bypass | 1 | Samsung Electro-Mechanics, 0603 X5R | C19702 | Basic | 9,468,149 (JLCPCB, 2026-12-07) |
 | C1 | 470 µF 10 V aluminium electrolytic, SMD, 6.3 x 7.7 mm, across the 5 V rail | 1 | ROQANG RVT1A471M0607 | C335982 | Extended | 275,620 (LCSC listing, 2026-11-23) |
 | FB1, FB2 | Ferrite bead, 120 Ω at 100 MHz, 2 A, 0603, in series with the speaker outputs: the speaker connects through them, so keep both in the order | 2 | Murata BLM18PG121SN1D | C14709 | Basic | 1,729,150 (LCSC listing, 2026-11-23) |
 | PCB | Weigh Station display JLCPCB assembly board, C3 POWER-RIGHT, 89 x 52 mm, 2 layers, 1.6 mm, from [gerbers-smt-power-right.zip](board/gerbers-smt-power-right.zip), for a right-side power C3 | 0 or 1 | - | - | - | - |
