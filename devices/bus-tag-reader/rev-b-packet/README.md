@@ -1,15 +1,18 @@
 # Bus Tag Reader - Rev B replacement design packet
 
-**Issued 8 December 2026. Status: design and implementation packet; not a fabrication release.**
+**Updated 8 December 2026. Status: engineering prototype CAD and design packet; physical qualification and manufacturing release pending.**
 
 This packet replaces the original Bus Tag Reader proposal with a **standard-size carrier, socketed ESP32-C3 Super Mini, bus-derived power and a captive USB/Bambu mechanical interlock**. It remains the separate `bus-tag-reader` device in Spoolwarden Hardware. The existing USB Tag Reader in `devices/printer-station/` is unchanged.
 
-The electrical specification is complete at the proposed pin/net level. The board, module retainer and port guard still require new CAD, measured cable geometry and bench qualification. The retained Rev A 100 x 70 mm PCB, integrated ESP32 module, USB service circuit and their passing checks describe the superseded design. They are not manufacturing files or qualification evidence for Rev B.
+Actual Rev B schematic, PCB and editable guard/retainer CAD are supplied in the hardware bundle, with their sources, review exports and digital verification records. Measured module/cable geometry and bench qualification remain separate final acceptance work. The retained Rev A 100 x 70 mm PCB, integrated ESP32 module and USB service circuit are superseded; those older files are not included as the Rev B board.
 
 ## Read this packet
 
 | File | Purpose |
 |---|---|
+| [Complete hardware ZIP](https://github.com/thompsonfabco/Spoolwarden-Hardware/blob/design/bus-tag-reader/devices/bus-tag-reader/bus-tag-reader-rev-b-hardware.zip) | Actual KiCad project, schematic/PCB, editable mechanical CAD, Gerber/drill candidate, libraries, generators, BOM and evidence |
+| [Hardware files and opening instructions](board-design/README.md) | File locations, reproduction commands and exact qualification boundary |
+| [Orchestrator handoff](orchestrator-handoff.md) | Current work, canonical plan/ledger locations, resume procedure and final user testing |
 | [bus-tag-reader-rev-b-packet.pdf](bus-tag-reader-rev-b-packet.pdf) | Collected, illustrated design packet for review and handoff |
 | [power-and-interfaces.md](power-and-interfaces.md) | Power architecture, all controller pins, receiver, harnesses and operating modes |
 | [mechanical.md](mechanical.md) | Standard mounting pattern, port arrangement, captive shutter, measurement and exclusion requirements |
@@ -20,7 +23,7 @@ The electrical specification is complete at the proposed pin/net level. The boar
 | [layout-and-interlock.svg](layout-and-interlock.svg) | Standard board geometry and conceptual port-state illustration |
 | [power-architecture.svg](power-architecture.svg) | Power domains and the permitted BUS/SERVICE states |
 
-The standalone ZIP contains these packet files and the repository license. References outside the packet link to the repository. The detailed CSV and JSON are part of the handoff; the PDF does not reproduce every procurement field or the full machine-readable netlist.
+The **hardware ZIP** is the complete hardware handoff. The smaller `bus-tag-reader-rev-b-packet.zip` is a documentation-only archive; it must not be mistaken for the board package. The detailed CSV, JSON and native CAD are part of the handoff; the PDF does not reproduce every procurement field or machine-readable netlist. References outside the packet link to the repository.
 
 ## Selected design
 
@@ -45,7 +48,7 @@ J1, native USB and J2 face the same long edge, at candidate X axes of 20, 44.5 a
 
 In BUS, both Bambu mouths are open and USB is covered. In SERVICE, USB is open and both Bambu mouths are covered. The rigid inserted plug must prevent transition before its first electrical contact and continue to prevent transition until its final contact opens. This must work with J1 alone, J2 alone, either plug partly withdrawn, both bus plugs and USB inserted first. Software, detent friction, a loose cap and a presumed cable-boot width do not meet the requirement.
 
-The proposed 16 mm slider travel and port windows are starting dimensions. No measured first-contact depths, qualified cable set or physical exclusion result is available yet. The packet records unknowns as `null` and qualification flags as `false`, rather than inventing a finished fixture.
+The proposed 16 mm slider travel and port windows are starting dimensions. No measured first-contact depths, qualified cable set or physical exclusion result is available yet. The packet records measured unknowns as `null` and physical qualification flags as `false`. The editable mechanical CAD uses separately identified candidate parameter values; generating a solid model is not a measured-fit or contact-exclusion result.
 
 ## Power and operation
 
@@ -73,7 +76,7 @@ All four bus branch links R40-R43 remain DNP until genuine-cable connector fit, 
 
 The replacement circuit has **60 references: 54 initially fitted and six DNP**. U1 is one circuit assembly expanded in two procurement-only rows into one qualified C3 module and two female socket strips. Do not purchase U1 a second time as an additional assembly. The populated circuit contains 56 component pieces after that expansion, excluding peripheral modules, cables, enclosure and hardware. Module vendor/revision, socket stack and the mechanical fixture still need procurement qualification.
 
-The next implementation is described in [implementation-and-validation.md](implementation-and-validation.md). It must regenerate the schematic and board from the new contract, route within the standard envelope, build the measured interlock, implement the bus-reader firmware target, and complete electrical/mechanical qualification. Existing Rev A CAD checks are retained as historical regression checks; a separate packet checker validates the proposed files' internal consistency only.
+The current hardware files and remaining work are reconciled in [implementation-and-validation.md](implementation-and-validation.md). The new project has its own actual-netlist and PCB checks; the retained Rev A checks remain historical regressions. Dedicated device firmware and physical electrical/mechanical qualification are separately identified work. Consult the hardware evidence files for the exact digitally checked source hashes; do not infer physical readiness from a generated model or a passing CAD check.
 
 ## Check and regenerate the packet
 
@@ -85,6 +88,12 @@ python -m pytest tests -q
 python tools/build_bus_tag_reader_packet.py
 ```
 
-The checker uses only the Python standard library and compares the packet with the shared socket symbol, footprint and standard outline. The builder requires ReportLab, Pandoc and DejaVu fonts; it creates the two SVGs, collected PDF and standalone ZIP from the maintained sources. These are documentation commands, not schematic/PCB generators. New fabrication evidence must come from the implementation and validation sequence.
+The checker uses only the Python standard library and compares the packet with the shared socket symbol, footprint and standard outline. The builder requires ReportLab, Pandoc and DejaVu fonts; it creates the two SVGs, collected PDF and standalone ZIP from the maintained sources. These are documentation commands, not schematic/PCB generators. Actual CAD generation, checking and hardware packaging commands are in [the hardware file guide](board-design/README.md). Final qualification must still follow the implementation and validation sequence.
 
-Repository: [Spoolwarden Hardware, design/bus-tag-reader](https://github.com/thompsonfabco/Spoolwarden-Hardware/tree/design/bus-tag-reader). Change review: [draft PR #1](https://github.com/thompsonfabco/Spoolwarden-Hardware/pull/1). Source baseline for this rework: `533945ea6d0bef8a41a5d1eb9f7f1fd9c282ef36`. Primary manufacturer sources and the repository standard are linked in the electrical and mechanical sections. Repository code/design licensing remains GPL-3.0-only; this packet grants no additional rights to third-party source documents.
+## Execution and persistence rules
+
+All testing requiring user participation belongs **after the entire authorized implementation scope and all available AI verification**. These cases are `USER_FINAL / NOT_RUN / QUEUED_FOR_FINAL` until performed. Missing physical measurements do not create an early user-testing checkpoint; proceed on identified candidate dimensions and keep qualification/release claims open.
+
+The implementing orchestrator must maintain `C:\coding\ledgers\spoolwarden-bus-tag-reader-implementation-ledger.md`. Canonical plans live at `C:\CODING\.claude\scratch\plans\spoolwarden-bus-tag-reader-rev-b\`, beginning with `README.md`. No confirmed Windows mount was accessible during this work. The supplied [ledger](spoolwarden-bus-tag-reader-implementation-ledger.md) and packet are transferable, unsynchronized copies; no Windows save is claimed.
+
+Repository: [Spoolwarden Hardware, design/bus-tag-reader](https://github.com/thompsonfabco/Spoolwarden-Hardware/tree/design/bus-tag-reader). Change review: [draft PR #1](https://github.com/thompsonfabco/Spoolwarden-Hardware/pull/1). Documentation-only baseline corrected by this hardware package: `f28bec98fafff8ba80773a1d520be500c1985f18`. Historical Rev A baseline: `533945ea6d0bef8a41a5d1eb9f7f1fd9c282ef36`. Primary manufacturer sources and the repository standard are linked in the electrical and mechanical sections. Repository code/design licensing remains GPL-3.0-only; this packet grants no additional rights to third-party source documents.

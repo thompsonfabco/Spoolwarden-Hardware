@@ -1,0 +1,2 @@
+Found 0 violations
+Saved ERC Report to /workspace/scratch/96e6ac3a2804/Spoolwarden-Hardware/devices/bus-tag-reader/rev-b-packet/board-design/reports/schematic-erc.json

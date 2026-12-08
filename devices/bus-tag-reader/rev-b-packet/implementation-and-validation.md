@@ -1,148 +1,162 @@
 # Rev B implementation and release plan
 
-**This is work to perform, not a record of completed fabrication or testing.**
-The current deliverable is a coherent design packet. The existing routed
-KiCad project and its verification record describe Rev A. Their passing results
-do not qualify this socketed controller, power architecture or mechanical
-interlock.
+**The updated handoff includes actual Rev B hardware CAD. Physical qualification remains unperformed.**
 
-Use [electrical.json](electrical.json) as the circuit contract,
-[bom.csv](bom.csv) as its replacement carrier BOM,
-[power-and-interfaces.md](power-and-interfaces.md) for power/firmware behavior,
-and [mechanical.json](mechanical.json) with [mechanical.md](mechanical.md) for
-geometry, tolerance equations and unresolved measurements. This plan does not
-repeat those pin maps or primary-source tables.
+The separate `devices/bus-tag-reader/kicad-rev-b/` project contains the socketed
+C3 schematic, standard-size PCB, local libraries and generated component
+manifest. Editable guard/retainer geometry and STEP/STL outputs are in
+`rev-b-packet/board-design/mechanical/`. The complete hardware ZIP includes these
+sources and their reproduction dependencies. The smaller packet ZIP contains
+documentation; it is not the board-design bundle.
 
-The primary design is a **custom 89 × 52 mm, two-layer carrier with the standard
-six-hole pattern, a socketed C3 and all three ports facing the same long edge**.
-The mechanical packet records that this interpretation of “standard
-protoboard layout” is not yet user-confirmed. Resolve that interpretation before
-freezing fabrication geometry. Its literal-ElectroCookie appendix is a
-feasibility note, not a second released architecture or a second BOM.
+The existing `devices/bus-tag-reader/kicad/` project, its generators and its
+verification records remain identifiable as **Rev A historical material**.
+They have not been relabeled as Rev B evidence. The original USB reader in
+`devices/printer-station/` and the other device designs remain unchanged.
 
-## 1. Freeze the purchased parts and the mechanical inputs
+Use [electrical.json](electrical.json) as the 60-reference circuit contract,
+[bom.csv](bom.csv) as the Rev B carrier BOM,
+[power-and-interfaces.md](power-and-interfaces.md) for power and interface
+behavior, and [mechanical.json](mechanical.json) with
+[mechanical.md](mechanical.md) for geometry and qualification requirements.
+[The hardware file guide](board-design/README.md) identifies the native files,
+outputs and review evidence. This plan preserves the E1–E13, M1–M11 and G1–G8
+acceptance IDs; the presence of a requirement does not mean it has passed.
 
-Procure samples before assigning the module USB face, installed height or
-interlock contact margins. Record manufacturer, seller, orderable part, board
-revision, photographs and sample identifiers for the C3, both socket strips,
-bus headers and every supported cable family.
+## 1. Implementation state and execution order
 
-For the C3, confirm all 16 header positions, row pitch/separation, native USB
-orientation, reset/boot access, regulator marking and the header-5V-to-VBUS
-connection. Measure the actual socketed stack and its allowable lift/tilt.
-Determine regulator input/output limits and qualify its MCU-domain load; the
-reference SuperMini schematic is not a certificate for a different clone.
-Freeze male-pin and female-socket mating dimensions together. If the selected
-module arrives without male headers, add those parts to procurement explicitly.
-
-For the bus connectors, verify mating and latch operation with real Bambu
-cables and map the complete intended cable chain with no printer or USB host
-attached. Reconcile the footprint/body-width discrepancy and local-board-edge
-constraint identified in the mechanical packet. Do not populate R40–R43 on the
-basis of the provisional raw-contact numbers alone.
-
-Measure first electrical make and last electrical break separately for every
-relevant contact. Obtain the smallest rigid plug sections and largest complete
-plug envelopes, including supported right-angle and low-profile cables. Define
-the supported cable list; an untested cable shape must not silently inherit a
-fit claim. Freeze test forces, allowed insertion angles, manufacturing
-tolerances, wear-cycle requirement and measurement uncertainty before testing
-the gate.
-
-**Exit evidence:** identified samples; measured module/socket/connector data;
-verified cable map; an agreed layout interpretation; and a mechanical parameter
-record with explicit remaining unknowns. No prototype-to-printer connection is
-authorized by a successful document consistency check.
-
-## 2. Implement the actual Rev B schematic and its checks
-
-Keep the Rev A source revision identifiable in Git, then replace the bus-reader
-implementation on its own development branch. Do not alter
-`devices/printer-station/`, `devices/intake-panel/` or their enclosure designs.
-Their existing hardware/firmware references remain regression baselines.
-
-| Repository target | Concrete change |
+| Workstream | Current implementation and evidence boundary |
 |---|---|
-| `tools/generate_bus_tag_reader.py` | Replace the integrated-module/USB-switch circuit with the 60-reference contract. Adapt packet data into the generator's schema; do not blindly copy JSON with different coordinate/UUID requirements. Keep full physical pin maps and DNP fields. |
-| `tools/bus_tag_reader_drawing.py` | Draw readable module, source-isolation, presence-detector and separated I²C-domain circuits; retain explicit source/rail labels. |
-| `devices/bus-tag-reader/kicad/bus_tag_reader.kicad_sym` | Add a 16-contact socketed-C3 assembly symbol with carrier pad numbering; verify U6/U7 pin functions against their exact packages. |
-| `devices/bus-tag-reader/kicad/bus-tag-reader.kicad_sch` | Replace the old sheet hierarchy and bus-reader controller connections. |
-| `devices/bus-tag-reader/kicad/controller.kicad_sch` | Socketed U1, C22/C23 and the new GPIO allocation; remove the external reset/boot/strap group. |
-| `devices/bus-tag-reader/kicad/power.kicad_sch` and `logic-power.kicad_sch` | Preserve the retained front-end part selections; rename the buck rails and make the AP63203 output exclusively `3V3_PERIPH`. Hardware qualification remains pending. |
-| `devices/bus-tag-reader/kicad/user-interface.kicad_sch` | Put U7, its two rail bypasses, MCU pullups and peripheral-side DNP pullups between the correct domains; keep the distinct NFC/OLED harness ordering. |
-| New `devices/bus-tag-reader/kicad/source-isolation.kicad_sch` | U6 with CE tied to VOUT and ST grounded; C30/C31; Q2/R32/R33/R34 repurposed as bus-supply presence. Remove `usb-service.kicad_sch` from the active hierarchy. |
-| `devices/bus-tag-reader/kicad/components.json` | Regenerate from the implemented schematic source. Expected circuit count is 60; procurement-only module/socket rows are not extra circuit symbols. |
-| `devices/bus-tag-reader/check_design.py` | Replace Rev A's integrated-controller and USB-switch assertions with independent checks on the actual exported Rev B netlist. Update catalogue generation as well as checking. |
-| `devices/bus-tag-reader/catalogue.xml`, `bom.csv` and `power-bom.csv` | Reconcile active interfaces, all 60 references, six DNP positions, selected parts and independent power domains against the implemented circuit and packet. |
+| Rev B circuit | Six native KiCad sheets and project-local symbols implement the complete contract. Actual exported-netlist checks and schematic ERC have their own Rev B evidence. |
+| Rev B PCB | A distinct 89 × 52 mm native board, placement, routing sources, stackup targets and board checks exist. Final routing/DRC acceptance comes only from the current exported reports and their source hashes; this plan does not assert a final DRC pass. |
+| Guard and retainer | Editable parameterized CAD, nominal assembly views, STEP/STL exports and digital geometry checks exist. Candidate component envelopes and reference gauges do not establish physical cable/contact behavior. |
+| Dedicated firmware | Separately identified software work; not supplied or completed by this hardware-file correction. |
+| Physical qualification | Every E1–E13 and M1–M11 case remains `USER_FINAL / NOT_RUN / QUEUED_FOR_FINAL`. No purchased-part measurement, bench test, thermal rating or contact-exclusion result is inferred from CAD. |
 
-The old checker currently expects the integrated module, `3V3`, `5V_LOCAL`, J7
-and U5. Its success cannot be reused by changing only an expected count.
-Check the exported netlist against the packet and against independent invariants:
-six one-to-one through contacts, local fuse outside the trunk, four initially
-open qualification taps, no receiver TX path, U6 reverse-current connection,
-two separate regulator outputs, correct U7 domains/EN, and GPIO7 detector
-connectivity. Null pins must remain individually unconnected.
+Complete the authorized hardware implementation, correct available digital
+issues, regenerate the evidence and verify the complete archive **before any
+user-required test round**. Continue design work with explicitly labeled
+candidate dimensions. Unmeasured socket heights, connector faces or cable
+strokes are release conditions; they are not reasons to pause CAD and request
+an early measurement session.
 
-Make fault injections demonstrate that these checks reject concrete failures:
-a swapped downstream contact; a fuse in the through path or bypassed local
-fuse; a populated qualification tap; an MCU-controlled DE; a new terminator or
-bias network; U6 CE grounded; joined 3.3 V outputs; U7 EN assigned to the MCU
-rail; receiver power moved to the peripheral domain; or a direct 5 V connection
-to GPIO7. Assert the intended receiver-output series path and unused carrier
-GPIO21. Run these mutations in temporary/in-memory copies.
+The selected layout is a **custom 89 × 52 mm carrier with the standard six-hole
+pattern, a socketed C3 and all three ports facing the same long edge**. This
+interpretation of “standard protoboard layout” remains an explicit assumption,
+not a recorded user confirmation of a literal stock-ElectroCookie build. The
+conditional literal-protoboard appendix remains a feasibility note. Continue
+on the selected carrier architecture; reconcile any requested interpretation
+change before a manufacturing release.
 
-**Exit evidence:** readable Rev B schematic, regenerated component manifest,
-matching full BOM, passing ERC and exported-netlist checks with the stated
-mutations rejected. Record actual tool versions and output; do not carry the
-old result text forward.
+The implementing orchestrator maintains the canonical ledger at
+`C:\coding\ledgers\spoolwarden-bus-tag-reader-implementation-ledger.md` and plans
+under `C:\CODING\.claude\scratch\plans\spoolwarden-bus-tag-reader-rev-b\`, beginning
+with `README.md`. No confirmed Windows mount was accessible during this work.
+The supplied [ledger](spoolwarden-bus-tag-reader-implementation-ledger.md) and
+packet are **transferable, unsynchronized copies**; no canonical Windows save is
+claimed. On resumption, reconcile any accessible canonical ledger with the
+checkout, using [the orchestrator handoff](orchestrator-handoff.md).
 
-## 3. Co-design the PCB, socket retention and interlock
+## 2. Native Rev B schematic and independent circuit checks
 
-Resolve the unknown Y/Z positions and installed heights in the mechanical packet
-before routing the front-edge region. Its J1/USB/J2 lateral coordinates and
-16 mm slider travel are starting values, not measured acceptance results.
-Generate a real three-dimensional assembly with the actual socket stack, bus
-headers, cable mating/withdrawal sweeps, all mounting screws, antennas, latches
-and enclosure walls.
+The new implementation is additive. Its source and output paths are:
 
-Use positive module retention and a captive BUS/SERVICE mask with fixed tunnels,
-two guides and hard end stops. Each individual bus plug must trap BUS before
-its first electrical contact and until its last contact opens. USB must do the
-same for SERVICE. Detent friction, flexible wires and an assumed bulky cable
-boot are not the exclusion mechanism. The bare PCB is not a compliant assembled
-device without its guard and module retainer.
-
-| Repository target | Concrete change |
+| Repository target | Implemented role |
 |---|---|
-| `tools/generate_bus_tag_reader_pcb.py` | Replace old placement, outline, hole layout and stackup with the new 89 × 52 mm design. The current generator still describes a 100 × 70 mm board and defaults to the old routing session. |
-| `devices/bus-tag-reader/kicad/bus-tag-reader.kicad_pcb` and `.kicad_pro` | New two-layer, 2 oz outer-copper target; exact six mounting holes and 3.5/2.5 mm M3/M2 copper exclusions; qualified socket/port geometry; separate rail zones; new constraints and routing. Finished thickness target is 1.6 mm; freeze tolerance and verify actual thickness/fit before release. |
-| `kicad/spoolwarden.pretty/ESP32-C3_SuperMini_Socket.kicad_mod` | Treat as the existing shared pad-map reference. If measured body/USB or mating details require a corrected footprint, create a device-local qualified variant under `devices/bus-tag-reader/kicad/bus-tag-reader.pretty/` and update the bus device only. |
-| `tools/bus_tag_reader_power_routes.py` | Rework regulator loops and current paths for new placement and two layers; old segment/via coordinates and old internal planes cannot be inherited. |
-| `devices/bus-tag-reader/check_pcb.py` | Derive and enforce the new through-path and local-power geometry; cover pads, neckdowns, vias, zones and actual layer stack. Add mutations that narrow a required path or introduce an unqualified layer transition. |
-| `devices/bus-tag-reader/kicad/bus-tag-reader.dsn` and `routing/bus-tag-reader.ses` | Generate a new routing problem/session after placement. Do not load the old session into the new outline or component set. |
-| New `enclosures/bus-tag-reader/` | Add editable guard/retainer CAD and released STEP/3MF outputs only when measured geometry is frozen. Include the fixed escutcheon, mask, module retainer and mounting/retention hardware in the assembly BOM. |
-| `tools/export_bus_tag_reader.py` | Remove the old hardcoded 104 × 79 mm review viewport/antenna-overhang assumption; export bounds appropriate to the new board and assembly. |
+| `tools/generate_bus_tag_reader_revb.py` | Reads the maintained electrical contract and writes the six sheets, symbols and 60-reference manifest with stable component/pin UUIDs. Preserves unrelated project settings. |
+| `tools/bus_tag_reader_revb_drawing.py` | Draws the readable bus, power, socket/source-isolation, presence, user-interface and separated I²C-domain circuits. |
+| `devices/bus-tag-reader/kicad-rev-b/bus-tag-reader-rev-b.kicad_sch` | Root sheet: six direct through contacts and the receive-only tap. |
+| `devices/bus-tag-reader/kicad-rev-b/power.kicad_sch` and `logic-power.kicad_sch` | Protected local 24-to-5-V branch and independent `3V3_PERIPH` regulator. |
+| `devices/bus-tag-reader/kicad-rev-b/controller.kicad_sch` | Socketed 16-contact C3 assembly, U6 source isolation and the GPIO7 bus-presence detector. Native USB belongs to the module; no carrier J7/U5 circuit remains. |
+| `devices/bus-tag-reader/kicad-rev-b/user-interface.kicad_sch` and `i2c-isolation.kicad_sch` | Preserved peripheral harnesses and TCA9517 separation of MCU/peripheral I²C rails. |
+| `devices/bus-tag-reader/kicad-rev-b/bus_tag_reader_revb.kicad_sym`, library tables and `components.json` | Local symbol resolution and documented generator/PCB schema. Procurement-only module/socket rows are not additional circuit symbols. |
+| `tools/check_bus_tag_reader_revb.py` | Checks the actual KiCad-exported XML netlist, every physical pin, value, footprint, MPN, no-connect and DNP state against the contract, plus separately stated architecture conditions. |
+| `devices/bus-tag-reader/rev-b-packet/bom.csv` | Canonical Rev B BOM: 60 circuit references, 54 initially fitted and six DNP. U1 expands into one module and two socket strips for procurement. |
 
-Route all six through contacts independently of local device power or firmware.
-The provisional 5 A through-current target applies to the complete qualified
-power/return path and connector chain. It is separate from the local 0.3 A
-input allocation. Establish permitted voltage drop and thermal rise from the
-printer/cable budget and selected materials before layout acceptance; an old
-track width or a zero-error DRC report is not a 5 A rating.
+The independent checks cover six one-to-one through contacts, the local fuse
+outside the trunk, four initially open qualification taps, the hard-disabled
+transmitter, U6 CE tied to VOUT and ST grounded, two separate regulator outputs,
+U7 rail/EN assignments, receiver power from the MCU domain, GPIO7 presence
+connectivity, the receiver-output series path and unused carrier GPIO21. Every
+source no-connect remains individually unconnected.
 
-Give the RS-485 tap short branches without termination or bias. Place the two
-converter loops and bypass networks according to their component guidance;
-keep switching currents away from NFC, the antenna and the bus input pair.
-Verify antenna clearance with the actual retained module and final guard.
+The checker’s five in-memory mutation probes reject an enabled transmitter,
+grounded U6 CE, joined regulator outputs, a swapped downstream contact and a
+populated qualification link. These are the implemented fault probes; no
+additional unexecuted probe is claimed as evidence. Full component/pin/net
+comparison also guards against changes to the local protection chain, extra
+bus termination/bias or other circuit membership.
 
-**Exit evidence:** new schematic/PCB parity and DRC results, current-path review,
-reviewed 3D assembly and a dimensioned gate prototype. Record the two transverse
-deadbands separately and the blocked-port axial margins; all measured gate
-results are still required before a compliant assembly is claimed.
+The schematic ERC gate is zero **unexcluded** errors and warnings. One precise
+exception records U6 pin 5’s manufacturer-required unused ST-to-GND connection
+against the artificial GND power flag. It retains ST’s open-drain equivalent
+electrical type, names both pin UUIDs and sheet paths, and cites the TI LM66100
+pin-function table. The independent checker separately requires U6.5 = GND.
+No global pin-conflict suppression is used. Inspect
+`board-design/reports/schematic-erc-all.json` for the documented exception.
 
-## 4. Implement a distinct firmware target
+**Digital acceptance evidence:** a readable six-sheet schematic, matching full
+BOM/manifest, actual XML netlist, ERC reports, independent checker output and
+rejected mutation probes. Current source hashes and tool versions belong in
+the exported evidence; old Rev A result text is not reused.
 
-Firmware belongs in the separate `Spoolwarden` software repository. The existing
+## 3. PCB, retention, interlock and complete hardware package
+
+The candidate front-edge axes and socket placement allow the PCB and guard to
+be designed together now. Measured Y/Z positions, installed heights, cable
+contact strokes, wear and force margins replace candidate values during the
+final qualification phase. A generated nominal assembly is useful review
+geometry; it is not a certificate for a purchased module or cable.
+
+| Repository target | Implemented role and acceptance work |
+|---|---|
+| `tools/generate_bus_tag_reader_revb_pcb.py` | Builds the new standard-size board from the actual exported schematic, new placement and the Rev B routing session. Uses local `board-rules.json`, not the Rev A project. |
+| `tools/bus_tag_reader_revb_power_routes.py` | Adds the converter loops and branch copper after checking pad nets and placement; preserves separate regulator outputs and output-capacitor feedback sense paths. |
+| `devices/bus-tag-reader/kicad-rev-b/bus-tag-reader-rev-b.kicad_pcb` and `.kicad_pro` | Native Rev B board/project with 89 × 52 mm outline, six standard holes, mounting exclusions, antenna exclusion, two copper layers, 1.6 mm thickness target and 2 oz outer-copper target. |
+| `devices/bus-tag-reader/kicad-rev-b/placement-assumptions.json` | Separates candidate socket/port placement from measured heights, USB faces, cable fit and through-current qualification. |
+| `devices/bus-tag-reader/kicad-rev-b/` local footprint libraries | Include retained custom footprints, socket geometry and the device-local connector presentation. Copper pads, courtyards, fabrication outlines and antenna rules remain distinct from edge-clipped silkscreen. |
+| `devices/bus-tag-reader/kicad-rev-b/bus-tag-reader-rev-b.dsn` and `routing/bus-tag-reader-rev-b.ses` | New routing problem/session for this component set and outline; the old Rev A session is not used. |
+| `tools/check_bus_tag_reader_revb_pcb.py` | Checks actual PCB references, pad nets, DNP flags, outline, holes, two-layer stack targets, mounting/antenna exclusions and the required wide pass-through paths. Its in-memory neckdown probes test the path guard. |
+| `devices/bus-tag-reader/rev-b-packet/board-design/mechanical/build_guard.py` and `parameters.json` | Editable CadQuery guard, captive slider, front/rear frame and C3 retainer, using explicitly provisional component-stack and manufacturing values. |
+| `devices/bus-tag-reader/rev-b-packet/board-design/mechanical/` | STEP/STL parts and assembly, nominal BUS/SERVICE views and `cad-checks.json`; physical interlock validation remains false. |
+| `tools/export_bus_tag_reader_revb.py` | Runs the Rev B circuit/board/ERC/DRC/parity gates, then exports current schematic/board reviews, STEP, Gerbers, drills and fitted-reference placement/BOM data. Paste layers use an explicit DNP-excluded variant; native copper remains unchanged. |
+| `tools/build_bus_tag_reader_hardware_bundle.py` | Packages native CAD, local libraries, mechanical source, exports, BOM and reproduction dependencies. Requires successful current digital status and matching source hashes before building the hardware ZIP. |
+
+All six pass-through contacts remain independent of local device power and
+firmware. The complete mapped power/return pair has a provisional 5 A design
+target, separate from the local 0.3 A input allocation. Trace width, copper
+weight and a zero-error DRC result do not establish that current rating. The
+final test phase records allowed voltage drop and temperature rise from the
+selected components, assembly and printer/cable budget.
+
+Review the final routed copper, not only pad assignments: keep the RS-485 tap
+short without termination or bias; preserve converter input and bootstrap
+loops, thermal-pad/ground stitches and output-capacitor returns; prevent
+load-current branches from attaching to a narrow feedback-sense route. Keep
+switching copper away from NFC, the module antenna and the bus input pair.
+Both copper layers retain the standard mounting restrictions and the selected
+socket’s antenna rule area.
+
+The captive BUS/SERVICE mask, fixed tunnels, guides, stops and positive module
+retention are part of the assembled device. Each individual bus plug must trap
+BUS before first electrical contact and until last break; USB must similarly
+trap SERVICE. Detents, flexible wires and a presumed bulky boot do not provide
+that exclusion. The bare PCB alone is not the complete interlocked assembly. The modeled q = 8 mm neutral position permits deliberate retainer/front-cover release; final M7/M9/M10 qualification must confirm that no electrically connected cable permits entry into that release interval.
+
+Nominal solid validity, STEP reimport, mesh integrity, sampled collisions and
+reference-gauge intervals are digital CAD evidence only. The actual cable
+sweeps, retention forces, per-port transverse deadbands and blocked-port axial
+margins remain final physical acceptance work.
+
+**Digital acceptance evidence:** current schematic/PCB parity and DRC reports,
+board-contract/path checks, routed-copper review, nominal mechanical checks,
+rendered drawings and an independently extracted/opened archive. Fabrication
+exports are labeled **unreleased fabrication candidates** until the applicable
+release gates below close.
+
+## 4. Separate dedicated firmware dependency
+
+A dedicated device firmware target is a separate dependency, **not implemented by this hardware-file correction**. Firmware belongs in the separate `Spoolwarden` software repository. The existing
 reader is a useful source, not an already implemented bus-reader target. The
 inspected files are `reader/platformio.ini`, `reader/src/main.cpp`,
 `reader/src/reader_config.h` and `reader/src/reader_state.h`.
@@ -178,17 +192,68 @@ when bus power is removed; USB service must not suggest it can recover that
 data. Nonvolatile capture, if later implemented, needs its own persistence,
 capacity and interruption tests before appearing in user-facing instructions.
 
-**Exit evidence:** a reproducible dedicated firmware build, original-reader
+**Dependency completion evidence:** a reproducible dedicated firmware build, original-reader
 regression result, GPIO ownership review, repeatable UART fixture captures,
 service-mode behavior and measured capture/export limits.
 
-## 5. Prototype qualification matrix
+The hardware-file implementation and its AI checks continue independently of
+this software dependency. Do not ask the owner to run a firmware-dependent
+physical case until a reproducible dedicated target, fixture procedure and
+necessary data/export path exist. E4’s service behavior, E6’s mode handling,
+E7–E10 and any representative application-load portions of E3/E11 remain
+queued behind that dependency. Hardware-only portions of those cases are not
+a reason to request a premature partial user-testing round.
 
-Start with an isolated current-limited supply and an unpowered continuity jig.
-Perform powered fault measurements on the bench, not on a user's printer or
-USB host. Complete the contact-exclusion tests before permitting any test that
-attaches those external systems. Record sample IDs, PCB/BOM/firmware revisions,
-instrument details, limits, traces and pass/fail for every row below.
+## 5. Final-phase parts and measurement preparation
+
+**Execution classification: `USER_FINAL / NOT_RUN / QUEUED_FOR_FINAL`.**
+This section is performed only after the entire authorized hardware
+implementation and available AI verification. It records how candidate CAD
+parameters become qualified release dimensions; it is not a prerequisite for
+creating or completing the supplied CAD.
+
+At that final phase, identify the purchased C3, socket strips, bus headers and
+every supported cable family. Record manufacturer, seller, orderable part,
+board revision, photographs and sample identifiers. For the C3, confirm all 16
+header positions, row pitch/separation, native USB orientation, reset/boot
+access, regulator identity and the header-5V-to-VBUS connection. Measure the
+socketed stack, mating pin lengths and allowable lift/tilt. Qualify the module
+regulator’s input/output limits and MCU-domain load; the reference schematic
+is not a certificate for another clone. If male headers are not supplied with
+the selected module, account for them explicitly in procurement.
+
+With no printer or USB host attached, qualify connector mating, latches and
+the complete intended cable map. Reconcile the connector footprint/body-width
+and board-edge assumptions recorded in the mechanical packet. Keep R40–R43
+unpopulated until that map and the applicable electrical conditions are
+qualified; provisional raw-contact numbering is not population evidence.
+
+Measure first electrical make and last electrical break separately for the
+relevant contacts. Record the smallest rigid plug sections and largest full
+plug envelopes, including supported right-angle and low-profile cables. Define
+the supported cable list, insertion angles, test forces, manufacturing
+allowances, wear-cycle requirements and measurement uncertainty before the
+contact-exclusion tests. Unmeasured cable shapes do not inherit a fit claim.
+
+**Final-phase preparation evidence:** identified samples, verified cable map,
+measured module/socket/connector data, frozen test limits and a parameter record
+that distinguishes measurements from remaining unknowns. Manufacturing release
+uses the confirmed layout interpretation and qualified geometry. No printer
+connection is inferred from a documentation or CAD consistency check.
+
+## 6. Final user qualification matrix
+
+**Every E1–E13 and M1–M11 row below has owner/phase `USER_FINAL`, result
+`NOT_RUN`, and execution state `QUEUED_FOR_FINAL`.** These case definitions are
+retained for one consolidated final test checklist after implementation and AI
+verification. They are not instructions to begin testing now. Firmware-dependent
+cases remain queued until the separate dependency in section 4 is ready.
+
+The final checklist starts with unpowered inspection/continuity and an isolated
+current-limited supply. Powered fault measurements use bench fixtures, not a
+printer or USB host. Complete contact-exclusion qualification before tests that
+attach those external systems. Record sample IDs, PCB/BOM/firmware revisions,
+instruments, numeric limits, raw traces and pass/fail for every executed row.
 
 ### Electrical and functional tests
 
@@ -209,16 +274,18 @@ instrument details, limits, traces and pass/fail for every row below.
 | E13 | Bench-only branch overload/reverse polarity and shutdown tests within selected part limits | F1/D1/D2 and converter behavior match the specified protection envelope; no claim of fuse current limiting. Record the qualified F1 assembly profile and physical inspection. |
 
 E11/E12 require the input range, ambient, permitted rail bands, allowable voltage
-drop, temperature limits and measurement uncertainty to be written down before
-the test. Derive them from the frozen components, module, enclosure and printer
-budget. Missing numeric limits are an open release gate, not a passing result.
-Do not substitute absolute-maximum component limits for normal operating limits.
+drop, temperature limits and measurement uncertainty to be recorded before
+testing. Derive them from the frozen components, module, enclosure and printer
+budget. Missing numeric limits are an open release condition, not a passing
+result. Do not substitute absolute-maximum limits for normal operating limits.
 
 ### Mechanical and contact-exclusion tests
 
-Use an isolated continuity fixture to record contact make/break versus insertion
-depth and slider position. Test unpowered; repeat under the declared operating
-and abuse forces, worst-case tolerances, wear allowance and permitted angles.
+In the final phase, use an isolated continuity fixture to record electrical
+make/break against insertion depth and slider position. Test unpowered; repeat
+under declared operating/abuse forces, worst-case tolerances, wear allowances
+and permitted angles. The common `USER_FINAL / NOT_RUN / QUEUED_FOR_FINAL`
+classification above applies to every row.
 
 | ID | Configuration | Acceptance |
 |---|---|---|
@@ -239,11 +306,18 @@ The measurable contact invariant is
 For each bus port separately, report positive remaining transverse deadband
 `D_i > 0` after worst-case allowances. For every blocked port report
 `d_first_contact_min - d_block_max >= 1.0 mm`, including measurement uncertainty.
-These are project acceptance requirements, not results already obtained or
-universal connector guarantees. Use swept-solid checks in addition to the
-simplified equations.
+These are acceptance requirements, not achieved results or universal connector
+guarantees. Use swept-solid checks in addition to the simplified equations.
 
-## 6. Release gates and evidence ownership
+## 7. Release gates and evidence ownership
+
+The gate IDs and conditions remain unchanged. A completed hardware ZIP is an
+engineering handoff; it does not by itself close the physical or firmware
+release gates. G2 is supported by the actual circuit evidence. G3/G8 have
+digital portions supported only by current reports/archive checks and physical
+or firmware portions that remain open. All user-participation portions of
+G1 and G3–G8 are `USER_FINAL / NOT_RUN / QUEUED_FOR_FINAL`; G6 also retains the
+separate unimplemented firmware dependency.
 
 | Gate | Measurable condition for closing it |
 |---|---|
@@ -256,46 +330,66 @@ simplified equations.
 | G7 — qualification links | Initial factory BOM/stencil keeps R40–R43 DNP. Any later fitted-link assembly variant requires the signed-off physical cable map and a recorded variant/BOM change; default files must not silently populate them. R27/R28 population follows measured I²C needs. |
 | G8 — reproducible release | CAD, source generators, BOM, fabrication outputs, guard/retainer files, firmware identity and qualification record identify the same revision. Existing printer-station/intake-panel files remain unchanged and their checks still pass. |
 
-Store dated qualification records and raw traces in a new
-`devices/bus-tag-reader/qualification/rev-b/` evidence set, with a concise index
-in `devices/bus-tag-reader/verification.md`. Replace the old record only when the
-new evidence exists; keep historical Rev A results explicitly identifiable.
+Keep current digital evidence in
+`devices/bus-tag-reader/rev-b-packet/board-design/reports/`, identifying the
+checked source hashes and tool versions. `cad-status.json` is written only
+after the export pipeline’s mandatory CAD gates succeed; absence, stale hashes
+or a failed command must not be represented as a pass. The all-severities ERC
+report retains the exact U6 ST-ground exception for review.
 
-Update `devices/bus-tag-reader/guide.md`, `design-notes.md`, `power-design.md`,
-`diagnostics.md`, `usb-service.md` and `validation.md` from the implemented and
-qualified design. A service-mode page must describe MCU-only USB power rather
-than the former bus-only USB switch. Export fresh review drawings under
-`devices/bus-tag-reader/images/`; review actual rendered pages and board views.
+When final physical work is actually performed, add dated records and raw
+traces under `devices/bus-tag-reader/qualification/rev-b/`, with a concise
+Rev B index. Preserve historical Rev A evidence rather than replacing it with
+unperformed results. The Rev B packet and hardware file guide are the current
+instructions for this new implementation; older device-level circuit pages
+and original generators remain historical references until explicitly updated.
 
-Replace the retained Rev A CAD guards in `.github/workflows/check.yml` only
-after the replacement checks exercise the new circuit and PCB. Existing
-repository tests, owner-data checks, paper checks and other-device
-ERC/protoboard/parity checks remain applicable regressions. The additive
-`tools/check_bus_tag_reader_packet.py` check already reconciles the Rev B
-references, pin/net parity, counts, DNP intent, socket geometry and standard
-mounting constants. Its eight fault-mutation/baseline tests check that contract;
-they do not establish analog performance, CAD correctness or physical fit.
+### Reproduce the digital hardware package
 
-After the generators and checks are adapted, the following commands are useful
-parts of verification; running the current legacy versions only verifies Rev A:
+Run from the repository root or the equivalent root retained in the extracted
+hardware archive. KiCad 10 and its standard libraries are required. The board
+commands need Python with `pcbnew`; `/usr/bin/python3` is the executable in the
+current Linux environment. Mechanical generation uses a CadQuery 2.7 environment.
 
 ```sh
-python devices/bus-tag-reader/check_design.py --self-test
-/usr/bin/python3 devices/bus-tag-reader/check_pcb.py --self-test
-kicad-cli sch erc --exit-code-violations devices/bus-tag-reader/kicad/bus-tag-reader.kicad_sch
-kicad-cli pcb drc --schematic-parity --exit-code-violations devices/bus-tag-reader/kicad/bus-tag-reader.kicad_pcb
-python tools/paper_check.py --kit path/to/Spoolwarden
-python -m pytest tests -q
+python tools/generate_bus_tag_reader_revb.py
+/usr/bin/python3 tools/generate_bus_tag_reader_revb_pcb.py
+python tools/check_bus_tag_reader_revb.py --self-test
+/usr/bin/python3 tools/check_bus_tag_reader_revb_pcb.py --self-test
+python devices/bus-tag-reader/rev-b-packet/board-design/mechanical/build_guard.py
+python tools/export_bus_tag_reader_revb.py
+python tools/check_bus_tag_reader_packet.py
+python tools/build_bus_tag_reader_packet.py
+python tools/build_bus_tag_reader_hardware_bundle.py
 ```
 
-`tools/make_release.py` currently packages STEP/3MF files from `enclosures/`.
-It does not automatically create a PCB manufacturing release. Add an explicit
-revisioned fabrication bundle containing Gerbers, drills, assembly drawings,
-placement/BOM data, stackup/fabrication notes and qualification status when
-those outputs exist. Keep the implementation packet visibly distinct from
-that manufacturing bundle.
+Regenerate the schematic before the PCB: PCB generation applies its local
+footprint presentation and rules after the schematic libraries are prepared.
+Normal PCB regeneration imports the included Rev B session. `--unrouted`
+creates a new routing input deliberately and does not produce a completed
+routed handoff. Do not import the old Rev A session. After any electrical,
+mechanical or routing change, rerun the affected checks and rebuild exports;
+packaging rejects stale digitally checked source hashes.
 
-The present packet's JSON/CSV reconciliation is complete, but it establishes
-only internal document consistency. New Rev B KiCad implementation, firmware,
-mechanical fabrication and the electrical/contact-exclusion matrices above
-remain pending.
+The export script runs schematic ERC with unexcluded error/warning enforcement,
+PCB DRC with schematic parity, actual-netlist reconciliation and the PCB
+contract/path checker before producing fabrication candidates. Review the
+rendered schematic, top/bottom copper, assembly views and mechanical exports,
+then verify archive integrity, hashes and dependencies after extraction.
+A generated image or STEP file alone is not a complete review.
+
+In a full repository checkout, keep the existing regressions, including
+`python -m pytest tests -q`, owner-data/paper checks and other-device
+ERC/protoboard/parity checks. Retained Rev A guards in CI remain historical
+regressions; additive Rev B guards must invoke the new paths above. The packet
+checker verifies document/contract consistency and its baseline/mutation
+cases. It is distinct from the actual exported-netlist and PCB checks and does
+not establish analog performance or physical fit.
+
+The complete output is
+`devices/bus-tag-reader/bus-tag-reader-rev-b-hardware.zip`. It contains native
+CAD, maintained libraries and generators, BOM, mechanical source/exchange
+files, review evidence and unreleased fabrication candidates. The packet PDF
+and documentation-only ZIP remain companion outputs. Dedicated firmware,
+physical fabrication and the final E/M qualification results remain separately
+identified work; no completed user test or manufacturing release is claimed.

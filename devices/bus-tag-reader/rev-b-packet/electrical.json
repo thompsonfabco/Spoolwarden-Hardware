@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "device": "Spoolwarden Bus Tag Reader",
-  "revision": "Rev B proposed implementation packet",
-  "status": "PROPOSAL: complete carrier pin-net contract; not generated KiCad, not ERC/DRC verified, not fabrication release",
+  "revision": "Rev B engineering CAD contract",
+  "status": "Implemented in the separate kicad-rev-b project; actual CAD checks and source hashes recorded in board-design/reports/cad-status.json; physical qualification and fabrication release pending",
   "scope": "Independent device replacing the bus reader proposal; original USB reader is unchanged. Existing Rev A CAD is retained as historical material and is not the implementation of this packet.",
   "source_baseline": "devices/bus-tag-reader/kicad/components.json and devices/bus-tag-reader/bom.csv (67 Rev A circuit references)",
-  "coordinate_policy": "No schematic or PCB coordinates, UUIDs, routed copper, socket height or mechanical fit are asserted by this manifest.",
+  "coordinate_policy": "This electrical contract defines pin nets, not drawing or board coordinates. Native CAD, components.json and placement-assumptions.json supply actual drawing/placement data; measured socket height and physical fit remain unqualified.",
   "null_pin_semantics": "A null pin is explicitly left unconnected. Distinct null pins are not a shared NC net.",
   "counts": {
     "circuit_references": 60,
@@ -3190,5 +3190,7 @@
     "ap63203": "https://www.diodes.com/datasheet/download/AP63200-AP63201-AP63203-AP63205.pdf",
     "socket_pinmap": "devices/printer-station/protoboard/power-right.xml",
     "hardware_standard": "standard.md"
-  }
+  },
+  "hardware_project": "../kicad-rev-b/bus-tag-reader-rev-b.kicad_pro",
+  "hardware_bundle": "../bus-tag-reader-rev-b-hardware.zip"
 }

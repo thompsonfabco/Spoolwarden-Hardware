@@ -1,0 +1,3 @@
+Rev B board contract: PASS: all 60 pin maps and DNP flags; 89 x 52 outline; six holes and copper exclusions; two-layer 1.6 mm / 2 oz target; retained antenna keepout
+Through paths: locked, no-via, >=1.5 mm (RAW_BUS_3 on B.Cu; RAW_BUS_2 on B.Cu); 5 A thermal rating remains unqualified
+Self-test: PASS: required neckdowns rejected for both through paths; board unchanged

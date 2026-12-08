@@ -20,7 +20,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKET = Path("devices/bus-tag-reader/rev-b-packet")
-BOUNDARY = "packet consistency only; Rev B CAD/hardware qualification pending"
+BOUNDARY = "packet consistency only; actual Rev B CAD has separate checks; physical qualification pending"
 
 
 class PacketError(ValueError):
@@ -305,9 +305,9 @@ def check_documents(electrical, bom, mechanical, socket, outline, symbols):
             expect(hole.get("copper_keepout_radius"), radius, f"mounting hole {hole['id']} copper keepout radius")
     copper = board["mounting_copper_exclusion_policy"]
     expect(set(copper["layers"]), {"F.Cu", "B.Cu"}, "mounting copper exclusion layers")
-    for key in ("tracks_allowed", "vias_allowed", "zone_fills_allowed", "pads_allowed",
-                "rule_areas_implemented_in_rev_b_pcb"):
+    for key in ("tracks_allowed", "vias_allowed", "zone_fills_allowed", "pads_allowed"):
         flag(copper, key, False, "mounting_copper_exclusion_policy")
+    flag(copper, "rule_areas_implemented_in_rev_b_pcb", True, "mounting_copper_exclusion_policy")
 
     expect(mechanical["layout_selection"]["selected"], "custom_pcb_standard_outline", "primary carrier design")
     for key in ("selected", "released_alternate_build", "new_branch_connector_in_selected_bom"):
@@ -324,7 +324,7 @@ def check_documents(electrical, bom, mechanical, socket, outline, symbols):
                 "actual_bambu_cable_qualified", "passthrough_current_and_temperature_qualification_complete"):
         flag(bus, key, False, "bus_connectors")
 
-    # These structured flags distinguish a proposal from fabricated/qualified hardware.
+    # These flags distinguish engineering CAD from fabricated/qualified hardware.
     for key in ("manufacturing_cad_released", "interlock_physically_validated", "complete_enclosure_fit_validated"):
         flag(mechanical, key, False, "mechanical")
     flag(controller, "socketed", True, "controller")
@@ -340,7 +340,7 @@ def check_documents(electrical, bom, mechanical, socket, outline, symbols):
     flag(board, "finished_thickness_measured_mm", None, "board")
     target = board["fabrication_target"]
     for key in ("new_routing_required", "new_drc_required"):
-        flag(target, key, True, "fabrication_target")
+        flag(target, key, False, "fabrication_target")
     for key in ("current_path_and_thermal_qualification_complete", "inherits_old_board_validation"):
         flag(target, key, False, "fabrication_target")
     interlock = mechanical["interlock"]

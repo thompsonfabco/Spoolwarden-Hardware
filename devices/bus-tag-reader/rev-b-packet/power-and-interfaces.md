@@ -1,9 +1,12 @@
 # Rev B power and interface contract
 
-**Status: proposed implementation packet.** This document, `electrical.json` and
-`bom.csv` define the replacement bus-reader circuit. They are not generated KiCad
-files, do not constitute an ERC/DRC result, and do not release the old routed board
-for this design. The original USB reader remains a separate, unchanged device.
+**Status: electrical contract implemented in the separate Rev B engineering CAD project.**
+This document, `electrical.json` and `bom.csv` define the circuit. Actual native
+schematics, PCB and exported-netlist/CAD evidence are supplied in the hardware
+bundle; see [the hardware file guide](board-design/README.md). These documents
+alone are not an ERC/DRC result or a fabrication release. The original USB reader
+remains separate and unchanged. Physical qualification remains final acceptance
+work; no measured module or cable compatibility is asserted.
 The primary implementation is a custom 89 × 52 mm carrier with the standard
 mounting pattern and module sockets; literal stock-protoboard construction is
 not established by this electrical contract. The two bus connectors and the

@@ -2,7 +2,7 @@
   "schema": "spoolwarden.bus-tag-reader.mechanical-packet.v1",
   "device": "bus-tag-reader",
   "revision": "B",
-  "status": "engineering_packet_custom_carrier_measurement_required",
+  "status": "engineering_cad_custom_carrier_physical_qualification_required",
   "units": "mm",
   "manufacturing_cad_released": false,
   "interlock_physically_validated": false,
@@ -103,10 +103,11 @@
     "fabrication_target": {
       "copper_layers": 2,
       "outer_copper_oz": 2,
-      "new_routing_required": true,
-      "new_drc_required": true,
+      "new_routing_required": false,
+      "new_drc_required": false,
       "current_path_and_thermal_qualification_complete": false,
-      "inherits_old_board_validation": false
+      "inherits_old_board_validation": false,
+      "digital_implementation_status": "Actual Rev B routing and DRC/parity completed; source hashes and reports accompany the hardware files. Physical current/thermal and fit qualification remain pending."
     },
     "finished_thickness_target_mm": 1.6,
     "finished_thickness_tolerance_mm": null,
@@ -123,7 +124,7 @@
       "existing_boards_permit_pads": true,
       "pad_exclusion_is_explicit_rev_b_requirement": true,
       "shared_outline_footprint_contains_mounting_rule_areas": false,
-      "rule_areas_implemented_in_rev_b_pcb": false
+      "rule_areas_implemented_in_rev_b_pcb": true
     }
   },
   "controller": {
@@ -147,7 +148,7 @@
     "source_dimension_image": {
       "publisher": "NologoTech",
       "repository_commit": "bb8a46d2e65789ea287f21ef65e9d9b4587dacbe",
-      "repository_path": "Hardware/ESP32-C3尺寸图.png",
+      "repository_path": "Hardware/ESP32-C3\u5c3a\u5bf8\u56fe.png",
       "pcb_width": 18.0,
       "pcb_length": 22.5,
       "readme_pcb_length": 22.52,
@@ -541,5 +542,15 @@
     "nominal_neighbouring_aperture_web_y": 1.77,
     "nominal_j2_aperture_to_board_edge_y": 1.0,
     "additional_design_required": "riser procurement, local branch interface, strain relief and 3D clearance before a literal build exists"
+  },
+  "cad_implementation": {
+    "native_project": "../kicad-rev-b/bus-tag-reader-rev-b.kicad_pro",
+    "mechanical_source": "board-design/mechanical/build_guard.py",
+    "candidate_parameters": "board-design/mechanical/parameters.json",
+    "placement_assumptions": "../kicad-rev-b/placement-assumptions.json",
+    "digital_evidence": "board-design/reports/cad-status.json",
+    "measured_geometry_is_distinct_from_candidate_geometry": true,
+    "manufacturing_release": false,
+    "physical_tests": "USER_FINAL / NOT_RUN / QUEUED_FOR_FINAL"
   }
 }

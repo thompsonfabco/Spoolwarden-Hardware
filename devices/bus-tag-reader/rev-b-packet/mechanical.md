@@ -1,6 +1,6 @@
 # Bus Tag Reader Rev B — mechanical design packet
 
-**Status: engineering design packet for a custom 89 × 52 mm carrier.** This packet interprets “standard protoboard layout” as the standard board outline and six mounting-hole positions. That is an explicit design interpretation, not a user confirmation. The carrier uses custom copper and a socketed C3; the literal ElectroCookie alternative is a conditional appendix, not a second released build. Connector depth, installed heights and interlock details remain parameters until the specified parts and cable samples are measured. This packet is not manufacturing CAD and does not claim a validated USB interlock or a fit in an existing complete enclosure. Machine-readable inputs and unresolved parameters are in [mechanical.json](mechanical.json).
+**Status: engineering design packet for a custom 89 × 52 mm carrier.** This packet interprets “standard protoboard layout” as the standard board outline and six mounting-hole positions. That is an explicit design interpretation, not a user confirmation. The carrier uses custom copper and a socketed C3; the literal ElectroCookie alternative is a conditional appendix, not a second released build. Connector depth, installed heights and interlock details remain parameters until the specified parts and cable samples are measured. Editable engineering CAD is now included in the hardware bundle, using explicit candidate values where measurements are missing. It is not a manufacturing release and does not claim a validated USB interlock or a fit in an existing complete enclosure. Machine-readable inputs and unresolved parameters are in [mechanical.json](mechanical.json).
 
 The assembled device uses one **captive BUS/SERVICE slider**. In BUS position, both Bambu connector mouths are accessible and the installed Super Mini's USB mouth is covered. Either Bambu plug alone must prevent movement to SERVICE. In SERVICE position, USB is accessible and both Bambu mouths are covered; an inserted USB plug must prevent movement to BUS. A disconnected, unpowered device must enforce the same behavior. No software state or power detector participates in the interlock.
 
@@ -19,7 +19,7 @@ The hole positions come from [the hardware standard](https://github.com/thompson
 | H5, M2 | 5.375 | 43.750 | 2.2 | 2.5 |
 | H6, M2 | 83.625 | 43.750 | 2.2 | 2.5 |
 
-These radii are measured from the hole centres. New Rev B rule areas must exclude **pads, tracks, vias and copper fills on both copper layers**. The existing boards' mounting rule areas exclude tracks, vias and fills but permit pads; prohibiting pads is an explicit Rev B requirement. The [ElectroCookie footprint](https://github.com/thompsonfabco/Spoolwarden-Hardware/blob/design/bus-tag-reader/kicad/spoolwarden.pretty/ElectroCookie_Full.kicad_mod) supplies the outline and six NPTH holes, but contains no mounting copper rule areas. Importing that footprint alone does not implement these exclusions. The new rule areas still need to be created and checked in Rev B PCB CAD.
+These radii are measured from the hole centres. New Rev B rule areas must exclude **pads, tracks, vias and copper fills on both copper layers**. The existing boards' mounting rule areas exclude tracks, vias and fills but permit pads; prohibiting pads is an explicit Rev B requirement. The [ElectroCookie footprint](https://github.com/thompsonfabco/Spoolwarden-Hardware/blob/design/bus-tag-reader/kicad/spoolwarden.pretty/ElectroCookie_Full.kicad_mod) supplies the outline and six NPTH holes, but contains no mounting copper rule areas. Importing that footprint alone does not implement these exclusions. The actual Rev B PCB implements these exclusions; its board checker and DRC are recorded with the hardware files. The NPTH drill centre is an intentional void in the annular no-pad rule area; enforced drill-to-copper clearance covers that void. No copper is permitted within the standard exclusion radius.
 
 The M3 holes carry the existing mounting function; the M2 holes remain available. Copper exclusions do not replace three-dimensional screw-head, fixture, tool or cable clearance checks. The smaller component-body and wire-centre reserves used by the literal-protoboard renderer are listed separately in the appendix and must not be used as the custom carrier's copper limits. Fit inaccessible fasteners before installing the socketed module.
 
@@ -33,7 +33,7 @@ NologoTech's primary dimension image shows an 18.00 × 22.50 mm PCB and 15.24 mm
 
 ## Selected packet layout: custom PCB in the standard outline
 
-The custom **89 × 52 mm** carrier places both 3.00 mm-pitch Micro-Fit headers directly on its own PCB. Rotate the C3 so all three ports face the same long edge; custom copper does not contain the ElectroCookie's preconnected strips. The starting fabrication target is **two copper layers, 2 oz outer copper, 1.6 mm nominal finished thickness**, subject to new routing, current-path, thermal and DRC validation. This is a new layout target, not a transformation or validation of the old routed board. Separate connector risers are unnecessary for this interpretation. All six contacts pass through on dedicated PCB current/signal paths; no protoboard power rail carries the passthrough.
+The custom **89 × 52 mm** carrier places both 3.00 mm-pitch Micro-Fit headers directly on its own PCB. Rotate the C3 so all three ports face the same long edge; custom copper does not contain the ElectroCookie's preconnected strips. The starting fabrication target is **two copper layers, 2 oz outer copper, 1.6 mm nominal finished thickness**, implemented in the separate Rev B CAD and checked against its own routing/DRC evidence. Current-path and thermal qualification remain open; no validation is inherited from the older board. Separate connector risers are unnecessary for this interpretation. All six contacts pass through on dedicated PCB current/signal paths; no protoboard power rail carries the passthrough.
 
 | Candidate port | Mating direction | Axis X, mm | Nominal body X range, mm | Nominal gap to C3 body, mm |
 |---|---|---:|---:|---:|
@@ -41,17 +41,17 @@ The custom **89 × 52 mm** carrier places both 3.00 mm-pitch Micro-Fit headers d
 | Native USB | Toward −Y | 44.50 | C3 body: 35.50–53.50 | — |
 | J2 | Toward −Y | 69.00 | 62.675–75.325 | 9.175 |
 
-The C3 socket footprint's X origin would be 36.88 mm at 0° rotation. Its Y origin remains unset until the actual native USB mating-face offset is measured. Start both Micro-Fit front faces at the Y = 0 board edge and align the C3's measured USB face with the same blocking plane. The stock footprint's front-to-retention-peg distance is 4.60 mm, within Molex's 10.16 mm local-edge limit when the front is at the board edge. Confirm this against the actual ordered header and current manufacturer drawing. [M1][M3]
+The C3 socket footprint's candidate X origin is 36.88 mm at 0° rotation. Its engineering-CAD Y origin is provisionally 2.37 mm, placing the shared nominal module body front at Y = 0; this is a candidate placement, not a measured USB-face coordinate. The actual native USB mating-face offset remains unmeasured. Start both Micro-Fit front faces at the Y = 0 board edge and align the C3's measured USB face with the same blocking plane. The stock footprint's front-to-retention-peg distance is 4.60 mm, within Molex's 10.16 mm local-edge limit when the front is at the board edge. Confirm this against the actual ordered header and current manufacturer drawing. [M1][M3]
 
 These nominal lateral positions leave room around the standard mounting holes, but socket heights, screw heads, full plug sweeps, antenna exclusion, controller wiring and the guard still require three-dimensional checks. The proposed 14/16/14 mm port apertures would have 9.50 mm lateral webs here. The board outline and hole pattern can match the standard while its electrical layout remains custom; this is not a hole-for-hole literal protoboard drawing. Current paths and thermal qualification belong to the custom carrier design, not to a protoboard rail assumption.
 
 ## Captive BUS/SERVICE slider
 
-The selected custom carrier places the port row along X; the slider moves in Z and meets the rigid mating region of every plug. The conditional literal-build appendix would rotate the port row into Y. No completed three-dimensional interlock CAD or passing physical test exists yet.
+The selected custom carrier places the port row along X; the slider moves in Z and meets the rigid mating region of every plug. The conditional literal-build appendix would rotate the port row into Y. Parameterized three-dimensional candidate CAD, STEP/STL parts and nominal geometry checks are included in [the mechanical hardware files](board-design/mechanical/README.md). No passing physical test is claimed.
 
 Do not infer physical exclusion from side-by-side cable boots. Molex specifies a 12.65 mm nominal six-contact header width but only a 9.85 mm bare mating housing width (+0.35/−0.25 mm). An inserted plug is therefore not inherently wider than an empty header, and these drawings do not define the OEM Bambu overmold. [M1][M2]
 
-The mechanism consists of a fixed escutcheon and one translating mask. The escutcheon has three port tunnels aligned with the selected mating axes. It prevents angled access around the mask and hides windows that are not aligned with a port. The mask travels in Z, remains captive between two guides, and has positive end stops. Two detents identify BUS and SERVICE, but **the inserted connector's rigid body, not detent friction, prevents the opposite state**.
+The mechanism consists of a fixed escutcheon and one translating mask. The escutcheon has three port tunnels aligned with the selected mating axes. It prevents angled access around the mask and hides windows that are not aligned with a port. The mask travels in Z, remains captive between two guides, and has positive end stops. The two hard end stops define BUS and SERVICE. A tuned compliant detent is not included in this candidate model; **the inserted connector's rigid body provides exclusion**, without relying on detent friction.
 
 In BUS, the mask's J1 and J2 windows align with their tunnels and its solid USB land covers the USB mouth. In SERVICE, its USB window aligns with the USB tunnel and solid lands cover both bus mouths. Each bus plug independently traps the BUS position, including partial insertion before the first power contact closes. USB similarly traps SERVICE. The fixture must prevent removal of the slider or module while a cable remains connected; normal operation must not require a loose cap.
 
@@ -63,7 +63,10 @@ In BUS, the mask's J1 and J2 windows align with their tunnels and its solid USB 
 | USB aperture width, along the port row | 16.0 mm | Fit allowance for the qualified cable set |
 | USB aperture height, along Z | 10.0 mm | Fit allowance, not a universal USB cable envelope |
 | Residual axial margin before first contact | At least 1.0 mm | Project acceptance target after tolerances and deflection; not a connector-standard guarantee |
-| Mask thickness, guide clearance, end-stop dimensions | Unset | Must follow material/process, stiffness, wear and force measurements |
+| Mask thickness | 2.4 mm | Construction candidate only; material/process, stiffness, wear and force are unqualified |
+| Guides and hard stops | Modeled in editable CAD | Candidate clearances are recorded in the mechanical parameters; manufactured fit and retention remain unmeasured |
+
+The current fixed guard is **92 × 63 mm**, extending 1.5 mm beyond each PCB side; the thumb reaches 15 mm in front of the board edge. It attaches to the two front M2 holes. This is a fixture envelope, not a claim that the assembly fits an existing enclosure. Its neutral assembly position, q = 8 mm, allows deliberate retainer/front-cover release while both connector families are blocked in the nominal model. Final qualification must confirm that no electrically connected cable permits entry into that release interval.
 
 The selected long-edge arrangement has 9.50 mm nominal material webs between the 14/16/14 mm apertures. This is a two-dimensional comparison, not a strength result or a complete case fit. The conditional literal-build arrangement is tighter and is evaluated separately in the appendix. Mask thickness, material, unsupported span, guide engagement, enclosure height and cable bend room must be solved together.
 
@@ -95,7 +98,7 @@ Define `C_usb`, `C_J1` and `C_J2` as the measured contact states. For every slid
 
 On withdrawal, each rigid plug must continue to obstruct the opposing mode until **all of its contacts have opened** and the residual margin has been established. Check insertion and withdrawal separately because their first/last contact depths can differ. A flexible wire or an unspecified cable boot must never be the only obstruction. If the chosen blocking plane falls behind a plug's rigid section before its contacts open, revise the plane and connector positions; increasing detent force does not resolve the failure.
 
-## Measurements required before CAD release
+## Final measurements required before manufacturing release
 
 | Input to freeze | Minimum recorded evidence | Effect on design |
 |---|---|---|
@@ -115,7 +118,7 @@ The current NologoTech documentation explicitly requires external 5 V and USB po
 
 ## Acceptance sequence
 
-All tests below are **pending physical execution**. Use an unpowered continuity fixture with sacrificial or appropriately rated test connectors, rather than the printer or a host computer as the contact detector. Observe the connector manufacturer's mating-cycle limits and handling requirements. [M2][M3]
+All tests below are **USER_FINAL / NOT_RUN / QUEUED_FOR_FINAL**. Perform them after the complete authorized implementation and available AI verification, using the final hardware-file checklist. Candidate CAD can be developed before these measurements; do not turn them into early requests for owner testing. Use an unpowered continuity fixture with sacrificial or appropriately rated test connectors, rather than the printer or a host computer as the contact detector. Observe the connector manufacturer's mating-cycle limits and handling requirements. [M2][M3]
 
 | Case | Required observation |
 |---|---|

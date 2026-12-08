@@ -1,0 +1,162 @@
+{
+  "schema": "spoolwarden.bus-tag-reader.revb.guard.v1",
+  "status": "EDITABLE_ENGINEERING_CAD_UNQUALIFIED",
+  "units": "mm",
+  "coordinate_system": "PCB top is Z=0; PCB front is Y=0; mating is toward -Y",
+  "geometry_source": "mechanical.json standard dimensions plus explicitly provisional component-stack and manufacturing parameters",
+  "board": {
+    "width": 89.0,
+    "depth": 52.0,
+    "thickness": 1.6
+  },
+  "holes": [
+    {
+      "id": "H1",
+      "x": 7.75,
+      "y": 26.0,
+      "drill": 3.2
+    },
+    {
+      "id": "H2",
+      "x": 81.25,
+      "y": 26.0,
+      "drill": 3.2
+    },
+    {
+      "id": "H3",
+      "x": 5.375,
+      "y": 8.25,
+      "drill": 2.2
+    },
+    {
+      "id": "H4",
+      "x": 83.625,
+      "y": 8.25,
+      "drill": 2.2
+    },
+    {
+      "id": "H5",
+      "x": 5.375,
+      "y": 43.75,
+      "drill": 2.2
+    },
+    {
+      "id": "H6",
+      "x": 83.625,
+      "y": 43.75,
+      "drill": 2.2
+    }
+  ],
+  "port_axes": {
+    "J1_x": 20.0,
+    "USB_x": 44.5,
+    "J2_x": 69.0,
+    "bus_z_candidate": 5.0,
+    "usb_z_candidate": 13.5,
+    "face_y_candidate": 0.0
+  },
+  "controller": {
+    "socket_origin_x": 36.88,
+    "socket_origin_y_candidate": 2.37,
+    "row_spacing": 15.24,
+    "pitch": 2.54,
+    "body_width": 18.0,
+    "body_length": 22.5,
+    "socket_height_candidate": 8.5,
+    "male_spacer_height_candidate": 2.5,
+    "pcb_thickness_candidate": 1.0,
+    "retainer_lift_gap_candidate": 0.2
+  },
+  "slider": {
+    "travel": 16.0,
+    "bus_q": 0.0,
+    "service_q": 16.0,
+    "assembly_q": 8.0,
+    "x_min": 5.5,
+    "x_max": 83.5,
+    "y_front": -6.7,
+    "y_back": -4.3,
+    "z_min": -20.0,
+    "z_max": 21.0,
+    "bus_window_width": 14.0,
+    "bus_window_height": 14.0,
+    "usb_window_width": 16.0,
+    "usb_window_height": 10.0
+  },
+  "frame": {
+    "y_front": -10.0,
+    "front_panel_back_y": -7.0,
+    "rear_panel_front_y": -4.0,
+    "y_back": -1.0,
+    "z_min": -23.0,
+    "z_max": 40.0,
+    "left_guide_inner_x": 5.1,
+    "right_guide_inner_x": 83.9,
+    "lower_stop_z": -20.0,
+    "upper_stop_z": 37.0,
+    "x_min": -1.5,
+    "x_max": 90.5,
+    "cover_fastener_x": [
+      2.55,
+      86.45
+    ],
+    "cover_fastener_z": [
+      -18.5,
+      35.5
+    ]
+  },
+  "retainer": {
+    "key_x": [
+      31.5,
+      57.5
+    ],
+    "key_z": 15.0,
+    "stem_width": 2.4,
+    "stem_height": 2.5,
+    "head_width": 6.0,
+    "head_height": 4.0,
+    "head_y_front": -7.8,
+    "head_y_back": -6.8,
+    "slot_width": 3.0,
+    "release_window_width": 6.8,
+    "release_window_height": 4.6,
+    "support_z_min": 9.5,
+    "support_z_max": 12.5,
+    "bridge_y_min": 10.5,
+    "bridge_y_max": 14.5,
+    "bridge_z_min": 16.25,
+    "bridge_z_max": 19.25
+  },
+  "thumb": {
+    "x": 7.8,
+    "bus_z": -10.0,
+    "stem_width": 3.2,
+    "stem_height": 3.0,
+    "head_width": 8.0,
+    "head_height": 6.0,
+    "front_y": -15.0,
+    "head_back_y": -12.6,
+    "slot_width": 4.0,
+    "release_window_width": 8.8,
+    "release_window_height": 6.8
+  },
+  "dummy_sections": {
+    "bus_width": 9.85,
+    "bus_height_candidate": 7.0,
+    "usb_width_candidate": 8.4,
+    "usb_height_candidate": 2.6,
+    "meaning": "rectangular cross-section gauges at the mask; not cable/connector models and not first-contact evidence"
+  },
+  "qualifications": {
+    "module_vendor_and_revision_frozen": false,
+    "socket_stack_measured": false,
+    "bus_axis_z_measured": false,
+    "usb_mating_face_measured": false,
+    "actual_connector_sweep_validated": false,
+    "first_make_last_break_validated": false,
+    "material_force_wear_validated": false,
+    "whole_enclosure_fit_validated": false,
+    "physical_interlock_validated": false,
+    "manufacturing_released": false
+  }
+}

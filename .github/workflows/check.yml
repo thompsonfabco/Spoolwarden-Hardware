@@ -30,9 +30,13 @@ jobs:
 
       - run: python -m pytest tests -q
 
-      # Proposed Rev B data/BOM/standard geometry only. This is not a CAD,
-      # firmware or physical qualification of the socketed bus reader.
+      # Rev B packet/BOM/standard geometry. Actual Rev B CAD is checked below;
+      # neither job substitutes for firmware or physical qualification.
       - run: python -I tools/check_bus_tag_reader_packet.py
+
+      # The delivered ZIP must contain the actual current project, all local
+      # dependencies and matching exported evidence, not just the PDF packet.
+      - run: python -I tools/build_bus_tag_reader_hardware_bundle.py --check
 
       # CI has no tools/owner-terms.local, so the scan prints its note and
       # checks only the generic patterns. That is expected.
@@ -83,6 +87,16 @@ jobs:
       - run: python3 devices/bus-tag-reader/check_pcb.py --self-test
 
       - run: kicad-cli pcb drc --schematic-parity --exit-code-violations devices/bus-tag-reader/kicad/bus-tag-reader.kicad_pcb
+
+      # Actual socketed Rev B project; independent exported-netlist and
+      # physical-board checks supplement ERC/DRC and schematic parity.
+      - run: python3 tools/check_bus_tag_reader_revb.py --self-test
+
+      - run: kicad-cli sch erc --severity-error --severity-warning --exit-code-violations devices/bus-tag-reader/kicad-rev-b/bus-tag-reader-rev-b.kicad_sch
+
+      - run: python3 tools/check_bus_tag_reader_revb_pcb.py --self-test
+
+      - run: kicad-cli pcb drc --schematic-parity --exit-code-violations devices/bus-tag-reader/kicad-rev-b/bus-tag-reader-rev-b.kicad_pcb
 
       # Each protoboard drawing's placement file is checked against its schematic's netlist, exported
       # with this container's kicad-cli: every net one group, no shorts, every part pin placed.

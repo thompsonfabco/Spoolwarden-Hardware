@@ -1,0 +1,3 @@
+Rev B actual netlist: PASS: 60 references, all physical pin/net mappings, DNP intent and independent architecture checks
+Self-test: PASS: rejected five incorrect circuit mutations; source files unchanged
+Physical/electrical bench qualification remains NOT_RUN; no manufacturing release is implied

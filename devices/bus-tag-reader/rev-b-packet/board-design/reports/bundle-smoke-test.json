@@ -1,0 +1,115 @@
+{
+  "status": "PASS",
+  "scope": "clean extraction and source regeneration without Rev A or original USB device files",
+  "archive_crc": "PASS",
+  "packaged_hash_count_verified": 117,
+  "packaged_board_sha256": "3eadfac6dc6a8fc2a725ed15d4d21eb60c592333113dc068d31cb3419d1eb00e",
+  "regenerated_board_sha256": "e4a9b560a22f9ab5e52b3fb5462fc20fd0b3ccce7764690cf5f184c851fda9f3",
+  "bit_identical_regenerated_board": false,
+  "commands": [
+    {
+      "command": [
+        "python",
+        "tools/check_bus_tag_reader_revb.py",
+        "--self-test"
+      ],
+      "status": "PASS"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "tools/check_bus_tag_reader_revb_pcb.py",
+        "--self-test"
+      ],
+      "status": "PASS"
+    },
+    {
+      "command": [
+        "kicad-cli",
+        "sch",
+        "erc",
+        "--severity-error",
+        "--severity-warning",
+        "--exit-code-violations",
+        "--output",
+        "/workspace/scratch/96e6ac3a2804/reference/revb-hardware-extracted-_eiamxcv/initial-erc.rpt",
+        "devices/bus-tag-reader/kicad-rev-b/bus-tag-reader-rev-b.kicad_sch"
+      ],
+      "status": "PASS"
+    },
+    {
+      "command": [
+        "kicad-cli",
+        "pcb",
+        "drc",
+        "--schematic-parity",
+        "--exit-code-violations",
+        "--output",
+        "/workspace/scratch/96e6ac3a2804/reference/revb-hardware-extracted-_eiamxcv/initial-drc.rpt",
+        "devices/bus-tag-reader/kicad-rev-b/bus-tag-reader-rev-b.kicad_pcb"
+      ],
+      "status": "PASS"
+    },
+    {
+      "command": [
+        "python",
+        "tools/generate_bus_tag_reader_revb.py"
+      ],
+      "status": "PASS"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "tools/generate_bus_tag_reader_revb_pcb.py"
+      ],
+      "status": "PASS"
+    },
+    {
+      "command": [
+        "python",
+        "tools/check_bus_tag_reader_revb.py",
+        "--self-test"
+      ],
+      "status": "PASS"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "tools/check_bus_tag_reader_revb_pcb.py",
+        "--self-test"
+      ],
+      "status": "PASS"
+    },
+    {
+      "command": [
+        "kicad-cli",
+        "sch",
+        "erc",
+        "--severity-error",
+        "--severity-warning",
+        "--exit-code-violations",
+        "--output",
+        "/workspace/scratch/96e6ac3a2804/reference/revb-hardware-extracted-_eiamxcv/rebuilt-erc.rpt",
+        "devices/bus-tag-reader/kicad-rev-b/bus-tag-reader-rev-b.kicad_sch"
+      ],
+      "status": "PASS"
+    },
+    {
+      "command": [
+        "kicad-cli",
+        "pcb",
+        "drc",
+        "--schematic-parity",
+        "--exit-code-violations",
+        "--output",
+        "/workspace/scratch/96e6ac3a2804/reference/revb-hardware-extracted-_eiamxcv/rebuilt-drc.rpt",
+        "devices/bus-tag-reader/kicad-rev-b/bus-tag-reader-rev-b.kicad_pcb"
+      ],
+      "status": "PASS"
+    }
+  ],
+  "physical_qualification": "NOT_RUN",
+  "notes": "The final ZIP may subsequently add this evidence and updated handoff metadata; native design/source identity is recorded above.",
+  "regenerated_copper_geometry_matches": true,
+  "geometry_comparison": "All 504 track and 71 via nets, layers, widths/diameters, endpoints, drills and track locks match; KiCad object IDs can differ on regeneration."
+}

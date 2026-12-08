@@ -137,7 +137,7 @@ def layout_drawing():
         "Six standard mounting holes and copper exclusions",
         "Socketed C3: 2 x 1x8 strips; 15.24 mm row spacing",
         "Target: 1.6 mm board, 2 layers, 2 oz outer copper",
-        "Component placement and routing remain to be completed",
+        "Actual component placement and routing: see the native Rev B PCB",
         "Native USB face Y/Z and installed stack height: unmeasured",
     ]):
         label(d, ox + w / 2, 529 - i * 30, line, 13.5, anchor="middle")
@@ -391,7 +391,7 @@ class PacketDocument(BaseDocTemplate):
         canvas.line(44, 754, 568, 754)
         canvas.line(44, 37, 568, 37)
         canvas.setFont("Packet", 7.3)
-        canvas.drawString(44, 24, "DESIGN PACKET - CAD and physical qualification pending")
+        canvas.drawString(44, 24, "ENGINEERING CAD - physical qualification and release pending")
         canvas.drawRightString(568, 24, str(doc.page))
         canvas.restoreState()
 
@@ -423,8 +423,8 @@ def build():
               Spacer(1, 10), Paragraph("Rev B replacement design packet", ParagraphStyle("CoverSubtitle", parent=s["PacketH2"])),
               Paragraph("Standard 89 x 52 mm carrier · socketed ESP32-C3 Super Mini · bus power · receive-only diagnostics", s["PacketBody"]),
               Spacer(1, 20), drawing_for_pdf(power_drawing()), Spacer(1, 18),
-              Paragraph("A separate device in Spoolwarden Hardware. This packet defines the proposed replacement design and the work required to implement it. The retained Rev A board does not implement these requirements.", s["PacketBody"]),
-              Paragraph("Review status: electrical and document consistency checked; new CAD, actual cable geometry, physical interlock and bench qualification pending.", s["PacketBody"]),
+              Paragraph("A separate device in Spoolwarden Hardware. The complete hardware ZIP includes the new Rev B KiCad schematic and PCB, editable guard/retainer CAD, libraries, sources and review exports. The original USB reader is unchanged.", s["PacketBody"]),
+              Paragraph("Engineering prototype status: actual CAD checks are recorded with source hashes. Real cable/module fit, physical interlock and bench qualification remain pending. Dedicated device firmware remains separate work.", s["PacketBody"]),
               PageBreak(), Paragraph("Contents", s["PacketH1"])]
     toc = TableOfContents()
     toc.levelStyles = [ParagraphStyle("TOC0", fontName="PacketBold", fontSize=10.5, leading=14,
@@ -439,7 +439,8 @@ def build():
     PacketDocument(PDF).multiBuild(story, canvasmaker=functools.partial(Canvas, invariant=1))
     members = [PACKET / name for name in SOURCES + [
         "electrical.json", "mechanical.json", "bom.csv", "layout-and-interlock.svg",
-        "power-architecture.svg", PDF.name]]
+        "power-architecture.svg", PDF.name, "orchestrator-handoff.md",
+        "final-user-tests.md", "spoolwarden-bus-tag-reader-implementation-ledger.md"]]
     with zipfile.ZipFile(ZIP, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for path in sorted(members + [ROOT / "LICENSE"], key=lambda p: p.name):
             info = zipfile.ZipInfo("bus-tag-reader-rev-b-packet/" + path.name, (2026, 12, 8, 0, 0, 0))

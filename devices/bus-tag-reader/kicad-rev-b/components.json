@@ -1,0 +1,3442 @@
+{
+  "device": "bus-tag-reader",
+  "revision": "B engineering CAD",
+  "project": "bus-tag-reader-rev-b",
+  "root_uuid": "93328cd0-6e77-56ac-ad0e-b3758f457115",
+  "connector_pin_map_status": "UNVALIDATED",
+  "physical_interlock_qualification": "NOT_RUN",
+  "bus_pin_nets": {
+    "1": "RAW_BUS_1",
+    "2": "RAW_BUS_2",
+    "3": "RAW_BUS_3",
+    "4": "RAW_BUS_4",
+    "5": "RAW_BUS_5",
+    "6": "RAW_BUS_6"
+  },
+  "source": "tools/generate_bus_tag_reader_revb.py",
+  "electrical_contract": "devices/bus-tag-reader/rev-b-packet/electrical.json",
+  "erc_pin_type_translations": {
+    "power_in_or_usb_source": "passive",
+    "open_drain_output": "open_collector"
+  },
+  "components": [
+    {
+      "ref": "J1",
+      "value": "43045-0600 / BUS",
+      "manufacturer": "Molex",
+      "mpn": "43045-0600",
+      "specification": "2x3 Micro-Fit 3.0 header; 3.00 mm pitch; right angle through-hole; manufacturer contact rating subject to wire, temperature and mating conditions",
+      "package": "2x3 right-angle THT",
+      "footprint": "Connector_Molex:Molex_Micro-Fit_3.0_43045-0600_2x03_P3.00mm_Horizontal",
+      "source": "https://www.molex.com/en-us/products/part-detail/43045-0600",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "",
+      "notes": "Selected connector; actual Bambu cable mating, orientation and cable-chain mapping are UNVALIDATED. All six contacts pass straight through.",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "block",
+      "function": "Bambu connector candidate; all six raw contacts pass to J2 without switching",
+      "dnp": false,
+      "proposed_block": "bus-interface",
+      "pins": {
+        "1": "RAW_BUS_1",
+        "2": "RAW_BUS_2",
+        "3": "RAW_BUS_3",
+        "4": "RAW_BUS_4",
+        "5": "RAW_BUS_5",
+        "6": "RAW_BUS_6"
+      },
+      "pin_names": {
+        "1": "CONTACT_1",
+        "2": "CONTACT_2",
+        "3": "CONTACT_3",
+        "4": "CONTACT_4",
+        "5": "CONTACT_5",
+        "6": "CONTACT_6"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive",
+        "3": "passive",
+        "4": "passive",
+        "5": "passive",
+        "6": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "bus-tag-reader-rev-b",
+      "xy": [
+        45.72,
+        45.72
+      ],
+      "names": {
+        "1": "CONTACT_1",
+        "2": "CONTACT_2",
+        "3": "CONTACT_3",
+        "4": "CONTACT_4",
+        "5": "CONTACT_5",
+        "6": "CONTACT_6"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive",
+        "3": "passive",
+        "4": "passive",
+        "5": "passive",
+        "6": "passive"
+      },
+      "right": [],
+      "datasheet": "https://www.molex.com/en-us/products/part-detail/43045-0600",
+      "vmax": "",
+      "imax": "",
+      "note": "Selected connector; actual Bambu cable mating, orientation and cable-chain mapping are UNVALIDATED. All six contacts pass straight through.",
+      "uuid": "9567a0e2-8416-515d-b087-997818bc7a8e"
+    },
+    {
+      "ref": "J2",
+      "value": "43045-0600 / BUS",
+      "manufacturer": "Molex",
+      "mpn": "43045-0600",
+      "specification": "2x3 Micro-Fit 3.0 header; 3.00 mm pitch; right angle through-hole; manufacturer contact rating subject to wire, temperature and mating conditions",
+      "package": "2x3 right-angle THT",
+      "footprint": "Connector_Molex:Molex_Micro-Fit_3.0_43045-0600_2x03_P3.00mm_Horizontal",
+      "source": "https://www.molex.com/en-us/products/part-detail/43045-0600",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "",
+      "notes": "Selected connector; actual Bambu cable mating, orientation and cable-chain mapping are UNVALIDATED. All six contacts pass straight through.",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "block",
+      "function": "Bambu connector candidate; all six raw contacts pass to J1 without switching",
+      "dnp": false,
+      "proposed_block": "bus-interface",
+      "pins": {
+        "1": "RAW_BUS_1",
+        "2": "RAW_BUS_2",
+        "3": "RAW_BUS_3",
+        "4": "RAW_BUS_4",
+        "5": "RAW_BUS_5",
+        "6": "RAW_BUS_6"
+      },
+      "pin_names": {
+        "1": "CONTACT_1",
+        "2": "CONTACT_2",
+        "3": "CONTACT_3",
+        "4": "CONTACT_4",
+        "5": "CONTACT_5",
+        "6": "CONTACT_6"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive",
+        "3": "passive",
+        "4": "passive",
+        "5": "passive",
+        "6": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "bus-tag-reader-rev-b",
+      "xy": [
+        170.18,
+        45.72
+      ],
+      "names": {
+        "1": "CONTACT_1",
+        "2": "CONTACT_2",
+        "3": "CONTACT_3",
+        "4": "CONTACT_4",
+        "5": "CONTACT_5",
+        "6": "CONTACT_6"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive",
+        "3": "passive",
+        "4": "passive",
+        "5": "passive",
+        "6": "passive"
+      },
+      "right": [],
+      "datasheet": "https://www.molex.com/en-us/products/part-detail/43045-0600",
+      "vmax": "",
+      "imax": "",
+      "note": "Selected connector; actual Bambu cable mating, orientation and cable-chain mapping are UNVALIDATED. All six contacts pass straight through.",
+      "uuid": "5a592804-aa39-57ce-8611-fa246db1558e"
+    },
+    {
+      "ref": "U4",
+      "value": "THVD1450DR / RX only",
+      "manufacturer": "Texas Instruments",
+      "mpn": "THVD1450DR",
+      "specification": "RS-485 transceiver; 3.0-5.5 V supply; 50 Mbps; 1/8 unit load; used at 3.3 V as receive-only",
+      "package": "SOIC-8 3.9x4.9 mm; 1.27 mm pitch",
+      "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "source": "https://www.ti.com/lit/ds/symlink/thvd1450.pdf",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "",
+      "notes": "Pins 2 /RE, 3 DE and 4 D are tied to GND; no MCU transmitter path. No bus termination or bias resistors are fitted.",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "block",
+      "function": "Hardware receive-only RS-485 tap, powered with MCU",
+      "dnp": false,
+      "proposed_block": "bus-interface",
+      "pins": {
+        "1": "BUS_RO",
+        "2": "GND",
+        "3": "GND",
+        "4": "GND",
+        "5": "GND",
+        "6": "BUS_A",
+        "7": "BUS_B",
+        "8": "3V3_MCU"
+      },
+      "pin_names": {
+        "1": "R",
+        "2": "~{RE}",
+        "3": "DE",
+        "4": "D",
+        "5": "GND",
+        "6": "A",
+        "7": "B",
+        "8": "VCC"
+      },
+      "pin_types": {
+        "1": "output",
+        "2": "input",
+        "3": "input",
+        "4": "input",
+        "5": "power_in",
+        "6": "bidirectional",
+        "7": "bidirectional",
+        "8": "power_in"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "bus-tag-reader-rev-b",
+      "xy": [
+        228.6,
+        78.74
+      ],
+      "names": {
+        "1": "R",
+        "2": "~{RE}",
+        "3": "DE",
+        "4": "D",
+        "5": "GND",
+        "6": "A",
+        "7": "B",
+        "8": "VCC"
+      },
+      "types": {
+        "1": "output",
+        "2": "input",
+        "3": "input",
+        "4": "input",
+        "5": "power_in",
+        "6": "bidirectional",
+        "7": "bidirectional",
+        "8": "power_in"
+      },
+      "right": [],
+      "datasheet": "https://www.ti.com/lit/ds/symlink/thvd1450.pdf",
+      "vmax": "",
+      "imax": "",
+      "note": "Pins 2 /RE, 3 DE and 4 D are tied to GND; no MCU transmitter path. No bus termination or bias resistors are fitted.",
+      "uuid": "623cb1be-aae4-5caf-b150-ed5a4632f920"
+    },
+    {
+      "ref": "R20",
+      "value": "33R",
+      "manufacturer": "UNQUALIFIED",
+      "mpn": "UNQUALIFIED",
+      "specification": "33 ohm; +/-1%; thick film; at least 0.1 W and 50 V working voltage; TCR at most 100 ppm/K",
+      "package": "0603 (1608 metric)",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "source": "Design requirement in rev-b-packet/electrical.json",
+      "status": "Specification only; exact manufacturer and orderable MPN pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "",
+      "notes": "Values are purchase requirements, not ratings of an already selected manufacturer part.",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "r",
+      "function": "Receiver-output series resistor to GPIO20",
+      "dnp": false,
+      "proposed_block": "bus-interface",
+      "pins": {
+        "1": "BUS_RO",
+        "2": "BUS_RX"
+      },
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "bus-tag-reader-rev-b",
+      "xy": [
+        264.16,
+        73.66
+      ],
+      "names": {
+        "1": "1",
+        "2": "2"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "",
+      "vmax": "",
+      "imax": "",
+      "note": "Values are purchase requirements, not ratings of an already selected manufacturer part.",
+      "uuid": "0ec45ecd-dd97-5dc4-893d-65d047ea3898"
+    },
+    {
+      "ref": "C20",
+      "value": "100nF 16V X7R",
+      "manufacturer": "TDK",
+      "mpn": "C1608X7R1H104K080AA",
+      "specification": "100 nF 10 percent; 50 V: Rated DC voltage; effective capacitance depends on DC bias and temperature; X7R MLCC",
+      "package": "0603 (1608 metric)",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "source": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA",
+      "notes": "Exact selected part reused from C5. 50 V selected rating exceeds the schematic 16 V minimum, with the same 0603 footprint.",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "c",
+      "function": "Receiver supply bypass",
+      "dnp": false,
+      "proposed_block": "bus-interface",
+      "pins": {
+        "1": "3V3_MCU",
+        "2": "GND"
+      },
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "bus-tag-reader-rev-b",
+      "xy": [
+        200.66,
+        40.64
+      ],
+      "names": {
+        "1": "1",
+        "2": "2"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA",
+      "vmax": "",
+      "imax": "",
+      "note": "Exact selected part reused from C5. 50 V selected rating exceeds the schematic 16 V minimum, with the same 0603 footprint.",
+      "uuid": "c32ff5bd-7e4e-5c61-b98d-4683eadda356"
+    },
+    {
+      "ref": "R40",
+      "value": "0R QUALIFICATION / DNP",
+      "manufacturer": "Vishay",
+      "mpn": "CRCW12060000Z0EAHP",
+      "specification": "0 ohm high-current jumper; 10 A: Manufacturer zero-ohm CRCW1206-HP jumper current rating; resistance at most 5 milliohm",
+      "package": "1206 (3216 metric)",
+      "footprint": "Resistor_SMD:R_1206_3216Metric",
+      "source": "https://www.vishay.com/docs/20043/crcwhpe3.pdf",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "https://www.digikey.com/en/products/detail/vishay-dale/CRCW12060000Z0EAHP/2222404",
+      "notes": "Exact selected part reused from R1.  Initial qualification link intentionally omitted; all six J1-J2 passthrough contacts remain connected by PCB copper. No printer connection until this packet's mating, pin-map and electrical qualification gates are complete.",
+      "assembly_condition": "DNP: fit only after physical mating and complete cable-chain pin mapping are verified",
+      "quantity": 1,
+      "kind": "r",
+      "function": "DNP power-tap qualification link",
+      "dnp": true,
+      "proposed_block": "bus-interface",
+      "pins": {
+        "1": "RAW_BUS_3",
+        "2": "BUS_24V"
+      },
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "bus-tag-reader-rev-b",
+      "xy": [
+        127.0,
+        91.44
+      ],
+      "names": {
+        "1": "1",
+        "2": "2"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "https://www.vishay.com/docs/20043/crcwhpe3.pdf",
+      "vmax": "",
+      "imax": "",
+      "note": "Exact selected part reused from R1.  Initial qualification link intentionally omitted; all six J1-J2 passthrough contacts remain connected by PCB copper. No printer connection until this packet's mating, pin-map and electrical qualification gates are complete.",
+      "uuid": "6fabf77d-9847-57bb-9d77-7c46d0e0a333"
+    },
+    {
+      "ref": "R41",
+      "value": "0R QUALIFICATION / DNP",
+      "manufacturer": "Vishay",
+      "mpn": "CRCW12060000Z0EAHP",
+      "specification": "0 ohm high-current jumper; 10 A: Manufacturer zero-ohm CRCW1206-HP jumper current rating; resistance at most 5 milliohm",
+      "package": "1206 (3216 metric)",
+      "footprint": "Resistor_SMD:R_1206_3216Metric",
+      "source": "https://www.vishay.com/docs/20043/crcwhpe3.pdf",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "https://www.digikey.com/en/products/detail/vishay-dale/CRCW12060000Z0EAHP/2222404",
+      "notes": "Exact selected part reused from R1.  Initial qualification link intentionally omitted; all six J1-J2 passthrough contacts remain connected by PCB copper. No printer connection until this packet's mating, pin-map and electrical qualification gates are complete.",
+      "assembly_condition": "DNP: fit only after physical mating and complete cable-chain pin mapping are verified",
+      "quantity": 1,
+      "kind": "r",
+      "function": "DNP ground-tap qualification link",
+      "dnp": true,
+      "proposed_block": "bus-interface",
+      "pins": {
+        "1": "RAW_BUS_2",
+        "2": "GND"
+      },
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "bus-tag-reader-rev-b",
+      "xy": [
+        88.9,
+        91.44
+      ],
+      "names": {
+        "1": "1",
+        "2": "2"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "https://www.vishay.com/docs/20043/crcwhpe3.pdf",
+      "vmax": "",
+      "imax": "",
+      "note": "Exact selected part reused from R1.  Initial qualification link intentionally omitted; all six J1-J2 passthrough contacts remain connected by PCB copper. No printer connection until this packet's mating, pin-map and electrical qualification gates are complete.",
+      "uuid": "f213f1a3-5898-56e7-8f75-df95a0f1b2b0"
+    },
+    {
+      "ref": "R42",
+      "value": "10R QUALIFICATION / DNP",
+      "manufacturer": "UNQUALIFIED",
+      "mpn": "UNQUALIFIED",
+      "specification": "10 ohm; +/-1%; thick film; at least 0.25 W and 100 V working voltage; pulse capability to be qualified",
+      "package": "1206 (3216 metric)",
+      "footprint": "Resistor_SMD:R_1206_3216Metric",
+      "source": "Design requirement in rev-b-packet/electrical.json",
+      "status": "Specification only; exact manufacturer and orderable MPN pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "",
+      "notes": "Values are purchase requirements, not ratings of an already selected manufacturer part. Initial qualification link intentionally omitted; all six J1-J2 passthrough contacts remain connected by PCB copper. No printer connection until this packet's mating, pin-map and electrical qualification gates are complete.",
+      "assembly_condition": "DNP: fit only after physical mating and complete cable-chain pin mapping are verified",
+      "quantity": 1,
+      "kind": "r",
+      "function": "DNP differential A tap and series resistor",
+      "dnp": true,
+      "proposed_block": "bus-interface",
+      "pins": {
+        "1": "RAW_BUS_6",
+        "2": "BUS_A"
+      },
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "bus-tag-reader-rev-b",
+      "xy": [
+        180.34,
+        83.82
+      ],
+      "names": {
+        "1": "1",
+        "2": "2"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "",
+      "vmax": "",
+      "imax": "",
+      "note": "Values are purchase requirements, not ratings of an already selected manufacturer part. Initial qualification link intentionally omitted; all six J1-J2 passthrough contacts remain connected by PCB copper. No printer connection until this packet's mating, pin-map and electrical qualification gates are complete.",
+      "uuid": "5cbef1ae-c454-5f30-8618-909dc34d037b"
+    },
+    {
+      "ref": "R43",
+      "value": "10R QUALIFICATION / DNP",
+      "manufacturer": "UNQUALIFIED",
+      "mpn": "UNQUALIFIED",
+      "specification": "10 ohm; +/-1%; thick film; at least 0.25 W and 100 V working voltage; pulse capability to be qualified",
+      "package": "1206 (3216 metric)",
+      "footprint": "Resistor_SMD:R_1206_3216Metric",
+      "source": "Design requirement in rev-b-packet/electrical.json",
+      "status": "Specification only; exact manufacturer and orderable MPN pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "",
+      "notes": "Values are purchase requirements, not ratings of an already selected manufacturer part. Initial qualification link intentionally omitted; all six J1-J2 passthrough contacts remain connected by PCB copper. No printer connection until this packet's mating, pin-map and electrical qualification gates are complete.",
+      "assembly_condition": "DNP: fit only after physical mating and complete cable-chain pin mapping are verified",
+      "quantity": 1,
+      "kind": "r",
+      "function": "DNP differential B tap and series resistor",
+      "dnp": true,
+      "proposed_block": "bus-interface",
+      "pins": {
+        "1": "RAW_BUS_1",
+        "2": "BUS_B"
+      },
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "bus-tag-reader-rev-b",
+      "xy": [
+        180.34,
+        68.58
+      ],
+      "names": {
+        "1": "1",
+        "2": "2"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "",
+      "vmax": "",
+      "imax": "",
+      "note": "Values are purchase requirements, not ratings of an already selected manufacturer part. Initial qualification link intentionally omitted; all six J1-J2 passthrough contacts remain connected by PCB copper. No printer connection until this packet's mating, pin-map and electrical qualification gates are complete.",
+      "uuid": "a2e06170-7804-5351-adf4-1d5d6540416a"
+    },
+    {
+      "ref": "F1",
+      "value": "SF-2410FP050T-2 / 0.5A",
+      "manufacturer": "Bourns",
+      "mpn": "SF-2410FP050T-2",
+      "specification": "0.5 A fast fuse; 125 V: Rated DC interruption voltage; 0.5 A: Rated current; not instantaneous trip; 200 percent clears within 5 s at 25 C",
+      "package": "2410 (6125 metric)",
+      "footprint": "bus-tag-reader:Fuse_2410_6125",
+      "source": "https://www.bourns.com/docs/product-datasheets/sf-2410fp-t.pdf",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "C1972607",
+      "supplier_url": "https://www.lcsc.com/product-detail/C1972607.html",
+      "notes": "Typical cold resistance 0.476 ohm; 50 A interrupt at 125 VDC or 300 A at 32 VDC; check thermal derating; Assembly: <1 A version has 235 +/-5 degC reflow peak; qualify compatible profile or controlled second operation, not a general 250-260 degC reflow",
+      "assembly_condition": "Fit using qualified 235 +/-5 degC package-peak profile or controlled second operation",
+      "quantity": 1,
+      "kind": "r",
+      "function": "Local accessory-branch fuse; never in the passthrough trunk",
+      "dnp": false,
+      "proposed_block": "bus-power",
+      "pins": {
+        "1": "BUS_24V",
+        "2": "24V_FUSED"
+      },
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "power",
+      "xy": [
+        43.18,
+        45.72
+      ],
+      "names": {
+        "1": "1",
+        "2": "2"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "https://www.bourns.com/docs/product-datasheets/sf-2410fp-t.pdf",
+      "vmax": "",
+      "imax": "",
+      "note": "Typical cold resistance 0.476 ohm; 50 A interrupt at 125 VDC or 300 A at 32 VDC; check thermal derating; Assembly: <1 A version has 235 +/-5 degC reflow peak; qualify compatible profile or controlled second operation, not a general 250-260 degC reflow",
+      "uuid": "a91445fc-2322-5ac2-9b19-227e741653db"
+    },
+    {
+      "ref": "D1",
+      "value": "PMEG10010ELRX",
+      "manufacturer": "Nexperia",
+      "mpn": "PMEG10010ELRX",
+      "specification": "100 V 1 A Schottky; 100 V: Reverse voltage VR; polarity and temperature conditions per datasheet; 1 A: Average forward-current rating under specified waveform and solder-point temperature; not board load allowance",
+      "package": "SOD123W",
+      "footprint": "Diode_SMD:Nexperia_CFP3_SOD-123W",
+      "source": "https://assets.nexperia.com/documents/data-sheet/PMEG10010ELR.pdf",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "C179426",
+      "supplier_url": "https://www.lcsc.com/product-detail/C179426.html",
+      "notes": "Local reverse-polarity protection; cathode stripe marks pin 1",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "d",
+      "function": "Local branch reverse-polarity diode",
+      "dnp": false,
+      "proposed_block": "bus-power",
+      "pins": {
+        "1": "24V_CLAMPED",
+        "2": "24V_FUSED"
+      },
+      "pin_names": {
+        "1": "K",
+        "2": "A"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "power",
+      "xy": [
+        78.74,
+        45.72
+      ],
+      "names": {
+        "1": "K",
+        "2": "A"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "https://assets.nexperia.com/documents/data-sheet/PMEG10010ELR.pdf",
+      "vmax": "",
+      "imax": "",
+      "note": "Local reverse-polarity protection; cathode stripe marks pin 1",
+      "uuid": "a78450cc-0090-5fa3-b886-2c8e69a7c562"
+    },
+    {
+      "ref": "D2",
+      "value": "SMBJ33A-13-F",
+      "manufacturer": "Diodes Incorporated",
+      "mpn": "SMBJ33A-13-F",
+      "specification": "33 V unidirectional TVS; 33 V: Reverse stand-off voltage VRWM; avalanche clamp is 53.3 V under specified pulse",
+      "package": "SMB (DO-214AA)",
+      "footprint": "Diode_SMD:D_SMB",
+      "source": "https://www.diodes.com/datasheet/download/SMBJ5.0(C)A-SMBJ170(C)A.pdf",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "https://www.diodes.com/part/view/SMBJ33A",
+      "notes": "Do not interpret stand-off voltage as destructive voltage or 600 W as continuous dissipation",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "d",
+      "function": "Local branch transient clamp",
+      "dnp": false,
+      "proposed_block": "bus-power",
+      "pins": {
+        "1": "24V_CLAMPED",
+        "2": "GND"
+      },
+      "pin_names": {
+        "1": "K",
+        "2": "A"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "power",
+      "xy": [
+        101.6,
+        66.04
+      ],
+      "names": {
+        "1": "K",
+        "2": "A"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "https://www.diodes.com/datasheet/download/SMBJ5.0(C)A-SMBJ170(C)A.pdf",
+      "vmax": "",
+      "imax": "",
+      "note": "Do not interpret stand-off voltage as destructive voltage or 600 W as continuous dissipation",
+      "uuid": "eef72449-977c-5ad0-8966-014b060099c8"
+    },
+    {
+      "ref": "R1",
+      "value": "0R / 10A jumper",
+      "manufacturer": "Vishay",
+      "mpn": "CRCW12060000Z0EAHP",
+      "specification": "0 ohm high-current jumper; 10 A: Manufacturer zero-ohm CRCW1206-HP jumper current rating; resistance at most 5 milliohm",
+      "package": "1206 (3216 metric)",
+      "footprint": "Resistor_SMD:R_1206_3216Metric",
+      "source": "https://www.vishay.com/docs/20043/crcwhpe3.pdf",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "https://www.digikey.com/en/products/detail/vishay-dale/CRCW12060000Z0EAHP/2222404",
+      "notes": "Default fitted 0 ohm link; 2.2 ohm CRCW12062R20FKEAHP is an unqualified experiment only and is not fitted",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "r",
+      "function": "Local branch series link; default 0 ohm",
+      "dnp": false,
+      "proposed_block": "bus-power",
+      "pins": {
+        "1": "24V_CLAMPED",
+        "2": "VIN_BUCK"
+      },
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "power",
+      "xy": [
+        127.0,
+        45.72
+      ],
+      "names": {
+        "1": "1",
+        "2": "2"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "https://www.vishay.com/docs/20043/crcwhpe3.pdf",
+      "vmax": "",
+      "imax": "",
+      "note": "Default fitted 0 ohm link; 2.2 ohm CRCW12062R20FKEAHP is an unqualified experiment only and is not fitted",
+      "uuid": "7c82e4b0-1d0b-501b-892e-25aae51b4652"
+    },
+    {
+      "ref": "U2",
+      "value": "LMR36510ADDAR",
+      "manufacturer": "Texas Instruments",
+      "mpn": "LMR36510ADDAR",
+      "specification": "65 V input synchronous buck; 5 V configured; 70 V: VIN absolute maximum; recommended operating ceiling is 65 V; 1 A: Specified maximum output load; not input-current limit; thermal/layout dependent",
+      "package": "DDA HSOIC-8 exposed pad",
+      "footprint": "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.71x3.4mm_ThermalVias",
+      "source": "https://www.ti.com/lit/ds/symlink/lmr36510.pdf",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "C1858393",
+      "supplier_url": "https://www.lcsc.com/product-detail/C1858393.html",
+      "notes": "400 kHz PFM variant; VCC is internal bias only; EP is thermal connection and does not replace PGND",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "block",
+      "function": "Protected bus-voltage to approximately 5.016 V buck converter",
+      "dnp": false,
+      "proposed_block": "bus-power",
+      "pins": {
+        "1": "GND",
+        "2": "VIN_BUCK",
+        "3": "EN_5V",
+        "4": null,
+        "5": "FB_5V",
+        "6": "VCC_5V",
+        "7": "BOOT_5V",
+        "8": "SW_5V",
+        "9": "GND"
+      },
+      "pin_names": {
+        "1": "PGND",
+        "2": "VIN",
+        "3": "EN",
+        "4": "PG",
+        "5": "FB",
+        "6": "VCC",
+        "7": "BOOT",
+        "8": "SW",
+        "9": "EP"
+      },
+      "pin_types": {
+        "1": "power_in",
+        "2": "power_in",
+        "3": "input",
+        "4": "open_collector",
+        "5": "input",
+        "6": "power_out",
+        "7": "input",
+        "8": "output",
+        "9": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "power",
+      "xy": [
+        160.02,
+        109.22
+      ],
+      "names": {
+        "1": "PGND",
+        "2": "VIN",
+        "3": "EN",
+        "4": "PG",
+        "5": "FB",
+        "6": "VCC",
+        "7": "BOOT",
+        "8": "SW",
+        "9": "EP"
+      },
+      "types": {
+        "1": "power_in",
+        "2": "power_in",
+        "3": "input",
+        "4": "open_collector",
+        "5": "input",
+        "6": "power_out",
+        "7": "input",
+        "8": "output",
+        "9": "passive"
+      },
+      "right": [],
+      "datasheet": "https://www.ti.com/lit/ds/symlink/lmr36510.pdf",
+      "vmax": "",
+      "imax": "",
+      "note": "400 kHz PFM variant; VCC is internal bias only; EP is thermal connection and does not replace PGND",
+      "uuid": "5574b311-7a2a-5422-9d00-27c437b77925"
+    },
+    {
+      "ref": "L1",
+      "value": "22uH SRN1060-220M",
+      "manufacturer": "Bourns",
+      "mpn": "SRN1060-220M",
+      "specification": "22 uH 20 percent; 3.4 A: Irms at 40 C rise; Isat also 3.4 A at 30 percent inductance loss; ambient plus rise must remain within rating",
+      "package": "SRN1060 approx 10x10x6 mm",
+      "footprint": "Inductor_SMD:L_Bourns-SRN1060",
+      "source": "https://www.bourns.com/docs/Product-Datasheets/SRN1060.pdf",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "C2041645",
+      "supplier_url": "https://www.lcsc.com/product-detail/C2041645.html",
+      "notes": "53 milliohm maximum DCR; no isolation or voltage rating asserted",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "l",
+      "function": "BUS_5V buck output inductor",
+      "dnp": false,
+      "proposed_block": "bus-power",
+      "pins": {
+        "1": "SW_5V",
+        "2": "BUS_5V"
+      },
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "power",
+      "xy": [
+        220.98,
+        99.06
+      ],
+      "names": {
+        "1": "1",
+        "2": "2"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "https://www.bourns.com/docs/Product-Datasheets/SRN1060.pdf",
+      "vmax": "",
+      "imax": "",
+      "note": "53 milliohm maximum DCR; no isolation or voltage rating asserted",
+      "uuid": "1d1d83b1-7537-5d97-956c-00e28c1e31ea"
+    },
+    {
+      "ref": "R2",
+      "value": "100k 1%",
+      "manufacturer": "Vishay",
+      "mpn": "CRCW0603100KFKEA",
+      "specification": "100 kohm 1 percent; 75 V: Series working-voltage ceiling; also satisfy resistor power limit; 0.1 W standard operating mode",
+      "package": "0603 (1608 metric)",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "source": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+      "notes": "Standard operating mode power rating used; 100 ppm/K; exact value per manufacturer ordering convention",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "r",
+      "function": "BUS_5V feedback upper resistor",
+      "dnp": false,
+      "proposed_block": "bus-power",
+      "pins": {
+        "1": "BUS_5V",
+        "2": "FB_5V"
+      },
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "power",
+      "xy": [
+        233.68,
+        119.38
+      ],
+      "names": {
+        "1": "1",
+        "2": "2"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+      "vmax": "",
+      "imax": "",
+      "note": "Standard operating mode power rating used; 100 ppm/K; exact value per manufacturer ordering convention",
+      "uuid": "8ddaf868-6f24-512a-bd7b-e96519a4e0f8"
+    },
+    {
+      "ref": "R3",
+      "value": "24.9k 1%",
+      "manufacturer": "Vishay",
+      "mpn": "CRCW060324K9FKEA",
+      "specification": "24.9 kohm 1 percent; 75 V: Series working-voltage ceiling; also satisfy resistor power limit; 0.1 W standard operating mode",
+      "package": "0603 (1608 metric)",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "source": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+      "notes": "Standard operating mode power rating used; 100 ppm/K; exact value per manufacturer ordering convention",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "r",
+      "function": "BUS_5V feedback lower resistor",
+      "dnp": false,
+      "proposed_block": "bus-power",
+      "pins": {
+        "1": "FB_5V",
+        "2": "GND"
+      },
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "power",
+      "xy": [
+        233.68,
+        144.78
+      ],
+      "names": {
+        "1": "1",
+        "2": "2"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+      "vmax": "",
+      "imax": "",
+      "note": "Standard operating mode power rating used; 100 ppm/K; exact value per manufacturer ordering convention",
+      "uuid": "0d74246e-5053-5ece-a8dd-ae854d91450e"
+    },
+    {
+      "ref": "R4",
+      "value": "140k 1%",
+      "manufacturer": "Vishay",
+      "mpn": "CRCW0603140KFKEA",
+      "specification": "140 kohm 1 percent; 75 V: Series working-voltage ceiling; also satisfy resistor power limit; 0.1 W standard operating mode",
+      "package": "0603 (1608 metric)",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "source": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+      "notes": "Standard operating mode power rating used; 100 ppm/K; exact value per manufacturer ordering convention",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "r",
+      "function": "Bus buck enable divider upper resistor",
+      "dnp": false,
+      "proposed_block": "bus-power",
+      "pins": {
+        "1": "VIN_BUCK",
+        "2": "EN_5V"
+      },
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "power",
+      "xy": [
+        116.84,
+        93.98
+      ],
+      "names": {
+        "1": "1",
+        "2": "2"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+      "vmax": "",
+      "imax": "",
+      "note": "Standard operating mode power rating used; 100 ppm/K; exact value per manufacturer ordering convention",
+      "uuid": "07ecbd86-0dc5-588f-830f-568db0af51ca"
+    },
+    {
+      "ref": "R5",
+      "value": "10k 1%",
+      "manufacturer": "Vishay",
+      "mpn": "CRCW060310K0FKEA",
+      "specification": "10 kohm 1 percent; 75 V: Series working-voltage ceiling; also satisfy resistor power limit; 0.1 W standard operating mode",
+      "package": "0603 (1608 metric)",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "source": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+      "notes": "Standard operating mode power rating used; 100 ppm/K; exact value per manufacturer ordering convention",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "r",
+      "function": "Bus buck enable divider lower resistor",
+      "dnp": false,
+      "proposed_block": "bus-power",
+      "pins": {
+        "1": "EN_5V",
+        "2": "GND"
+      },
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "power",
+      "xy": [
+        116.84,
+        121.92
+      ],
+      "names": {
+        "1": "1",
+        "2": "2"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+      "vmax": "",
+      "imax": "",
+      "note": "Standard operating mode power rating used; 100 ppm/K; exact value per manufacturer ordering convention",
+      "uuid": "ec31e7e0-3da7-56d3-92e3-68bf63622ad6"
+    },
+    {
+      "ref": "C1",
+      "value": "2.2uF 100V X7R",
+      "manufacturer": "TDK",
+      "mpn": "C3225X7R2A225K230AB",
+      "specification": "2.2 uF 10 percent; 100 V: Rated DC voltage; effective capacitance depends on DC bias and temperature; X7R MLCC",
+      "package": "1210 (3225 metric)",
+      "footprint": "Capacitor_SMD:C_1210_3225Metric",
+      "source": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R2A225K230AB",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R2A225K230AB",
+      "notes": "X7R; qualify effective capacitance and output transient behavior",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "c",
+      "function": "Bus buck input ceramic",
+      "dnp": false,
+      "proposed_block": "bus-power",
+      "pins": {
+        "1": "VIN_BUCK",
+        "2": "GND"
+      },
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "power",
+      "xy": [
+        30.48,
+        99.06
+      ],
+      "names": {
+        "1": "1",
+        "2": "2"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R2A225K230AB",
+      "vmax": "",
+      "imax": "",
+      "note": "X7R; qualify effective capacitance and output transient behavior",
+      "uuid": "03ca64fa-ac34-5712-a1de-3d892356c98d"
+    },
+    {
+      "ref": "C2",
+      "value": "2.2uF 100V X7R",
+      "manufacturer": "TDK",
+      "mpn": "C3225X7R2A225K230AB",
+      "specification": "2.2 uF 10 percent; 100 V: Rated DC voltage; effective capacitance depends on DC bias and temperature; X7R MLCC",
+      "package": "1210 (3225 metric)",
+      "footprint": "Capacitor_SMD:C_1210_3225Metric",
+      "source": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R2A225K230AB",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R2A225K230AB",
+      "notes": "X7R; qualify effective capacitance and output transient behavior",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "c",
+      "function": "Bus buck input ceramic",
+      "dnp": false,
+      "proposed_block": "bus-power",
+      "pins": {
+        "1": "VIN_BUCK",
+        "2": "GND"
+      },
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "power",
+      "xy": [
+        60.96,
+        99.06
+      ],
+      "names": {
+        "1": "1",
+        "2": "2"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R2A225K230AB",
+      "vmax": "",
+      "imax": "",
+      "note": "X7R; qualify effective capacitance and output transient behavior",
+      "uuid": "df3391ed-73fd-58f1-9f46-67921d0ae130"
+    },
+    {
+      "ref": "C3",
+      "value": "220nF 100V X7R",
+      "manufacturer": "KEMET",
+      "mpn": "C0805C224K1RACTU",
+      "specification": "220 nF 10 percent; 100 V: Rated DC voltage; effective capacitance depends on DC bias and temperature; X7R MLCC",
+      "package": "0805 (2012 metric)",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "source": "https://search.kemet.com/component-documentation/download/specsheet/C0805C224K1RACTU",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "C2167405",
+      "supplier_url": "https://www.lcsc.com/product-detail/C2167405.html",
+      "notes": "Manufacturer part-specific sheet confirms 220 nF 100 V X7R 0805; place directly at U2 VIN and PGND",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "c",
+      "function": "Bus buck high-frequency input bypass",
+      "dnp": false,
+      "proposed_block": "bus-power",
+      "pins": {
+        "1": "VIN_BUCK",
+        "2": "GND"
+      },
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "power",
+      "xy": [
+        88.9,
+        99.06
+      ],
+      "names": {
+        "1": "1",
+        "2": "2"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "https://search.kemet.com/component-documentation/download/specsheet/C0805C224K1RACTU",
+      "vmax": "",
+      "imax": "",
+      "note": "Manufacturer part-specific sheet confirms 220 nF 100 V X7R 0805; place directly at U2 VIN and PGND",
+      "uuid": "22d5d773-6c5c-51c9-b664-4357fcad0a42"
+    },
+    {
+      "ref": "C4",
+      "value": "1uF 16V X7R",
+      "manufacturer": "TDK",
+      "mpn": "C1608X7R1C105K080AC",
+      "specification": "1 uF 10 percent; 16 V: Rated DC voltage; effective capacitance depends on DC bias and temperature; X7R MLCC",
+      "package": "0603 (1608 metric)",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "source": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1C105K080AC",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1C105K080AC",
+      "notes": "X7R; qualify effective capacitance and output transient behavior",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "c",
+      "function": "Bus buck internal VCC bypass; not an external supply output",
+      "dnp": false,
+      "proposed_block": "bus-power",
+      "pins": {
+        "1": "VCC_5V",
+        "2": "GND"
+      },
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "power",
+      "xy": [
+        137.16,
+        147.32
+      ],
+      "names": {
+        "1": "1",
+        "2": "2"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1C105K080AC",
+      "vmax": "",
+      "imax": "",
+      "note": "X7R; qualify effective capacitance and output transient behavior",
+      "uuid": "0b071615-4af5-5d0c-9fec-b8aa4caee613"
+    },
+    {
+      "ref": "C5",
+      "value": "100nF 50V X7R",
+      "manufacturer": "TDK",
+      "mpn": "C1608X7R1H104K080AA",
+      "specification": "100 nF 10 percent; 50 V: Rated DC voltage; effective capacitance depends on DC bias and temperature; X7R MLCC",
+      "package": "0603 (1608 metric)",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "source": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA",
+      "notes": "X7R; qualify effective capacitance and output transient behavior",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "c",
+      "function": "Bus buck bootstrap capacitor",
+      "dnp": false,
+      "proposed_block": "bus-power",
+      "pins": {
+        "1": "BOOT_5V",
+        "2": "SW_5V"
+      },
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "power",
+      "xy": [
+        195.58,
+        81.28
+      ],
+      "names": {
+        "1": "1",
+        "2": "2"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA",
+      "vmax": "",
+      "imax": "",
+      "note": "X7R; qualify effective capacitance and output transient behavior",
+      "uuid": "452ae481-9dbc-5a58-b73f-596cc4ffe946"
+    },
+    {
+      "ref": "C6",
+      "value": "22uF 25V X7R",
+      "manufacturer": "TDK",
+      "mpn": "C3225X7R1E226M250AB",
+      "specification": "22 uF 20 percent; 25 V: Rated DC voltage; effective capacitance depends on DC bias and temperature; X7R MLCC",
+      "package": "1210 (3225 metric)",
+      "footprint": "Capacitor_SMD:C_1210_3225Metric",
+      "source": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E226M250AB",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "C2175584",
+      "supplier_url": "https://www.lcsc.com/product-detail/C2175584.html",
+      "notes": "X7R; qualify effective capacitance and output transient behavior",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "c",
+      "function": "BUS_5V output ceramic",
+      "dnp": false,
+      "proposed_block": "bus-power",
+      "pins": {
+        "1": "BUS_5V",
+        "2": "GND"
+      },
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "power",
+      "xy": [
+        248.92,
+        119.38
+      ],
+      "names": {
+        "1": "1",
+        "2": "2"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E226M250AB",
+      "vmax": "",
+      "imax": "",
+      "note": "X7R; qualify effective capacitance and output transient behavior",
+      "uuid": "29018f83-298e-51eb-a39c-806e4952dabd"
+    },
+    {
+      "ref": "C7",
+      "value": "22uF 25V X7R",
+      "manufacturer": "TDK",
+      "mpn": "C3225X7R1E226M250AB",
+      "specification": "22 uF 20 percent; 25 V: Rated DC voltage; effective capacitance depends on DC bias and temperature; X7R MLCC",
+      "package": "1210 (3225 metric)",
+      "footprint": "Capacitor_SMD:C_1210_3225Metric",
+      "source": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E226M250AB",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "C2175584",
+      "supplier_url": "https://www.lcsc.com/product-detail/C2175584.html",
+      "notes": "X7R; qualify effective capacitance and output transient behavior",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "c",
+      "function": "BUS_5V output ceramic",
+      "dnp": false,
+      "proposed_block": "bus-power",
+      "pins": {
+        "1": "BUS_5V",
+        "2": "GND"
+      },
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "power",
+      "xy": [
+        276.86,
+        119.38
+      ],
+      "names": {
+        "1": "1",
+        "2": "2"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E226M250AB",
+      "vmax": "",
+      "imax": "",
+      "note": "X7R; qualify effective capacitance and output transient behavior",
+      "uuid": "bcd513e3-c965-5c4d-b170-8b3fdefabf58"
+    },
+    {
+      "ref": "U3",
+      "value": "AP63203WU-7",
+      "manufacturer": "Diodes Incorporated",
+      "mpn": "AP63203WU-7",
+      "specification": "Fixed 3.3 V synchronous buck; recommended input 3.8-32 V, VIN absolute maximum 35 V; supplied only from BUS_5V; manufacturer 2 A output capability is thermal/layout dependent; this packet allocates at most 0.3 A to 3V3_PERIPH",
+      "package": "TSOT26",
+      "footprint": "Package_TO_SOT_SMD:TSOT-23-6",
+      "source": "https://www.diodes.com/datasheet/download/AP63200-AP63201-AP63203-AP63205.pdf",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "C780769",
+      "supplier_url": "https://www.lcsc.com/product-detail/C780769.html",
+      "notes": "No feedback divider; pin 1 senses 3V3_PERIPH directly. This output supplies PN532, OLED and U7 B side only; do not join it to U1 3V3 output.",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "block",
+      "function": "Independent 3V3_PERIPH buck converter; never tied to the module regulator output",
+      "dnp": false,
+      "proposed_block": "peripheral-power",
+      "pins": {
+        "1": "3V3_PERIPH",
+        "2": "BUS_5V",
+        "3": "BUS_5V",
+        "4": "GND",
+        "5": "SW_PERIPH",
+        "6": "BOOT_PERIPH"
+      },
+      "pin_names": {
+        "1": "FB",
+        "2": "EN",
+        "3": "VIN",
+        "4": "GND",
+        "5": "SW",
+        "6": "BST"
+      },
+      "pin_types": {
+        "1": "input",
+        "2": "input",
+        "3": "power_in",
+        "4": "power_in",
+        "5": "output",
+        "6": "input"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "logic-power",
+      "xy": [
+        132.08,
+        83.82
+      ],
+      "names": {
+        "1": "FB",
+        "2": "EN",
+        "3": "VIN",
+        "4": "GND",
+        "5": "SW",
+        "6": "BST"
+      },
+      "types": {
+        "1": "input",
+        "2": "input",
+        "3": "power_in",
+        "4": "power_in",
+        "5": "output",
+        "6": "input"
+      },
+      "right": [],
+      "datasheet": "https://www.diodes.com/datasheet/download/AP63200-AP63201-AP63203-AP63205.pdf",
+      "vmax": "",
+      "imax": "",
+      "note": "No feedback divider; pin 1 senses 3V3_PERIPH directly. This output supplies PN532, OLED and U7 B side only; do not join it to U1 3V3 output.",
+      "uuid": "16eba388-5dc7-5338-bd0d-ebdd15fa07dd"
+    },
+    {
+      "ref": "L2",
+      "value": "4.7uH SRN6045-4R7Y",
+      "manufacturer": "Bourns",
+      "mpn": "SRN6045-4R7Y",
+      "specification": "4.7 uH 30 percent; 3 A: Irms at 40 C rise; Isat 4 A at 30 percent inductance loss; ambient plus rise must remain within rating",
+      "package": "SRN6045 approx 6x6x4.5 mm",
+      "footprint": "bus-tag-reader:L_Bourns_SRN6045_6x6",
+      "source": "https://www.bourns.com/docs/product-datasheets/srn6045.pdf",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "C780210",
+      "supplier_url": "https://www.lcsc.com/product-detail/C780210.html",
+      "notes": "37.6 milliohm maximum DCR; selected within AP63203 stated 2.2 to 10 uH range",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "l",
+      "function": "3V3_PERIPH output inductor",
+      "dnp": false,
+      "proposed_block": "peripheral-power",
+      "pins": {
+        "1": "SW_PERIPH",
+        "2": "3V3_PERIPH"
+      },
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "logic-power",
+      "xy": [
+        187.96,
+        81.28
+      ],
+      "names": {
+        "1": "1",
+        "2": "2"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "https://www.bourns.com/docs/product-datasheets/srn6045.pdf",
+      "vmax": "",
+      "imax": "",
+      "note": "37.6 milliohm maximum DCR; selected within AP63203 stated 2.2 to 10 uH range",
+      "uuid": "dea75774-daa4-51e7-a82f-afc3b1ed0ea0"
+    },
+    {
+      "ref": "C8",
+      "value": "10uF 16V X7R",
+      "manufacturer": "TDK",
+      "mpn": "C3216X7R1C106K160AC",
+      "specification": "10 uF 10 percent; 16 V: Rated DC voltage; effective capacitance depends on DC bias and temperature; X7R MLCC",
+      "package": "1206 (3216 metric)",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric",
+      "source": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3216X7R1C106K160AC",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3216X7R1C106K160AC",
+      "notes": "X7R; qualify effective capacitance and output transient behavior",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "c",
+      "function": "Peripheral buck input bulk ceramic",
+      "dnp": false,
+      "proposed_block": "peripheral-power",
+      "pins": {
+        "1": "BUS_5V",
+        "2": "GND"
+      },
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "logic-power",
+      "xy": [
+        38.1,
+        83.82
+      ],
+      "names": {
+        "1": "1",
+        "2": "2"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3216X7R1C106K160AC",
+      "vmax": "",
+      "imax": "",
+      "note": "X7R; qualify effective capacitance and output transient behavior",
+      "uuid": "713820db-e191-57ac-823a-c3b578dea24a"
+    },
+    {
+      "ref": "C9",
+      "value": "100nF 50V X7R",
+      "manufacturer": "TDK",
+      "mpn": "C1608X7R1H104K080AA",
+      "specification": "100 nF 10 percent; 50 V: Rated DC voltage; effective capacitance depends on DC bias and temperature; X7R MLCC",
+      "package": "0603 (1608 metric)",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "source": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA",
+      "notes": "X7R; qualify effective capacitance and output transient behavior",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "c",
+      "function": "Peripheral buck input bypass",
+      "dnp": false,
+      "proposed_block": "peripheral-power",
+      "pins": {
+        "1": "BUS_5V",
+        "2": "GND"
+      },
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "logic-power",
+      "xy": [
+        71.12,
+        83.82
+      ],
+      "names": {
+        "1": "1",
+        "2": "2"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA",
+      "vmax": "",
+      "imax": "",
+      "note": "X7R; qualify effective capacitance and output transient behavior",
+      "uuid": "b12b75f9-41f6-5b3a-9806-d5ee705925d0"
+    },
+    {
+      "ref": "C10",
+      "value": "100nF 50V X7R",
+      "manufacturer": "TDK",
+      "mpn": "C1608X7R1H104K080AA",
+      "specification": "100 nF 10 percent; 50 V: Rated DC voltage; effective capacitance depends on DC bias and temperature; X7R MLCC",
+      "package": "0603 (1608 metric)",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "source": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA",
+      "notes": "X7R; qualify effective capacitance and output transient behavior",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "c",
+      "function": "Peripheral buck bootstrap capacitor",
+      "dnp": false,
+      "proposed_block": "peripheral-power",
+      "pins": {
+        "1": "BOOT_PERIPH",
+        "2": "SW_PERIPH"
+      },
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "logic-power",
+      "xy": [
+        167.64,
+        58.42
+      ],
+      "names": {
+        "1": "1",
+        "2": "2"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA",
+      "vmax": "",
+      "imax": "",
+      "note": "X7R; qualify effective capacitance and output transient behavior",
+      "uuid": "2a720cfd-eb03-5113-948b-43a2ac07c0d2"
+    },
+    {
+      "ref": "C11",
+      "value": "22uF 25V X7R",
+      "manufacturer": "TDK",
+      "mpn": "C3225X7R1E226M250AB",
+      "specification": "22 uF 20 percent; 25 V: Rated DC voltage; effective capacitance depends on DC bias and temperature; X7R MLCC",
+      "package": "1210 (3225 metric)",
+      "footprint": "Capacitor_SMD:C_1210_3225Metric",
+      "source": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E226M250AB",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "C2175584",
+      "supplier_url": "https://www.lcsc.com/product-detail/C2175584.html",
+      "notes": "X7R; qualify effective capacitance and output transient behavior",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "c",
+      "function": "3V3_PERIPH output ceramic",
+      "dnp": false,
+      "proposed_block": "peripheral-power",
+      "pins": {
+        "1": "3V3_PERIPH",
+        "2": "GND"
+      },
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "logic-power",
+      "xy": [
+        220.98,
+        106.68
+      ],
+      "names": {
+        "1": "1",
+        "2": "2"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E226M250AB",
+      "vmax": "",
+      "imax": "",
+      "note": "X7R; qualify effective capacitance and output transient behavior",
+      "uuid": "88470b2c-c850-5f3f-9050-a0c40a698634"
+    },
+    {
+      "ref": "C12",
+      "value": "22uF 25V X7R",
+      "manufacturer": "TDK",
+      "mpn": "C3225X7R1E226M250AB",
+      "specification": "22 uF 20 percent; 25 V: Rated DC voltage; effective capacitance depends on DC bias and temperature; X7R MLCC",
+      "package": "1210 (3225 metric)",
+      "footprint": "Capacitor_SMD:C_1210_3225Metric",
+      "source": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E226M250AB",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "C2175584",
+      "supplier_url": "https://www.lcsc.com/product-detail/C2175584.html",
+      "notes": "X7R; qualify effective capacitance and output transient behavior",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "c",
+      "function": "3V3_PERIPH output ceramic",
+      "dnp": false,
+      "proposed_block": "peripheral-power",
+      "pins": {
+        "1": "3V3_PERIPH",
+        "2": "GND"
+      },
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "logic-power",
+      "xy": [
+        259.08,
+        106.68
+      ],
+      "names": {
+        "1": "1",
+        "2": "2"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E226M250AB",
+      "vmax": "",
+      "imax": "",
+      "note": "X7R; qualify effective capacitance and output transient behavior",
+      "uuid": "b737312d-21bf-51fa-8498-2501995951c3"
+    },
+    {
+      "ref": "U1",
+      "value": "ESP32-C3 SuperMini socketed assembly / power-right",
+      "manufacturer": "ASSEMBLY",
+      "mpn": "ASSEMBLY: U1-MODULE + 2 x U1-SOCKETS",
+      "specification": "Qualified ESP32-C3 SuperMini with 16 header contacts; 2 x 8 contacts at 2.54 mm pitch and 15.24 mm row spacing; native USB; board regulator supplies only MCU domain; actual clone topology, current capability, dimensions and USB position require qualification",
+      "package": "Socketed module on two 1x8 female THT sockets; final installed height unvalidated",
+      "footprint": "spoolwarden:ESP32-C3_SuperMini_Socket",
+      "source": "https://wiki.nologo.tech/en/product/esp32/esp32c3SuperMini/esp32C3SuperMini.html",
+      "status": "Proposed assembly boundary; exact purchased module and sockets not yet qualified",
+      "supplier_id": "NOT_APPLICABLE",
+      "supplier_url": "",
+      "notes": "Circuit count includes U1 once. Procure the separate U1-MODULE and U1-SOCKETS rows, not an additional assembly. Power-right carrier pad numbers are not the vendor schematic H1/H2 numbering. Native USB VBUS is assumed common with header 5V until qualified. Do not substitute S3 or another SuperMini pinout. Do not attach both native USB and any Bambu cable.",
+      "assembly_condition": "Install qualified C3 module in qualified sockets after orientation and mechanical interlock verification",
+      "quantity": 1,
+      "kind": "module_assembly",
+      "function": "Socketed qualified ESP32-C3 SuperMini module assembly",
+      "dnp": false,
+      "proposed_block": "controller",
+      "pins": {
+        "1": "SDA_MCU",
+        "2": "SCL_MCU",
+        "3": "BUS_SUPPLY_PRESENT_N",
+        "4": null,
+        "5": null,
+        "6": null,
+        "7": "BUS_RX",
+        "8": null,
+        "9": "C3_5V",
+        "10": "GND",
+        "11": "3V3_MCU",
+        "12": "ENC_DT",
+        "13": "ENC_CLK",
+        "14": null,
+        "15": "ENC_SW",
+        "16": "BUZZER"
+      },
+      "pin_names": {
+        "1": "GPIO5",
+        "2": "GPIO6",
+        "3": "GPIO7",
+        "4": "GPIO8 / onboard LED / strap",
+        "5": "GPIO9 / BOOT / strap",
+        "6": "GPIO10",
+        "7": "GPIO20",
+        "8": "GPIO21 / default ROM TX",
+        "9": "5V / native USB VBUS",
+        "10": "GND",
+        "11": "3V3 regulator output",
+        "12": "GPIO4",
+        "13": "GPIO3",
+        "14": "GPIO2 / strap",
+        "15": "GPIO1",
+        "16": "GPIO0"
+      },
+      "pin_types": {
+        "1": "bidirectional",
+        "2": "bidirectional",
+        "3": "input",
+        "4": "no_connect",
+        "5": "no_connect",
+        "6": "no_connect",
+        "7": "input",
+        "8": "no_connect",
+        "9": "power_in_or_usb_source",
+        "10": "power_in",
+        "11": "power_out",
+        "12": "input",
+        "13": "input",
+        "14": "no_connect",
+        "15": "input",
+        "16": "output"
+      },
+      "change_from_rev_a": "replaces integrated ESP32-C3-MINI-1 and carrier reset/boot/strap support",
+      "sheet": "controller",
+      "xy": [
+        160.02,
+        86.36
+      ],
+      "names": {
+        "1": "GPIO5",
+        "2": "GPIO6",
+        "3": "GPIO7",
+        "4": "GPIO8 / onboard LED / strap",
+        "5": "GPIO9 / BOOT / strap",
+        "6": "GPIO10",
+        "7": "GPIO20",
+        "8": "GPIO21 / default ROM TX",
+        "9": "5V / native USB VBUS",
+        "10": "GND",
+        "11": "3V3 regulator output",
+        "12": "GPIO4",
+        "13": "GPIO3",
+        "14": "GPIO2 / strap",
+        "15": "GPIO1",
+        "16": "GPIO0"
+      },
+      "types": {
+        "1": "bidirectional",
+        "2": "bidirectional",
+        "3": "input",
+        "4": "no_connect",
+        "5": "no_connect",
+        "6": "no_connect",
+        "7": "input",
+        "8": "no_connect",
+        "9": "passive",
+        "10": "power_in",
+        "11": "power_out",
+        "12": "input",
+        "13": "input",
+        "14": "no_connect",
+        "15": "input",
+        "16": "output"
+      },
+      "right": [],
+      "datasheet": "https://wiki.nologo.tech/en/product/esp32/esp32c3SuperMini/esp32C3SuperMini.html",
+      "vmax": "",
+      "imax": "",
+      "note": "Circuit count includes U1 once. Procure the separate U1-MODULE and U1-SOCKETS rows, not an additional assembly. Power-right carrier pad numbers are not the vendor schematic H1/H2 numbering. Native USB VBUS is assumed common with header 5V until qualified. Do not substitute S3 or another SuperMini pinout. Do not attach both native USB and any Bambu cable.",
+      "uuid": "e221e335-ef83-540e-bb95-694b41cf4d67"
+    },
+    {
+      "ref": "C22",
+      "value": "10uF 16V X7R",
+      "manufacturer": "UNQUALIFIED",
+      "mpn": "UNQUALIFIED",
+      "specification": "10 uF; +/-20% or tighter; at least 16 V DC; X7R MLCC; 0805; qualify DC-bias and temperature derating at 3.3 V",
+      "package": "0805 (2012 metric)",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "source": "Design requirement in rev-b-packet/electrical.json",
+      "status": "Specification only; exact manufacturer and orderable MPN pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "",
+      "notes": "Exact 0805 orderable part pending. C8 is 1206 and is not a footprint-compatible substitute. Check rail transient response with the selected MLCC. Retained local reservoir on 3V3_MCU; not connected to AP63203 output.",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "c",
+      "function": "Local 3V3_MCU reservoir at the module socket",
+      "dnp": false,
+      "proposed_block": "controller",
+      "pins": {
+        "1": "3V3_MCU",
+        "2": "GND"
+      },
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "controller",
+      "xy": [
+        243.84,
+        88.9
+      ],
+      "names": {
+        "1": "1",
+        "2": "2"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "",
+      "vmax": "",
+      "imax": "",
+      "note": "Exact 0805 orderable part pending. C8 is 1206 and is not a footprint-compatible substitute. Check rail transient response with the selected MLCC. Retained local reservoir on 3V3_MCU; not connected to AP63203 output.",
+      "uuid": "c7692701-fd63-557c-8358-7f5032bbb01d"
+    },
+    {
+      "ref": "C23",
+      "value": "100nF 16V X7R",
+      "manufacturer": "TDK",
+      "mpn": "C1608X7R1H104K080AA",
+      "specification": "100 nF 10 percent; 50 V: Rated DC voltage; effective capacitance depends on DC bias and temperature; X7R MLCC",
+      "package": "0603 (1608 metric)",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "source": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA",
+      "notes": "Exact selected part reused from C5. 50 V selected rating exceeds the schematic 16 V minimum, with the same 0603 footprint. Retained local bypass on 3V3_MCU; not connected to AP63203 output.",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "c",
+      "function": "Local 3V3_MCU bypass at the module socket",
+      "dnp": false,
+      "proposed_block": "controller",
+      "pins": {
+        "1": "3V3_MCU",
+        "2": "GND"
+      },
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "controller",
+      "xy": [
+        274.32,
+        88.9
+      ],
+      "names": {
+        "1": "1",
+        "2": "2"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA",
+      "vmax": "",
+      "imax": "",
+      "note": "Exact selected part reused from C5. 50 V selected rating exceeds the schematic 16 V minimum, with the same 0603 footprint. Retained local bypass on 3V3_MCU; not connected to AP63203 output.",
+      "uuid": "d85c65a2-9912-521d-b095-e7085be9f6c3"
+    },
+    {
+      "ref": "J3",
+      "value": "PN532 I2C",
+      "manufacturer": "JST",
+      "mpn": "B4B-XH-A(LF)(SN)",
+      "specification": "XH 4-circuit top-entry header; without boss; 2.50 mm pitch; through-hole",
+      "package": "1x4 JST XH vertical THT",
+      "footprint": "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
+      "source": "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "",
+      "notes": "PN532 cable pinout: 1 GND, 2 3V3_PERIPH, 3 SDA, 4 SCL. JST lists B4B-XH-A and (LF)(SN) label marking; do not substitute boss or side-entry version.",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "block",
+      "function": "PN532 I2C and peripheral-power harness",
+      "dnp": false,
+      "proposed_block": "user-interface",
+      "pins": {
+        "1": "GND",
+        "2": "3V3_PERIPH",
+        "3": "SDA_PERIPH",
+        "4": "SCL_PERIPH"
+      },
+      "pin_names": {
+        "1": "GND",
+        "2": "3V3_PERIPH",
+        "3": "SDA_PERIPH",
+        "4": "SCL_PERIPH"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive",
+        "3": "passive",
+        "4": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "user-interface",
+      "xy": [
+        48.26,
+        60.96
+      ],
+      "names": {
+        "1": "GND",
+        "2": "3V3_PERIPH",
+        "3": "SDA_PERIPH",
+        "4": "SCL_PERIPH"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive",
+        "3": "passive",
+        "4": "passive"
+      },
+      "right": [],
+      "datasheet": "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf",
+      "vmax": "",
+      "imax": "",
+      "note": "PN532 cable pinout: 1 GND, 2 3V3_PERIPH, 3 SDA, 4 SCL. JST lists B4B-XH-A and (LF)(SN) label marking; do not substitute boss or side-entry version.",
+      "uuid": "0ee083c0-8869-51c7-bb93-eb691eada277"
+    },
+    {
+      "ref": "J4",
+      "value": "OLED I2C",
+      "manufacturer": "JST",
+      "mpn": "B4B-XH-A(LF)(SN)",
+      "specification": "XH 4-circuit top-entry header; without boss; 2.50 mm pitch; through-hole",
+      "package": "1x4 JST XH vertical THT",
+      "footprint": "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
+      "source": "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "",
+      "notes": "OLED cable pinout: 1 GND, 2 3V3_PERIPH, 3 SCL, 4 SDA. Signal order differs from J3. Do not assume a purchased module cable is pin-compatible.",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "block",
+      "function": "OLED I2C and peripheral-power harness",
+      "dnp": false,
+      "proposed_block": "user-interface",
+      "pins": {
+        "1": "GND",
+        "2": "3V3_PERIPH",
+        "3": "SCL_PERIPH",
+        "4": "SDA_PERIPH"
+      },
+      "pin_names": {
+        "1": "GND",
+        "2": "3V3_PERIPH",
+        "3": "SCL_PERIPH",
+        "4": "SDA_PERIPH"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive",
+        "3": "passive",
+        "4": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "user-interface",
+      "xy": [
+        121.92,
+        60.96
+      ],
+      "names": {
+        "1": "GND",
+        "2": "3V3_PERIPH",
+        "3": "SCL_PERIPH",
+        "4": "SDA_PERIPH"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive",
+        "3": "passive",
+        "4": "passive"
+      },
+      "right": [],
+      "datasheet": "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf",
+      "vmax": "",
+      "imax": "",
+      "note": "OLED cable pinout: 1 GND, 2 3V3_PERIPH, 3 SCL, 4 SDA. Signal order differs from J3. Do not assume a purchased module cable is pin-compatible.",
+      "uuid": "58d064fc-53d5-5622-823b-b70cbfe0d20c"
+    },
+    {
+      "ref": "J5",
+      "value": "EC11 ENCODER",
+      "manufacturer": "JST",
+      "mpn": "B5B-XH-A(LF)(SN)",
+      "specification": "XH 5-circuit top-entry header; without boss; 2.50 mm pitch; through-hole",
+      "package": "1x5 JST XH vertical THT",
+      "footprint": "Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical",
+      "source": "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "",
+      "notes": "Encoder cable: 1 ENC_CLK, 2 GND, 3 ENC_DT, 4 ENC_SW, 5 3V3_MCU. Push switch closes to 3V3_MCU and is active high.",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "block",
+      "function": "Encoder harness powered by the MCU domain; switch active high",
+      "dnp": false,
+      "proposed_block": "user-interface",
+      "pins": {
+        "1": "ENC_CLK",
+        "2": "GND",
+        "3": "ENC_DT",
+        "4": "ENC_SW",
+        "5": "3V3_MCU"
+      },
+      "pin_names": {
+        "1": "ENC_CLK",
+        "2": "GND",
+        "3": "ENC_DT",
+        "4": "ENC_SW",
+        "5": "3V3_MCU"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive",
+        "3": "passive",
+        "4": "passive",
+        "5": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "user-interface",
+      "xy": [
+        208.28,
+        60.96
+      ],
+      "names": {
+        "1": "ENC_CLK",
+        "2": "GND",
+        "3": "ENC_DT",
+        "4": "ENC_SW",
+        "5": "3V3_MCU"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive",
+        "3": "passive",
+        "4": "passive",
+        "5": "passive"
+      },
+      "right": [],
+      "datasheet": "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf",
+      "vmax": "",
+      "imax": "",
+      "note": "Encoder cable: 1 ENC_CLK, 2 GND, 3 ENC_DT, 4 ENC_SW, 5 3V3_MCU. Push switch closes to 3V3_MCU and is active high.",
+      "uuid": "5366d4f2-c03f-5987-a1a0-c795d8bfbaf8"
+    },
+    {
+      "ref": "J6",
+      "value": "BUZZER",
+      "manufacturer": "JST",
+      "mpn": "B2B-XH-A(LF)(SN)",
+      "specification": "XH 2-circuit top-entry header; without boss; 2.50 mm pitch; through-hole",
+      "package": "1x2 JST XH vertical THT",
+      "footprint": "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
+      "source": "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "",
+      "notes": "Buzzer cable: 1 BUS_5V, 2 BZ_MINUS; external buzzer load must remain inside the 120 mA allocation.",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "block",
+      "function": "Bus-powered buzzer harness",
+      "dnp": false,
+      "proposed_block": "user-interface",
+      "pins": {
+        "1": "BUS_5V",
+        "2": "BZ_MINUS"
+      },
+      "pin_names": {
+        "1": "BUS_5V",
+        "2": "BZ_MINUS"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "user-interface",
+      "xy": [
+        251.46,
+        71.12
+      ],
+      "names": {
+        "1": "BUS_5V",
+        "2": "BZ_MINUS"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf",
+      "vmax": "",
+      "imax": "",
+      "note": "Buzzer cable: 1 BUS_5V, 2 BZ_MINUS; external buzzer load must remain inside the 120 mA allocation.",
+      "uuid": "8b0d746b-1e6c-5a9d-91e1-865b388ddbe0"
+    },
+    {
+      "ref": "R25",
+      "value": "220R",
+      "manufacturer": "UNQUALIFIED",
+      "mpn": "UNQUALIFIED",
+      "specification": "220 ohm; +/-1%; thick film; at least 0.1 W and 50 V working voltage; TCR at most 100 ppm/K",
+      "package": "0603 (1608 metric)",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "source": "Design requirement in rev-b-packet/electrical.json",
+      "status": "Specification only; exact manufacturer and orderable MPN pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "",
+      "notes": "Values are purchase requirements, not ratings of an already selected manufacturer part.",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "r",
+      "function": "Buzzer MOSFET gate series resistor",
+      "dnp": false,
+      "proposed_block": "user-interface",
+      "pins": {
+        "1": "BUZZER",
+        "2": "BZ_GATE"
+      },
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "user-interface",
+      "xy": [
+        198.12,
+        129.54
+      ],
+      "names": {
+        "1": "1",
+        "2": "2"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "",
+      "vmax": "",
+      "imax": "",
+      "note": "Values are purchase requirements, not ratings of an already selected manufacturer part.",
+      "uuid": "9e6fce0e-8604-5184-9314-dee3e4e9ffa2"
+    },
+    {
+      "ref": "R26",
+      "value": "100k",
+      "manufacturer": "Vishay",
+      "mpn": "CRCW0603100KFKEA",
+      "specification": "100 kohm 1 percent; 75 V: Series working-voltage ceiling; also satisfy resistor power limit; 0.1 W standard operating mode",
+      "package": "0603 (1608 metric)",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "source": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+      "notes": "Exact selected part reused from R2. 1 percent, 100 ppm/K; check power derating and maximum working voltage.",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "r",
+      "function": "Buzzer gate pulldown",
+      "dnp": false,
+      "proposed_block": "user-interface",
+      "pins": {
+        "1": "BZ_GATE",
+        "2": "GND"
+      },
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "user-interface",
+      "xy": [
+        215.9,
+        144.78
+      ],
+      "names": {
+        "1": "1",
+        "2": "2"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+      "vmax": "",
+      "imax": "",
+      "note": "Exact selected part reused from R2. 1 percent, 100 ppm/K; check power derating and maximum working voltage.",
+      "uuid": "1f20780a-404b-594a-acdd-128e0993defa"
+    },
+    {
+      "ref": "Q1",
+      "value": "AO3400A",
+      "manufacturer": "Alpha and Omega Semiconductor",
+      "mpn": "AO3400A",
+      "specification": "N-channel MOSFET; 30 V VDS; logic-level gate; RDS(on) specified at VGS=2.5 V",
+      "package": "SOT-23",
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
+      "source": "https://www.aosmd.com/sites/default/files/res/datasheets/AO3400A.pdf",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "",
+      "notes": "Buzzer low-side switch; pin 1 gate, 2 source, 3 drain. Board buzzer allocation is 120 mA; transistor headline current is not a board rating.",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "block",
+      "function": "Buzzer low-side MOSFET",
+      "dnp": false,
+      "proposed_block": "user-interface",
+      "pins": {
+        "1": "BZ_GATE",
+        "2": "GND",
+        "3": "BZ_MINUS"
+      },
+      "pin_names": {
+        "1": "G",
+        "2": "S",
+        "3": "D"
+      },
+      "pin_types": {
+        "1": "input",
+        "2": "passive",
+        "3": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "user-interface",
+      "xy": [
+        238.76,
+        129.54
+      ],
+      "names": {
+        "1": "G",
+        "2": "S",
+        "3": "D"
+      },
+      "types": {
+        "1": "input",
+        "2": "passive",
+        "3": "passive"
+      },
+      "right": [],
+      "datasheet": "https://www.aosmd.com/sites/default/files/res/datasheets/AO3400A.pdf",
+      "vmax": "",
+      "imax": "",
+      "note": "Buzzer low-side switch; pin 1 gate, 2 source, 3 drain. Board buzzer allocation is 120 mA; transistor headline current is not a board rating.",
+      "uuid": "5ee75029-50ba-582b-ba9a-41ad11a80470"
+    },
+    {
+      "ref": "D3",
+      "value": "M7",
+      "manufacturer": "Diotec Semiconductor",
+      "mpn": "M7",
+      "specification": "Standard-recovery rectifier; 1000 V repetitive reverse; 1 A average at specified terminal temperature; buzzer flyback",
+      "package": "SMA / DO-214AC",
+      "footprint": "Diode_SMD:D_SMA",
+      "source": "https://diotec.com/en/product/M7.html",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "",
+      "notes": "Specific manufacturer selection for the schematic M7 value. Cathode pin 1 to BUS_5V; anode pin 2 to BZ_MINUS. Qualify flyback waveform and assembly material requirements before ordering.",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "d",
+      "function": "Buzzer flyback diode",
+      "dnp": false,
+      "proposed_block": "user-interface",
+      "pins": {
+        "1": "BUS_5V",
+        "2": "BZ_MINUS"
+      },
+      "pin_names": {
+        "1": "K",
+        "2": "A"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "user-interface",
+      "xy": [
+        276.86,
+        93.98
+      ],
+      "names": {
+        "1": "K",
+        "2": "A"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "https://diotec.com/en/product/M7.html",
+      "vmax": "",
+      "imax": "",
+      "note": "Specific manufacturer selection for the schematic M7 value. Cathode pin 1 to BUS_5V; anode pin 2 to BZ_MINUS. Qualify flyback waveform and assembly material requirements before ordering.",
+      "uuid": "bef654b2-45c0-56db-b599-2d496ae6261b"
+    },
+    {
+      "ref": "R27",
+      "value": "4.7k / DNP if modules fitted",
+      "manufacturer": "UNQUALIFIED",
+      "mpn": "UNQUALIFIED",
+      "specification": "4.7 kohm; +/-1%; thick film; at least 0.1 W and 50 V working voltage; TCR at most 100 ppm/K",
+      "package": "0603 (1608 metric)",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "source": "Design requirement in rev-b-packet/electrical.json",
+      "status": "Specification only; exact manufacturer and orderable MPN pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "",
+      "notes": "Values are purchase requirements, not ratings of an already selected manufacturer part. Pull up to 3V3_PERIPH only; inspect PN532 and OLED module pullups and verify combined resistance/rise time.",
+      "assembly_condition": "DNP: fit only if measured combined I2C pullups require these resistors",
+      "quantity": 1,
+      "kind": "r",
+      "function": "DNP optional peripheral-side SDA pullup",
+      "dnp": true,
+      "proposed_block": "user-interface",
+      "pins": {
+        "1": "3V3_PERIPH",
+        "2": "SDA_PERIPH"
+      },
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "user-interface",
+      "xy": [
+        45.72,
+        111.76
+      ],
+      "names": {
+        "1": "1",
+        "2": "2"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "",
+      "vmax": "",
+      "imax": "",
+      "note": "Values are purchase requirements, not ratings of an already selected manufacturer part. Pull up to 3V3_PERIPH only; inspect PN532 and OLED module pullups and verify combined resistance/rise time.",
+      "uuid": "4a4d2fd3-6c60-5934-9133-fad7995c16bb"
+    },
+    {
+      "ref": "R28",
+      "value": "4.7k / DNP if modules fitted",
+      "manufacturer": "UNQUALIFIED",
+      "mpn": "UNQUALIFIED",
+      "specification": "4.7 kohm; +/-1%; thick film; at least 0.1 W and 50 V working voltage; TCR at most 100 ppm/K",
+      "package": "0603 (1608 metric)",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "source": "Design requirement in rev-b-packet/electrical.json",
+      "status": "Specification only; exact manufacturer and orderable MPN pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "",
+      "notes": "Values are purchase requirements, not ratings of an already selected manufacturer part. Pull up to 3V3_PERIPH only; inspect PN532 and OLED module pullups and verify combined resistance/rise time.",
+      "assembly_condition": "DNP: fit only if measured combined I2C pullups require these resistors",
+      "quantity": 1,
+      "kind": "r",
+      "function": "DNP optional peripheral-side SCL pullup",
+      "dnp": true,
+      "proposed_block": "user-interface",
+      "pins": {
+        "1": "3V3_PERIPH",
+        "2": "SCL_PERIPH"
+      },
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "user-interface",
+      "xy": [
+        78.74,
+        111.76
+      ],
+      "names": {
+        "1": "1",
+        "2": "2"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "",
+      "vmax": "",
+      "imax": "",
+      "note": "Values are purchase requirements, not ratings of an already selected manufacturer part. Pull up to 3V3_PERIPH only; inspect PN532 and OLED module pullups and verify combined resistance/rise time.",
+      "uuid": "2bc2f4e5-dd6f-5c87-8b45-c75a824755ce"
+    },
+    {
+      "ref": "C24",
+      "value": "10uF 16V X7R",
+      "manufacturer": "UNQUALIFIED",
+      "mpn": "UNQUALIFIED",
+      "specification": "10 uF; +/-20% or tighter; at least 16 V DC; X7R MLCC; 0805; qualify DC-bias and temperature derating at 3.3 V",
+      "package": "0805 (2012 metric)",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "source": "Design requirement in rev-b-packet/electrical.json",
+      "status": "Specification only; exact manufacturer and orderable MPN pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "",
+      "notes": "Exact 0805 orderable part pending. C8 is 1206 and is not a footprint-compatible substitute. Check rail transient response with the selected MLCC.",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "c",
+      "function": "Peripheral harness supply reservoir",
+      "dnp": false,
+      "proposed_block": "user-interface",
+      "pins": {
+        "1": "3V3_PERIPH",
+        "2": "GND"
+      },
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "user-interface",
+      "xy": [
+        121.92,
+        111.76
+      ],
+      "names": {
+        "1": "1",
+        "2": "2"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "",
+      "vmax": "",
+      "imax": "",
+      "note": "Exact 0805 orderable part pending. C8 is 1206 and is not a footprint-compatible substitute. Check rail transient response with the selected MLCC.",
+      "uuid": "24d2fa8c-e3f7-5cd5-b378-d32e5194020e"
+    },
+    {
+      "ref": "C25",
+      "value": "100nF 16V X7R",
+      "manufacturer": "TDK",
+      "mpn": "C1608X7R1H104K080AA",
+      "specification": "100 nF 10 percent; 50 V: Rated DC voltage; effective capacitance depends on DC bias and temperature; X7R MLCC",
+      "package": "0603 (1608 metric)",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "source": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA",
+      "notes": "Exact selected part reused from C5. 50 V selected rating exceeds the schematic 16 V minimum, with the same 0603 footprint.",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "c",
+      "function": "Peripheral harness supply bypass",
+      "dnp": false,
+      "proposed_block": "user-interface",
+      "pins": {
+        "1": "3V3_PERIPH",
+        "2": "GND"
+      },
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "retained or rail-renamed",
+      "sheet": "user-interface",
+      "xy": [
+        154.94,
+        111.76
+      ],
+      "names": {
+        "1": "1",
+        "2": "2"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA",
+      "vmax": "",
+      "imax": "",
+      "note": "Exact selected part reused from C5. 50 V selected rating exceeds the schematic 16 V minimum, with the same 0603 footprint.",
+      "uuid": "e0ae5cfd-2feb-5d82-b8eb-81605994c5fe"
+    },
+    {
+      "ref": "R32",
+      "value": "10k",
+      "manufacturer": "Vishay",
+      "mpn": "CRCW060310K0FKEA",
+      "specification": "10 kohm 1 percent; 75 V: Series working-voltage ceiling; also satisfy resistor power limit; 0.1 W standard operating mode",
+      "package": "0603 (1608 metric)",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "source": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+      "notes": "REPURPOSED as 10 kohm detector-drain pullup; GPIO7 sees only the MCU domain. Exact selected part retained from Rev A.",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "r",
+      "function": "REPURPOSED: bus-supply detector drain pullup to 3V3_MCU",
+      "dnp": false,
+      "proposed_block": "bus-presence",
+      "pins": {
+        "1": "3V3_MCU",
+        "2": "BUS_SUPPLY_PRESENT_N"
+      },
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "repurposed",
+      "sheet": "controller",
+      "xy": [
+        76.2,
+        111.76
+      ],
+      "names": {
+        "1": "1",
+        "2": "2"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+      "vmax": "",
+      "imax": "",
+      "note": "REPURPOSED as 10 kohm detector-drain pullup; GPIO7 sees only the MCU domain. Exact selected part retained from Rev A.",
+      "uuid": "48b9023a-0a2f-56bb-881c-e11e7e11d685"
+    },
+    {
+      "ref": "Q2",
+      "value": "BSS138LT1G",
+      "manufacturer": "onsemi",
+      "mpn": "BSS138LT1G",
+      "specification": "N-channel MOSFET; 50 V VDS; +/-20 V VGS; 200 mA maximum at stated datasheet conditions",
+      "package": "SOT-23; onsemi case 318 style 21",
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
+      "source": "https://www.onsemi.com/download/data-sheet/pdf/bss138lt1-d.pdf",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "",
+      "notes": "REPURPOSED from the old USB-VBUS detector. Pin 1 gate is driven only by BUS_5V through R33, with R34 to GND; pin 2 source to GND; pin 3 drain to GPIO7 and R32 pullup on 3V3_MCU. No native USB VBUS sense. This is supply presence, not power-good or a calibrated voltage threshold.",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "block",
+      "function": "REPURPOSED: BUS_5V presence detector; not USB VBUS sense or a power-good supervisor",
+      "dnp": false,
+      "proposed_block": "bus-presence",
+      "pins": {
+        "1": "BUS_SENSE_GATE",
+        "2": "GND",
+        "3": "BUS_SUPPLY_PRESENT_N"
+      },
+      "pin_names": {
+        "1": "G",
+        "2": "S",
+        "3": "D"
+      },
+      "pin_types": {
+        "1": "input",
+        "2": "passive",
+        "3": "passive"
+      },
+      "change_from_rev_a": "repurposed",
+      "sheet": "controller",
+      "xy": [
+        76.2,
+        142.24
+      ],
+      "names": {
+        "1": "G",
+        "2": "S",
+        "3": "D"
+      },
+      "types": {
+        "1": "input",
+        "2": "passive",
+        "3": "passive"
+      },
+      "right": [],
+      "datasheet": "https://www.onsemi.com/download/data-sheet/pdf/bss138lt1-d.pdf",
+      "vmax": "",
+      "imax": "",
+      "note": "REPURPOSED from the old USB-VBUS detector. Pin 1 gate is driven only by BUS_5V through R33, with R34 to GND; pin 2 source to GND; pin 3 drain to GPIO7 and R32 pullup on 3V3_MCU. No native USB VBUS sense. This is supply presence, not power-good or a calibrated voltage threshold.",
+      "uuid": "6fe5dc69-1f11-5303-8157-3aca3c31c388"
+    },
+    {
+      "ref": "R33",
+      "value": "10k",
+      "manufacturer": "Vishay",
+      "mpn": "CRCW060310K0FKEA",
+      "specification": "10 kohm 1 percent; 75 V: Series working-voltage ceiling; also satisfy resistor power limit; 0.1 W standard operating mode",
+      "package": "0603 (1608 metric)",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "source": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+      "notes": "REPURPOSED as 10 kohm series feed from BUS_5V to Q2 gate. Together with R34 this gives about 0.909 x BUS_5V at the unloaded gate; it is not a GPIO voltage divider.",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "r",
+      "function": "REPURPOSED: BUS_5V to detector-gate series resistor",
+      "dnp": false,
+      "proposed_block": "bus-presence",
+      "pins": {
+        "1": "BUS_5V",
+        "2": "BUS_SENSE_GATE"
+      },
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "repurposed",
+      "sheet": "controller",
+      "xy": [
+        35.56,
+        142.24
+      ],
+      "names": {
+        "1": "1",
+        "2": "2"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+      "vmax": "",
+      "imax": "",
+      "note": "REPURPOSED as 10 kohm series feed from BUS_5V to Q2 gate. Together with R34 this gives about 0.909 x BUS_5V at the unloaded gate; it is not a GPIO voltage divider.",
+      "uuid": "d7ad1c99-585f-5588-9c28-1dec00391bce"
+    },
+    {
+      "ref": "R34",
+      "value": "100k",
+      "manufacturer": "Vishay",
+      "mpn": "CRCW0603100KFKEA",
+      "specification": "100 kohm 1 percent; 75 V: Series working-voltage ceiling; also satisfy resistor power limit; 0.1 W standard operating mode",
+      "package": "0603 (1608 metric)",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "source": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+      "notes": "REPURPOSED as 100 kohm Q2 gate pulldown. Makes presence output high when BUS_5V is absent and MCU supply is valid; no claim about the transition voltage.",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "r",
+      "function": "REPURPOSED: detector-gate pulldown",
+      "dnp": false,
+      "proposed_block": "bus-presence",
+      "pins": {
+        "1": "BUS_SENSE_GATE",
+        "2": "GND"
+      },
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "repurposed",
+      "sheet": "controller",
+      "xy": [
+        55.88,
+        160.02
+      ],
+      "names": {
+        "1": "1",
+        "2": "2"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+      "vmax": "",
+      "imax": "",
+      "note": "REPURPOSED as 100 kohm Q2 gate pulldown. Makes presence output high when BUS_5V is absent and MCU supply is valid; no claim about the transition voltage.",
+      "uuid": "c4f4ecbb-d72d-5ad8-813a-80b9a0b1adec"
+    },
+    {
+      "quantity": 1,
+      "dnp": false,
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "",
+      "ref": "U6",
+      "value": "LM66100DCKR",
+      "pins": {
+        "1": "BUS_5V",
+        "2": "GND",
+        "3": "C3_5V",
+        "4": null,
+        "5": "GND",
+        "6": "C3_5V"
+      },
+      "pin_names": {
+        "1": "VIN",
+        "2": "GND",
+        "3": "CE",
+        "4": "NC",
+        "5": "ST",
+        "6": "VOUT"
+      },
+      "pin_types": {
+        "1": "power_in",
+        "2": "power_in",
+        "3": "input",
+        "4": "no_connect",
+        "5": "open_drain_output",
+        "6": "power_out"
+      },
+      "manufacturer": "Texas Instruments",
+      "mpn": "LM66100DCKR",
+      "specification": "Ideal diode; VIN operating range 1.5-5.5 V; 1.5 A maximum continuous forward-current capability subject to thermal conditions; CE tied to VOUT for reverse-current blocking",
+      "package": "SC-70-6 / TI DCK",
+      "footprint": "Package_TO_SOT_SMD:SOT-363_SC-70-6",
+      "source": "https://www.ti.com/lit/ds/symlink/lm66100.pdf",
+      "notes": "Pin 3 CE must connect to pin 6 VOUT/C3_5V, not GND; unused ST pin 5 tied to GND per datasheet; NC pin 4 open. Blocks C3_5V-to-BUS_5V reverse current. Does not stop BUS_5V powering a USB host through the SuperMini common header/VBUS node. Physical USB exclusion remains mandatory.",
+      "function": "Reverse-current isolation from C3_5V toward BUS_5V",
+      "proposed_block": "source-isolation",
+      "kind": "block",
+      "change_from_rev_a": "new",
+      "assembly_condition": "Fit in initial assembly",
+      "sheet": "controller",
+      "xy": [
+        50.8,
+        53.34
+      ],
+      "names": {
+        "1": "VIN",
+        "2": "GND",
+        "3": "CE",
+        "4": "NC",
+        "5": "ST",
+        "6": "VOUT"
+      },
+      "types": {
+        "1": "power_in",
+        "2": "power_in",
+        "3": "input",
+        "4": "no_connect",
+        "5": "open_collector",
+        "6": "power_out"
+      },
+      "right": [],
+      "datasheet": "https://www.ti.com/lit/ds/symlink/lm66100.pdf",
+      "vmax": "",
+      "imax": "",
+      "note": "Pin 3 CE must connect to pin 6 VOUT/C3_5V, not GND; unused ST pin 5 tied to GND per datasheet; NC pin 4 open. Blocks C3_5V-to-BUS_5V reverse current. Does not stop BUS_5V powering a USB host through the SuperMini common header/VBUS node. Physical USB exclusion remains mandatory.",
+      "uuid": "5e432255-7cf9-5df0-a42c-8469bb9bd897"
+    },
+    {
+      "ref": "C30",
+      "value": "1uF 16V X7R",
+      "manufacturer": "TDK",
+      "mpn": "C1608X7R1C105K080AC",
+      "specification": "1 uF 10 percent; 16 V: Rated DC voltage; effective capacitance depends on DC bias and temperature; X7R MLCC",
+      "package": "0603 (1608 metric)",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "source": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1C105K080AC",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1C105K080AC",
+      "notes": "Exact C4 part reused as local LM66100 bypass. Place close to the corresponding U6 rail pin and ground; qualify effective capacitance and startup transient behavior.",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "c",
+      "function": "LM66100 input local ceramic",
+      "dnp": false,
+      "proposed_block": "source-isolation",
+      "pins": {
+        "1": "BUS_5V",
+        "2": "GND"
+      },
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "new",
+      "sheet": "controller",
+      "xy": [
+        20.32,
+        68.58
+      ],
+      "names": {
+        "1": "1",
+        "2": "2"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1C105K080AC",
+      "vmax": "",
+      "imax": "",
+      "note": "Exact C4 part reused as local LM66100 bypass. Place close to the corresponding U6 rail pin and ground; qualify effective capacitance and startup transient behavior.",
+      "uuid": "d6f935e4-aba4-5b3c-ab11-3d66ca49bfd6"
+    },
+    {
+      "ref": "C31",
+      "value": "1uF 16V X7R",
+      "manufacturer": "TDK",
+      "mpn": "C1608X7R1C105K080AC",
+      "specification": "1 uF 10 percent; 16 V: Rated DC voltage; effective capacitance depends on DC bias and temperature; X7R MLCC",
+      "package": "0603 (1608 metric)",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "source": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1C105K080AC",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1C105K080AC",
+      "notes": "Exact C4 part reused as local LM66100 bypass. Place close to the corresponding U6 rail pin and ground; qualify effective capacitance and startup transient behavior.",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "c",
+      "function": "LM66100 output local ceramic",
+      "dnp": false,
+      "proposed_block": "source-isolation",
+      "pins": {
+        "1": "C3_5V",
+        "2": "GND"
+      },
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "new",
+      "sheet": "controller",
+      "xy": [
+        78.74,
+        73.66
+      ],
+      "names": {
+        "1": "1",
+        "2": "2"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1C105K080AC",
+      "vmax": "",
+      "imax": "",
+      "note": "Exact C4 part reused as local LM66100 bypass. Place close to the corresponding U6 rail pin and ground; qualify effective capacitance and startup transient behavior.",
+      "uuid": "47947f1b-4d96-500d-a939-33acc4ddf002"
+    },
+    {
+      "quantity": 1,
+      "dnp": false,
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "",
+      "ref": "U7",
+      "value": "TCA9517DR",
+      "pins": {
+        "1": "3V3_MCU",
+        "2": "SCL_MCU",
+        "3": "SDA_MCU",
+        "4": "GND",
+        "5": "3V3_PERIPH",
+        "6": "SDA_PERIPH",
+        "7": "SCL_PERIPH",
+        "8": "3V3_PERIPH"
+      },
+      "pin_names": {
+        "1": "VCCA",
+        "2": "SCLA",
+        "3": "SDAA",
+        "4": "GND",
+        "5": "EN",
+        "6": "SDAB",
+        "7": "SCLB",
+        "8": "VCCB"
+      },
+      "pin_types": {
+        "1": "power_in",
+        "2": "bidirectional",
+        "3": "bidirectional",
+        "4": "power_in",
+        "5": "input",
+        "6": "bidirectional",
+        "7": "bidirectional",
+        "8": "power_in"
+      },
+      "manufacturer": "Texas Instruments",
+      "mpn": "TCA9517DR",
+      "specification": "Two-channel bidirectional I2C buffer; 400 kHz maximum; VCCA 0.9-5.5 V and VCCB 2.7-5.5 V; powered-off I/O isolation; B-side static low-voltage offset requires compatible module thresholds",
+      "package": "SOIC-8 / TI D; 3.9x4.9 mm; 1.27 mm pitch",
+      "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "source": "https://www.ti.com/lit/ds/symlink/tca9517.pdf",
+      "notes": "A side belongs to MCU; B side to peripherals. Pin 5 EN ties to VCCB/3V3_PERIPH, not MCU rail, to avoid the internal VCCB pullup feeding an unpowered MCU rail. Internal power-good logic gates both sides independently of firmware. Each side has its own pullups. Do not connect incompatible static-offset buffers B-to-B.",
+      "function": "I2C buffer with powered-off isolation between independent 3.3 V rails",
+      "proposed_block": "i2c-isolation",
+      "kind": "block",
+      "change_from_rev_a": "new",
+      "assembly_condition": "Fit in initial assembly",
+      "sheet": "i2c-isolation",
+      "xy": [
+        160.02,
+        78.74
+      ],
+      "names": {
+        "1": "VCCA",
+        "2": "SCLA",
+        "3": "SDAA",
+        "4": "GND",
+        "5": "EN",
+        "6": "SDAB",
+        "7": "SCLB",
+        "8": "VCCB"
+      },
+      "types": {
+        "1": "power_in",
+        "2": "bidirectional",
+        "3": "bidirectional",
+        "4": "power_in",
+        "5": "input",
+        "6": "bidirectional",
+        "7": "bidirectional",
+        "8": "power_in"
+      },
+      "right": [],
+      "datasheet": "https://www.ti.com/lit/ds/symlink/tca9517.pdf",
+      "vmax": "",
+      "imax": "",
+      "note": "A side belongs to MCU; B side to peripherals. Pin 5 EN ties to VCCB/3V3_PERIPH, not MCU rail, to avoid the internal VCCB pullup feeding an unpowered MCU rail. Internal power-good logic gates both sides independently of firmware. Each side has its own pullups. Do not connect incompatible static-offset buffers B-to-B.",
+      "uuid": "dafba2cb-c4c3-596a-8273-fc3dc1388fad"
+    },
+    {
+      "ref": "C32",
+      "value": "100nF 16V X7R",
+      "manufacturer": "TDK",
+      "mpn": "C1608X7R1H104K080AA",
+      "specification": "100 nF 10 percent; 50 V: Rated DC voltage; effective capacitance depends on DC bias and temperature; X7R MLCC",
+      "package": "0603 (1608 metric)",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "source": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA",
+      "notes": "Exact selected 50 V C23/C5 part reused; exceeds 16 V minimum. Local bypass at the associated U7 supply pin.",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "c",
+      "function": "TCA9517 MCU-side supply bypass",
+      "dnp": false,
+      "proposed_block": "i2c-isolation",
+      "pins": {
+        "1": "3V3_MCU",
+        "2": "GND"
+      },
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "new",
+      "sheet": "i2c-isolation",
+      "xy": [
+        25.4,
+        58.42
+      ],
+      "names": {
+        "1": "1",
+        "2": "2"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA",
+      "vmax": "",
+      "imax": "",
+      "note": "Exact selected 50 V C23/C5 part reused; exceeds 16 V minimum. Local bypass at the associated U7 supply pin.",
+      "uuid": "15af7234-ef81-59fe-bfe1-1a22915ee244"
+    },
+    {
+      "ref": "C33",
+      "value": "100nF 16V X7R",
+      "manufacturer": "TDK",
+      "mpn": "C1608X7R1H104K080AA",
+      "specification": "100 nF 10 percent; 50 V: Rated DC voltage; effective capacitance depends on DC bias and temperature; X7R MLCC",
+      "package": "0603 (1608 metric)",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "source": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA",
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA",
+      "notes": "Exact selected 50 V C23/C5 part reused; exceeds 16 V minimum. Local bypass at the associated U7 supply pin.",
+      "assembly_condition": "Fit in initial assembly",
+      "quantity": 1,
+      "kind": "c",
+      "function": "TCA9517 peripheral-side supply bypass",
+      "dnp": false,
+      "proposed_block": "i2c-isolation",
+      "pins": {
+        "1": "3V3_PERIPH",
+        "2": "GND"
+      },
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "change_from_rev_a": "new",
+      "sheet": "i2c-isolation",
+      "xy": [
+        266.7,
+        58.42
+      ],
+      "names": {
+        "1": "1",
+        "2": "2"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA",
+      "vmax": "",
+      "imax": "",
+      "note": "Exact selected 50 V C23/C5 part reused; exceeds 16 V minimum. Local bypass at the associated U7 supply pin.",
+      "uuid": "327e51f6-d305-5b00-82c6-5ce1bcc03c96"
+    },
+    {
+      "quantity": 1,
+      "dnp": false,
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "",
+      "ref": "R50",
+      "value": "4.7k 1%",
+      "pins": {
+        "1": "3V3_MCU",
+        "2": "SDA_MCU"
+      },
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "manufacturer": "Vishay",
+      "mpn": "CRCW06034K70FKEA",
+      "specification": "4.7 kohm +/-1%; 100 ppm/K; thick film; 0.1 W standard operating mode; 75 V series working-voltage ceiling with power derating",
+      "package": "0603 (1608 metric)",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "source": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+      "notes": "Fitted MCU-side I2C pullup. Value and CRCW0603 ordering convention selected from manufacturer series data; distributor stock and assembly qualification pending. Peripheral-side pullups remain on 3V3_PERIPH.",
+      "function": "Fitted MCU-side SDA pullup",
+      "proposed_block": "i2c-isolation",
+      "kind": "r",
+      "change_from_rev_a": "new",
+      "assembly_condition": "Fit in initial assembly",
+      "sheet": "i2c-isolation",
+      "xy": [
+        68.58,
+        60.96
+      ],
+      "names": {
+        "1": "1",
+        "2": "2"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+      "vmax": "",
+      "imax": "",
+      "note": "Fitted MCU-side I2C pullup. Value and CRCW0603 ordering convention selected from manufacturer series data; distributor stock and assembly qualification pending. Peripheral-side pullups remain on 3V3_PERIPH.",
+      "uuid": "b423a8db-39cc-53f8-b3d5-8ec8df1ac435"
+    },
+    {
+      "quantity": 1,
+      "dnp": false,
+      "status": "Selected exact part; procurement and assembled-board qualification pending",
+      "supplier_id": "UNCONFIRMED",
+      "supplier_url": "",
+      "ref": "R51",
+      "value": "4.7k 1%",
+      "pins": {
+        "1": "3V3_MCU",
+        "2": "SCL_MCU"
+      },
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "manufacturer": "Vishay",
+      "mpn": "CRCW06034K70FKEA",
+      "specification": "4.7 kohm +/-1%; 100 ppm/K; thick film; 0.1 W standard operating mode; 75 V series working-voltage ceiling with power derating",
+      "package": "0603 (1608 metric)",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "source": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+      "notes": "Fitted MCU-side I2C pullup. Value and CRCW0603 ordering convention selected from manufacturer series data; distributor stock and assembly qualification pending. Peripheral-side pullups remain on 3V3_PERIPH.",
+      "function": "Fitted MCU-side SCL pullup",
+      "proposed_block": "i2c-isolation",
+      "kind": "r",
+      "change_from_rev_a": "new",
+      "assembly_condition": "Fit in initial assembly",
+      "sheet": "i2c-isolation",
+      "xy": [
+        109.22,
+        55.88
+      ],
+      "names": {
+        "1": "1",
+        "2": "2"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "right": [],
+      "datasheet": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+      "vmax": "",
+      "imax": "",
+      "note": "Fitted MCU-side I2C pullup. Value and CRCW0603 ordering convention selected from manufacturer series data; distributor stock and assembly qualification pending. Peripheral-side pullups remain on 3V3_PERIPH.",
+      "uuid": "0d8f96d8-898d-56dc-94cc-27f10709aef8"
+    }
+  ],
+  "erc_exclusion": {
+    "ref": "U6",
+    "pin": "5",
+    "net": "GND",
+    "other": "#FLG01.1",
+    "type": "pin_to_pin",
+    "reason": "U6.5 ST remains an open-drain output and is intentionally grounded. TI LM66100 datasheet SLVSEZ8A, Pin Functions, p.3 directs grounding unused ST. This excludes only its pin conflict with #FLG01 GND; all pin-to-pin rules remain enabled. https://www.ti.com/lit/ds/symlink/lm66100.pdf"
+  }
+}
