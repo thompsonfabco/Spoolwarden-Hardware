@@ -68,6 +68,15 @@ jobs:
 
       - run: python3 tools/paper_check.py --kit kit
 
+      # The separate bus-powered prototype must preserve its passive through
+      # paths, hardware-disabled transmitter, USB supply isolation and DNP taps.
+      - run: python3 devices/bus-tag-reader/check_design.py --self-test
+
+      # DRC alone permits narrower tracks than the bus-current paths require.
+      - run: python3 devices/bus-tag-reader/check_pcb.py --self-test
+
+      - run: kicad-cli pcb drc --schematic-parity --exit-code-violations devices/bus-tag-reader/kicad/bus-tag-reader.kicad_pcb
+
       # Each protoboard drawing's placement file is checked against its schematic's netlist, exported
       # with this container's kicad-cli: every net one group, no shorts, every part pin placed.
       - run: |

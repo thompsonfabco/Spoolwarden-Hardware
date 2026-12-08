@@ -15,6 +15,7 @@ Each device links to its build guide; repository directory names are in parenthe
 |---|---|---|
 | [Weigh Station display](devices/intake-panel/guide.md) (`intake-panel`) | Illuminated buttons (LEDs), OLED, speaker and room-air sensor for the Weigh Station | ESP32-C3 (Spoolwarden firmware 11). Three builds: through-hole board, JLCPCB board, protoboard |
 | [Tag Reader](devices/printer-station/guide.md) (`printer-station`) | NFC reader with a knob that loads a spool into a printer slot | ESP32-C3. Four builds: through-hole board, JLCPCB board, protoboard, or wired module to module with no board. Case (Body, Face, Retainer and a 3MF print file) in `enclosures/printer-station/`, CC BY-NC-SA 4.0; fit unchecked |
+| [Bus Tag Reader](devices/bus-tag-reader/guide.md) (`bus-tag-reader`) | Bus-powered NFC reader with two six-contact Bambu-compatible connector candidates and a receive-only RS-485 diagnostic tap | Separate rev A prototype design: integrated ESP32-C3, protected 24 V supply, six-wire passive passthrough. Connector qualification, firmware target and bench validation pending |
 | [Weigh Station NFC reader](devices/station-nfc/guide.md) (`station-nfc`) | PN532 NFC reader on the Weigh Station's USB | Bought (Teyleten PN532 V2.0, USB); no board |
 | [Weigh Station scale](devices/scale/guide.md) (`scale`) | DYMO M10 USB postal scale | Bought; no board; guide and parts list |
 | [Weigh Station webcam](devices/webcam/guide.md) (`webcam`) | USB camera that photographs new spools | Bought; no board; guide and parts list |
@@ -36,6 +37,9 @@ A tag `<group>-vX.Y` (for example `intake-station-v1.0`) releases one group: onl
 ## License
 
 Everything outside `enclosures/` is licensed under GPL-3.0-only ([LICENSE](LICENSE)), (c) 2026 thompsonfabco.
+
+Included third-party library files retain their stated licenses; the Bus Tag Reader's Espressif footprint
+and model provenance is recorded in [its library notices](devices/bus-tag-reader/kicad/THIRD-PARTY.md).
 
 The model files in `enclosures/` are licensed under CC BY-NC-SA 4.0 ([enclosures/LICENSE](enclosures/LICENSE)). You are free to use, share and adapt them for any non-commercial purpose, with attribution, and adaptations must be shared under the same licence. No commercial use without permission.
 

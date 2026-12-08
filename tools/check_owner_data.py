@@ -62,6 +62,10 @@ PATTERNS = {
 }
 ALLOWED = {"example.com", "example.net", "example.org",  # documentation domains
            "owner-terms.local"}  # a file name, not a host
+# Vetted public component numbers: exact, case-sensitive matches are excused only
+# by the printer-serial-like detector, never by the other patterns or owner terms.
+# TI's orderable part: https://www.ti.com/product/TPD2EUSB30A/part-details/TPD2EUSB30ADRTR
+PUBLIC_COMPONENT_MPNS = frozenset({"TPD2EUSB30ADRTR"})
 MAX_MEMBER = 20 * 1024 * 1024  # archive members larger than this (uncompressed) are skipped
 ENTITY_SUFFIXES = {".xml", ".svg", ".model"}
 ARCHIVE_SUFFIXES = {".fcstd", ".3mf", ".zip"}
@@ -244,6 +248,8 @@ def scan_text(label: str, text: str, words: list[str], unescape: bool = False,
             if patterns is not None and why not in patterns:
                 continue
             for m in rx.finditer(line):
+                if why == "printer-serial-like string" and m.group(0) in PUBLIC_COMPONENT_MPNS:
+                    continue
                 if not any(a in m.group(0) for a in ALLOWED):
                     out.append(f"{label}:{n}: {why}: {m.group(0)}")
         low = line.lower()
