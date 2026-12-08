@@ -1,0 +1,369 @@
+{
+  "status": "NOMINAL_CAD_CHECKS_ONLY",
+  "physical_interlock_validated": false,
+  "input": "parameters.json",
+  "cadquery_version": "2.7.0",
+  "solids": {
+    "guard-fixed-rear": {
+      "valid": true,
+      "solid_count": 1,
+      "volume_mm3": 20300.705,
+      "bounds_mm": [
+        -1.5,
+        90.5,
+        -7.0,
+        15.5,
+        -23.0,
+        40.0
+      ]
+    },
+    "guard-fixed-front": {
+      "valid": true,
+      "solid_count": 1,
+      "volume_mm3": 15273.392,
+      "bounds_mm": [
+        -1.5,
+        90.5,
+        -10.0,
+        -7.0,
+        -23.0,
+        40.0
+      ]
+    },
+    "guard-slider": {
+      "valid": true,
+      "solid_count": 1,
+      "volume_mm3": 6164.736,
+      "bounds_mm": [
+        3.8,
+        83.5,
+        -15.0,
+        -4.3,
+        -20.0,
+        21.0
+      ]
+    },
+    "c3-retainer": {
+      "valid": true,
+      "solid_count": 1,
+      "volume_mm3": 778.482,
+      "bounds_mm": [
+        28.5,
+        60.5,
+        -7.8,
+        14.5,
+        12.2,
+        19.25
+      ]
+    }
+  },
+  "assembled_collisions": [
+    {
+      "q": 0,
+      "pair": "slider/rear",
+      "overlap_mm3": 0.0
+    },
+    {
+      "q": 0,
+      "pair": "slider/front",
+      "overlap_mm3": 0.0
+    },
+    {
+      "q": 0,
+      "pair": "slider/retainer",
+      "overlap_mm3": 0.0
+    },
+    {
+      "q": 3.5,
+      "pair": "slider/rear",
+      "overlap_mm3": 0.0
+    },
+    {
+      "q": 3.5,
+      "pair": "slider/front",
+      "overlap_mm3": 0.0
+    },
+    {
+      "q": 3.5,
+      "pair": "slider/retainer",
+      "overlap_mm3": 0.0
+    },
+    {
+      "q": 8,
+      "pair": "slider/rear",
+      "overlap_mm3": 0.0
+    },
+    {
+      "q": 8,
+      "pair": "slider/front",
+      "overlap_mm3": 0.0
+    },
+    {
+      "q": 8,
+      "pair": "slider/retainer",
+      "overlap_mm3": 0.0
+    },
+    {
+      "q": 12.3,
+      "pair": "slider/rear",
+      "overlap_mm3": 0.0
+    },
+    {
+      "q": 12.3,
+      "pair": "slider/front",
+      "overlap_mm3": 0.0
+    },
+    {
+      "q": 12.3,
+      "pair": "slider/retainer",
+      "overlap_mm3": 0.0
+    },
+    {
+      "q": 16,
+      "pair": "slider/rear",
+      "overlap_mm3": 0.0
+    },
+    {
+      "q": 16,
+      "pair": "slider/front",
+      "overlap_mm3": 0.0
+    },
+    {
+      "q": 16,
+      "pair": "slider/retainer",
+      "overlap_mm3": 0.0
+    },
+    {
+      "pair": "rear/front",
+      "overlap_mm3": 0.0
+    },
+    {
+      "pair": "rear/retainer",
+      "overlap_mm3": 0.0
+    },
+    {
+      "pair": "front/retainer",
+      "overlap_mm3": 0.0
+    },
+    {
+      "pair": "rear/PCB_reference",
+      "overlap_mm3": 0.0
+    },
+    {
+      "pair": "rear/module_reference",
+      "overlap_mm3": 0.0
+    },
+    {
+      "pair": "rear/socket_references",
+      "overlap_mm3": 0.0
+    },
+    {
+      "pair": "rear/USB_shell_reference",
+      "overlap_mm3": 0.0
+    },
+    {
+      "pair": "rear/header_references",
+      "overlap_mm3": 0.0
+    },
+    {
+      "pair": "front/PCB_reference",
+      "overlap_mm3": 0.0
+    },
+    {
+      "pair": "front/module_reference",
+      "overlap_mm3": 0.0
+    },
+    {
+      "pair": "front/socket_references",
+      "overlap_mm3": 0.0
+    },
+    {
+      "pair": "front/USB_shell_reference",
+      "overlap_mm3": 0.0
+    },
+    {
+      "pair": "front/header_references",
+      "overlap_mm3": 0.0
+    },
+    {
+      "pair": "retainer/PCB_reference",
+      "overlap_mm3": 0.0
+    },
+    {
+      "pair": "retainer/module_reference",
+      "overlap_mm3": 0.0
+    },
+    {
+      "pair": "retainer/socket_references",
+      "overlap_mm3": 0.0
+    },
+    {
+      "pair": "retainer/USB_shell_reference",
+      "overlap_mm3": 0.0
+    },
+    {
+      "pair": "retainer/header_references",
+      "overlap_mm3": 0.0
+    }
+  ],
+  "gauge_exclusion": [
+    {
+      "q": 0,
+      "nominal_cross_section_admitted": {
+        "J1": true,
+        "J2": true,
+        "USB": false
+      }
+    },
+    {
+      "q": 3.4,
+      "nominal_cross_section_admitted": {
+        "J1": true,
+        "J2": true,
+        "USB": false
+      }
+    },
+    {
+      "q": 3.6,
+      "nominal_cross_section_admitted": {
+        "J1": false,
+        "J2": false,
+        "USB": false
+      }
+    },
+    {
+      "q": 8,
+      "nominal_cross_section_admitted": {
+        "J1": false,
+        "J2": false,
+        "USB": false
+      }
+    },
+    {
+      "q": 12.2,
+      "nominal_cross_section_admitted": {
+        "J1": false,
+        "J2": false,
+        "USB": false
+      }
+    },
+    {
+      "q": 12.4,
+      "nominal_cross_section_admitted": {
+        "J1": false,
+        "J2": false,
+        "USB": true
+      }
+    },
+    {
+      "q": 16,
+      "nominal_cross_section_admitted": {
+        "J1": false,
+        "J2": false,
+        "USB": true
+      }
+    }
+  ],
+  "retainer_release": [
+    {
+      "q": 0,
+      "head_withdrawal_overlap_mm3": 13.5,
+      "nominal_release": false
+    },
+    {
+      "q": 7.5,
+      "head_withdrawal_overlap_mm3": 0.6,
+      "nominal_release": false
+    },
+    {
+      "q": 8,
+      "head_withdrawal_overlap_mm3": 0.0,
+      "nominal_release": true
+    },
+    {
+      "q": 8.5,
+      "head_withdrawal_overlap_mm3": 0.6,
+      "nominal_release": false
+    },
+    {
+      "q": 16,
+      "head_withdrawal_overlap_mm3": 13.5,
+      "nominal_release": false
+    }
+  ],
+  "front_cover_release": [
+    {
+      "q": 0,
+      "cover_withdrawal_overlap_mm3": 56.0,
+      "nominal_release": false
+    },
+    {
+      "q": 8,
+      "cover_withdrawal_overlap_mm3": 0.0,
+      "nominal_release": true
+    },
+    {
+      "q": 16,
+      "cover_withdrawal_overlap_mm3": 56.0,
+      "nominal_release": false
+    }
+  ],
+  "limitations": [
+    "Reference gauges are not cables.",
+    "No first-contact, last-break, tilted insertion, force, wear or actual manufacturing tolerance validation.",
+    "No electrical, thermal or complete-enclosure release implied."
+  ],
+  "nominal_intervals_mm": {
+    "bus_gauge_admitted_q": [
+      0,
+      3.5
+    ],
+    "USB_gauge_admitted_q": [
+      12.3,
+      16.0
+    ],
+    "retainer_release_q": [
+      7.7,
+      8.3
+    ],
+    "transverse_nominal_deadband": 8.8
+  },
+  "exported_geometry": {
+    "guard-fixed-rear": {
+      "step_reimport_valid": true,
+      "step_volume_difference_mm3": 0.0,
+      "stl_triangle_count": 3776,
+      "stl_nonmanifold_or_boundary_edges": 0,
+      "stl_degenerate_triangles": 0
+    },
+    "guard-fixed-front": {
+      "step_reimport_valid": true,
+      "step_volume_difference_mm3": 0.0,
+      "stl_triangle_count": 1516,
+      "stl_nonmanifold_or_boundary_edges": 0,
+      "stl_degenerate_triangles": 0
+    },
+    "guard-slider": {
+      "step_reimport_valid": true,
+      "step_volume_difference_mm3": 0.0,
+      "stl_triangle_count": 208,
+      "stl_nonmanifold_or_boundary_edges": 0,
+      "stl_degenerate_triangles": 0
+    },
+    "c3-retainer": {
+      "step_reimport_valid": true,
+      "step_volume_difference_mm3": 0.0,
+      "stl_triangle_count": 804,
+      "stl_nonmanifold_or_boundary_edges": 0,
+      "stl_degenerate_triangles": 0
+    },
+    "assembly": {
+      "step_reimport_valid": true,
+      "solid_count_including_placeholders": 13
+    }
+  },
+  "input_sha256": {
+    "build_guard.py": "6515ec46ef4014dbeb1e403e8200566f9a0ca1da0431b2479d2ebf064d687770",
+    "parameters.json": "21c35b2da14d7435bcc6e2b16d9f6abd1671bd7260840c00f9f3b2b2363c407c"
+  }
+}

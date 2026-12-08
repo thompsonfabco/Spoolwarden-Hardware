@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="950" height="850" preserveAspectRatio="xMinYMin meet" viewBox="0 0 950 850" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="950" height="850"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-850)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="950" height="850" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="30" y="817" style="font-family: DejaVu Sans; font-weight: bold; font-size: 23px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,1634) scale(1,-1)">STANDARD CARRIER + CAPTIVE PORT INTERLOCK</text>
+			<text x="30" y="790" style="font-family: DejaVu Sans; font-size: 14px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,1580) scale(1,-1)">Engineering concept. Exact outline and holes; port depth and fixture dimensions remain unqualified.</text>
+			<rect x="70" y="308.0" width="623.0" height="364.0" style="stroke: rgb(0%,49%,51%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<path d="M 70,741 L 693,741 Z" style="stroke: rgb(8%,16%,22%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 70,732 L 70,750 Z" style="stroke: rgb(8%,16%,22%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 693,732 L 693,750 Z" style="stroke: rgb(8%,16%,22%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="339.535888671875" y="752" style="font-family: DejaVu Sans; font-weight: bold; font-size: 15px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,1504) scale(1,-1)">89.00 mm</text>
+			<path d="M 43,672 L 43,308 Z" style="stroke: rgb(8%,16%,22%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 35,672 L 51,672 Z" style="stroke: rgb(8%,16%,22%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 35,308 L 51,308 Z" style="stroke: rgb(8%,16%,22%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="9" y="498.0" style="font-family: DejaVu Sans; font-weight: bold; font-size: 16px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,996) scale(1,-1)">52</text>
+			<text x="6" y="477.0" style="font-family: DejaVu Sans; font-size: 12px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,954) scale(1,-1)">mm</text>
+			<path d="M 210,680 L 210,715 Z" style="stroke: rgb(10%,36%,60%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<rect x="192.0" y="665" width="36.0" height="14" rx="1" ry="1" style="stroke: rgb(10%,36%,60%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(91%,95%,95%); fill-rule: evenodd;"/>
+			<text x="176.6474609375" y="720" style="font-family: DejaVu Sans; font-weight: bold; font-size: 14px;fill: rgb(10%,36%,60%); stroke:none;" transform="translate(0,1440) scale(1,-1)">J1  X=20</text>
+			<path d="M 381.5,680 L 381.5,715 Z" style="stroke: rgb(10%,36%,60%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<rect x="363.5" y="665" width="36.0" height="14" rx="1" ry="1" style="stroke: rgb(10%,36%,60%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(91%,95%,95%); fill-rule: evenodd;"/>
+			<text x="332.03173828125" y="720" style="font-family: DejaVu Sans; font-weight: bold; font-size: 14px;fill: rgb(10%,36%,60%); stroke:none;" transform="translate(0,1440) scale(1,-1)">USB  X=44.5</text>
+			<path d="M 553,680 L 553,715 Z" style="stroke: rgb(10%,36%,60%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<rect x="535.0" y="665" width="36.0" height="14" rx="1" ry="1" style="stroke: rgb(10%,36%,60%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(91%,95%,95%); fill-rule: evenodd;"/>
+			<text x="519.6474609375" y="720" style="font-family: DejaVu Sans; font-weight: bold; font-size: 14px;fill: rgb(10%,36%,60%); stroke:none;" transform="translate(0,1440) scale(1,-1)">J2  X=69</text>
+			<circle cx="124.25" cy="490.0" r="24.5" style="stroke: rgb(0%,49%,51%); stroke-linecap: butt; stroke-width: 1; fill: rgb(94%,96%,97%); fill-rule: evenodd; stroke-dasharray: 3, 3;"/>
+			<circle cx="124.25" cy="490.0" r="11.200000000000001" style="stroke: rgb(8%,16%,22%); stroke-linecap: butt; stroke-width: 1.4; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="154.25" y="486.0" style="font-family: DejaVu Sans; font-size: 12px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,972) scale(1,-1)">H1</text>
+			<circle cx="638.75" cy="490.0" r="24.5" style="stroke: rgb(0%,49%,51%); stroke-linecap: butt; stroke-width: 1; fill: rgb(94%,96%,97%); fill-rule: evenodd; stroke-dasharray: 3, 3;"/>
+			<circle cx="638.75" cy="490.0" r="11.200000000000001" style="stroke: rgb(8%,16%,22%); stroke-linecap: butt; stroke-width: 1.4; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="592.091796875" y="486.0" style="font-family: DejaVu Sans; font-size: 12px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,972) scale(1,-1)">H2</text>
+			<circle cx="107.625" cy="614.25" r="17.5" style="stroke: rgb(0%,49%,51%); stroke-linecap: butt; stroke-width: 1; fill: rgb(94%,96%,97%); fill-rule: evenodd; stroke-dasharray: 3, 3;"/>
+			<circle cx="107.625" cy="614.25" r="7.700000000000001" style="stroke: rgb(8%,16%,22%); stroke-linecap: butt; stroke-width: 1.4; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="137.625" y="610.25" style="font-family: DejaVu Sans; font-size: 12px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,1220) scale(1,-1)">H3</text>
+			<circle cx="655.375" cy="614.25" r="17.5" style="stroke: rgb(0%,49%,51%); stroke-linecap: butt; stroke-width: 1; fill: rgb(94%,96%,97%); fill-rule: evenodd; stroke-dasharray: 3, 3;"/>
+			<circle cx="655.375" cy="614.25" r="7.700000000000001" style="stroke: rgb(8%,16%,22%); stroke-linecap: butt; stroke-width: 1.4; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="608.716796875" y="610.25" style="font-family: DejaVu Sans; font-size: 12px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,1220) scale(1,-1)">H4</text>
+			<circle cx="107.625" cy="365.75" r="17.5" style="stroke: rgb(0%,49%,51%); stroke-linecap: butt; stroke-width: 1; fill: rgb(94%,96%,97%); fill-rule: evenodd; stroke-dasharray: 3, 3;"/>
+			<circle cx="107.625" cy="365.75" r="7.700000000000001" style="stroke: rgb(8%,16%,22%); stroke-linecap: butt; stroke-width: 1.4; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="137.625" y="361.75" style="font-family: DejaVu Sans; font-size: 12px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,723) scale(1,-1)">H5</text>
+			<circle cx="655.375" cy="365.75" r="17.5" style="stroke: rgb(0%,49%,51%); stroke-linecap: butt; stroke-width: 1; fill: rgb(94%,96%,97%); fill-rule: evenodd; stroke-dasharray: 3, 3;"/>
+			<circle cx="655.375" cy="365.75" r="7.700000000000001" style="stroke: rgb(8%,16%,22%); stroke-linecap: butt; stroke-width: 1.4; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="608.716796875" y="361.75" style="font-family: DejaVu Sans; font-size: 12px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,723) scale(1,-1)">H6</text>
+			<text x="217.3330078125" y="568" style="font-family: DejaVu Sans; font-weight: bold; font-size: 23px;fill: rgb(0%,49%,51%); stroke:none;" transform="translate(0,1136) scale(1,-1)">CUSTOM 89 x 52 mm PCB</text>
+			<text x="206.7481689453125" y="529" style="font-family: DejaVu Sans; font-size: 13.5px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,1058) scale(1,-1)">Six standard mounting holes and copper exclusions</text>
+			<text x="206.8865966796875" y="499" style="font-family: DejaVu Sans; font-size: 13.5px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,998) scale(1,-1)">Socketed C3: 2 x 1x8 strips; 15.24 mm row spacing</text>
+			<text x="211.9754638671875" y="469" style="font-family: DejaVu Sans; font-size: 13.5px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,938) scale(1,-1)">Target: 1.6 mm board, 2 layers, 2 oz outer copper</text>
+			<text x="150.6717529296875" y="439" style="font-family: DejaVu Sans; font-size: 13.5px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,878) scale(1,-1)">Actual component placement and routing: see the native Rev B PCB</text>
+			<text x="177.74755859375" y="409" style="font-family: DejaVu Sans; font-size: 13.5px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,818) scale(1,-1)">Native USB face Y/Z and installed stack height: unmeasured</text>
+			<text x="194.1669921875" y="337" style="font-family: DejaVu Sans; font-size: 12px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,674) scale(1,-1)">Top view - dimensions in mm; port markers indicate axes only</text>
+			<text x="720" y="667" style="font-family: DejaVu Sans; font-weight: bold; font-size: 16px;fill: rgb(0%,49%,51%); stroke:none;" transform="translate(0,1334) scale(1,-1)">HOLE CENTRES</text>
+			<text x="720" y="642" style="font-family: DejaVu Sans; font-weight: bold; font-size: 12px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,1284) scale(1,-1)">ID</text>
+			<text x="755" y="642" style="font-family: DejaVu Sans; font-weight: bold; font-size: 12px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,1284) scale(1,-1)">X</text>
+			<text x="825" y="642" style="font-family: DejaVu Sans; font-weight: bold; font-size: 12px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,1284) scale(1,-1)">Y</text>
+			<text x="895" y="642" style="font-family: DejaVu Sans; font-weight: bold; font-size: 12px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,1284) scale(1,-1)">Drill</text>
+			<text x="720" y="614" style="font-family: DejaVu Sans; font-size: 13px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,1228) scale(1,-1)">H1</text>
+			<text x="755" y="614" style="font-family: DejaVu Sans; font-size: 13px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,1228) scale(1,-1)">7.750</text>
+			<text x="825" y="614" style="font-family: DejaVu Sans; font-size: 13px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,1228) scale(1,-1)">26.00</text>
+			<text x="895" y="614" style="font-family: DejaVu Sans; font-size: 13px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,1228) scale(1,-1)">3.2</text>
+			<text x="720" y="587" style="font-family: DejaVu Sans; font-size: 13px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,1174) scale(1,-1)">H2</text>
+			<text x="755" y="587" style="font-family: DejaVu Sans; font-size: 13px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,1174) scale(1,-1)">81.250</text>
+			<text x="825" y="587" style="font-family: DejaVu Sans; font-size: 13px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,1174) scale(1,-1)">26.00</text>
+			<text x="895" y="587" style="font-family: DejaVu Sans; font-size: 13px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,1174) scale(1,-1)">3.2</text>
+			<text x="720" y="560" style="font-family: DejaVu Sans; font-size: 13px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,1120) scale(1,-1)">H3</text>
+			<text x="755" y="560" style="font-family: DejaVu Sans; font-size: 13px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,1120) scale(1,-1)">5.375</text>
+			<text x="825" y="560" style="font-family: DejaVu Sans; font-size: 13px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,1120) scale(1,-1)">8.25</text>
+			<text x="895" y="560" style="font-family: DejaVu Sans; font-size: 13px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,1120) scale(1,-1)">2.2</text>
+			<text x="720" y="533" style="font-family: DejaVu Sans; font-size: 13px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,1066) scale(1,-1)">H4</text>
+			<text x="755" y="533" style="font-family: DejaVu Sans; font-size: 13px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,1066) scale(1,-1)">83.625</text>
+			<text x="825" y="533" style="font-family: DejaVu Sans; font-size: 13px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,1066) scale(1,-1)">8.25</text>
+			<text x="895" y="533" style="font-family: DejaVu Sans; font-size: 13px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,1066) scale(1,-1)">2.2</text>
+			<text x="720" y="506" style="font-family: DejaVu Sans; font-size: 13px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,1012) scale(1,-1)">H5</text>
+			<text x="755" y="506" style="font-family: DejaVu Sans; font-size: 13px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,1012) scale(1,-1)">5.375</text>
+			<text x="825" y="506" style="font-family: DejaVu Sans; font-size: 13px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,1012) scale(1,-1)">43.75</text>
+			<text x="895" y="506" style="font-family: DejaVu Sans; font-size: 13px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,1012) scale(1,-1)">2.2</text>
+			<text x="720" y="479" style="font-family: DejaVu Sans; font-size: 13px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,958) scale(1,-1)">H6</text>
+			<text x="755" y="479" style="font-family: DejaVu Sans; font-size: 13px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,958) scale(1,-1)">83.625</text>
+			<text x="825" y="479" style="font-family: DejaVu Sans; font-size: 13px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,958) scale(1,-1)">43.75</text>
+			<text x="895" y="479" style="font-family: DejaVu Sans; font-size: 13px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,958) scale(1,-1)">2.2</text>
+			<text x="720" y="420" style="font-family: DejaVu Sans; font-weight: bold; font-size: 13px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,840) scale(1,-1)">Keepout radii:</text>
+			<text x="720" y="398" style="font-family: DejaVu Sans; font-size: 13px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,796) scale(1,-1)">M3: 3.5 mm</text>
+			<text x="720" y="376" style="font-family: DejaVu Sans; font-size: 13px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,752) scale(1,-1)">M2: 2.5 mm</text>
+			<text x="720" y="354" style="font-family: DejaVu Sans; font-size: 13px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,708) scale(1,-1)">All copper excluded</text>
+			<text x="720" y="332" style="font-family: DejaVu Sans; font-size: 13px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,664) scale(1,-1)">on both layers.</text>
+			<rect x="30" y="72" width="435" height="205" rx="7" ry="7" style="stroke: rgb(0%,49%,51%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="48" y="248" style="font-family: DejaVu Sans; font-weight: bold; font-size: 21px;fill: rgb(0%,49%,51%); stroke:none;" transform="translate(0,496) scale(1,-1)">BUS</text>
+			<rect x="55" y="155" width="115" height="59" rx="7" ry="7" style="stroke: rgb(0%,49%,51%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(91%,95%,95%); fill-rule: evenodd;"/>
+			<text x="104.490966796875" y="190" style="font-family: DejaVu Sans; font-weight: bold; font-size: 15px;fill: rgb(0%,49%,51%); stroke:none;" transform="translate(0,380) scale(1,-1)">J1</text>
+			<text x="97.264892578125" y="169" style="font-family: DejaVu Sans; font-size: 11px;fill: rgb(0%,49%,51%); stroke:none;" transform="translate(0,338) scale(1,-1)">OPEN</text>
+			<rect x="190" y="155" width="115" height="59" rx="7" ry="7" style="stroke: rgb(8%,16%,22%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(8%,16%,22%); fill-rule: evenodd;"/>
+			<text x="230.291748046875" y="190" style="font-family: DejaVu Sans; font-weight: bold; font-size: 15px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,380) scale(1,-1)">USB</text>
+			<text x="221.17626953125" y="169" style="font-family: DejaVu Sans; font-size: 11px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,338) scale(1,-1)">BLOCKED</text>
+			<rect x="325" y="155" width="115" height="59" rx="7" ry="7" style="stroke: rgb(0%,49%,51%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(91%,95%,95%); fill-rule: evenodd;"/>
+			<text x="374.490966796875" y="190" style="font-family: DejaVu Sans; font-weight: bold; font-size: 15px;fill: rgb(0%,49%,51%); stroke:none;" transform="translate(0,380) scale(1,-1)">J2</text>
+			<text x="367.264892578125" y="169" style="font-family: DejaVu Sans; font-size: 11px;fill: rgb(0%,49%,51%); stroke:none;" transform="translate(0,338) scale(1,-1)">OPEN</text>
+			<text x="48" y="127" style="font-family: DejaVu Sans; font-size: 13px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,254) scale(1,-1)">Either bus plug alone traps this state.</text>
+			<text x="48" y="103" style="font-family: DejaVu Sans; font-size: 13px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,206) scale(1,-1)">USB cannot reach first electrical contact.</text>
+			<rect x="485" y="72" width="435" height="205" rx="7" ry="7" style="stroke: rgb(0%,49%,51%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="503" y="248" style="font-family: DejaVu Sans; font-weight: bold; font-size: 21px;fill: rgb(0%,49%,51%); stroke:none;" transform="translate(0,496) scale(1,-1)">SERVICE</text>
+			<rect x="510" y="155" width="115" height="59" rx="7" ry="7" style="stroke: rgb(8%,16%,22%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(8%,16%,22%); fill-rule: evenodd;"/>
+			<text x="559.490966796875" y="190" style="font-family: DejaVu Sans; font-weight: bold; font-size: 15px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,380) scale(1,-1)">J1</text>
+			<text x="541.17626953125" y="169" style="font-family: DejaVu Sans; font-size: 11px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,338) scale(1,-1)">BLOCKED</text>
+			<rect x="645" y="155" width="115" height="59" rx="7" ry="7" style="stroke: rgb(0%,49%,51%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(91%,95%,95%); fill-rule: evenodd;"/>
+			<text x="685.291748046875" y="190" style="font-family: DejaVu Sans; font-weight: bold; font-size: 15px;fill: rgb(0%,49%,51%); stroke:none;" transform="translate(0,380) scale(1,-1)">USB</text>
+			<text x="687.264892578125" y="169" style="font-family: DejaVu Sans; font-size: 11px;fill: rgb(0%,49%,51%); stroke:none;" transform="translate(0,338) scale(1,-1)">OPEN</text>
+			<rect x="780" y="155" width="115" height="59" rx="7" ry="7" style="stroke: rgb(8%,16%,22%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(8%,16%,22%); fill-rule: evenodd;"/>
+			<text x="829.490966796875" y="190" style="font-family: DejaVu Sans; font-weight: bold; font-size: 15px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,380) scale(1,-1)">J2</text>
+			<text x="811.17626953125" y="169" style="font-family: DejaVu Sans; font-size: 11px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,338) scale(1,-1)">BLOCKED</text>
+			<text x="503" y="127" style="font-family: DejaVu Sans; font-size: 13px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,254) scale(1,-1)">An inserted USB plug traps this state.</text>
+			<text x="503" y="103" style="font-family: DejaVu Sans; font-size: 13px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,206) scale(1,-1)">Neither bus plug can reach first contact.</text>
+			<text x="30" y="41" style="font-family: DejaVu Sans; font-size: 12px;fill: rgb(8%,16%,22%); stroke:none;" transform="translate(0,82) scale(1,-1)">State views are functional illustrations, not guard CAD. Captive vertical slider + fixed tunnels + module retainer required.</text>
+			<text x="30" y="21" style="font-family: DejaVu Sans; font-size: 12px;fill: rgb(60%,36%,0%); stroke:none;" transform="translate(0,42) scale(1,-1)">Candidate travel: 16 mm. First-contact / last-break measurements, tolerance analysis and physical tests are pending.</text>
+		</g>
+	</g>
+</svg>

@@ -1,0 +1,556 @@
+{
+  "schema": "spoolwarden.bus-tag-reader.mechanical-packet.v1",
+  "device": "bus-tag-reader",
+  "revision": "B",
+  "status": "engineering_cad_custom_carrier_physical_qualification_required",
+  "units": "mm",
+  "manufacturing_cad_released": false,
+  "interlock_physically_validated": false,
+  "complete_enclosure_fit_validated": false,
+  "coordinate_system": {
+    "origin": "top_left_corner_of_component_side",
+    "x_positive": "toward_column_30",
+    "y_positive": "toward_row_A",
+    "z_positive": "above_component_side"
+  },
+  "board": {
+    "width": 89.0,
+    "height": 52.0,
+    "protoboard_hole_diameter": 1.2,
+    "grid_pitch": 2.54,
+    "column_1_x": 7.67,
+    "row_y": {
+      "J": 12.03,
+      "I": 14.57,
+      "H": 17.11,
+      "G": 19.65,
+      "F": 22.19,
+      "E": 29.81,
+      "D": 32.35,
+      "C": 34.89,
+      "B": 37.43,
+      "A": 39.97
+    },
+    "source": "repository_standard_and_protoboard_tool",
+    "mounting_holes": [
+      {
+        "id": "H1",
+        "type": "M3",
+        "x": 7.75,
+        "y": 26.0,
+        "drill": 3.2,
+        "component_reserve_radius": 2.9,
+        "wire_centre_reserve_radius": 3.5,
+        "copper_keepout_radius": 3.5,
+        "literal_reserves_apply_to": "conditional_literal_protoboard_only"
+      },
+      {
+        "id": "H2",
+        "type": "M3",
+        "x": 81.25,
+        "y": 26.0,
+        "drill": 3.2,
+        "component_reserve_radius": 2.9,
+        "wire_centre_reserve_radius": 3.5,
+        "copper_keepout_radius": 3.5,
+        "literal_reserves_apply_to": "conditional_literal_protoboard_only"
+      },
+      {
+        "id": "H3",
+        "type": "M2",
+        "x": 5.375,
+        "y": 8.25,
+        "drill": 2.2,
+        "component_reserve_radius": 2.0,
+        "wire_centre_reserve_radius": 2.0,
+        "copper_keepout_radius": 2.5,
+        "literal_reserves_apply_to": "conditional_literal_protoboard_only"
+      },
+      {
+        "id": "H4",
+        "type": "M2",
+        "x": 83.625,
+        "y": 8.25,
+        "drill": 2.2,
+        "component_reserve_radius": 2.0,
+        "wire_centre_reserve_radius": 2.0,
+        "copper_keepout_radius": 2.5,
+        "literal_reserves_apply_to": "conditional_literal_protoboard_only"
+      },
+      {
+        "id": "H5",
+        "type": "M2",
+        "x": 5.375,
+        "y": 43.75,
+        "drill": 2.2,
+        "component_reserve_radius": 2.0,
+        "wire_centre_reserve_radius": 2.0,
+        "copper_keepout_radius": 2.5,
+        "literal_reserves_apply_to": "conditional_literal_protoboard_only"
+      },
+      {
+        "id": "H6",
+        "type": "M2",
+        "x": 83.625,
+        "y": 43.75,
+        "drill": 2.2,
+        "component_reserve_radius": 2.0,
+        "wire_centre_reserve_radius": 2.0,
+        "copper_keepout_radius": 2.5,
+        "literal_reserves_apply_to": "conditional_literal_protoboard_only"
+      }
+    ],
+    "fabrication_target": {
+      "copper_layers": 2,
+      "outer_copper_oz": 2,
+      "new_routing_required": false,
+      "new_drc_required": false,
+      "current_path_and_thermal_qualification_complete": false,
+      "inherits_old_board_validation": false,
+      "digital_implementation_status": "Actual Rev B routing and DRC/parity completed; source hashes and reports accompany the hardware files. Physical current/thermal and fit qualification remain pending."
+    },
+    "finished_thickness_target_mm": 1.6,
+    "finished_thickness_tolerance_mm": null,
+    "finished_thickness_measured_mm": null,
+    "mounting_copper_exclusion_policy": {
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "tracks_allowed": false,
+      "vias_allowed": false,
+      "zone_fills_allowed": false,
+      "pads_allowed": false,
+      "existing_boards_permit_pads": true,
+      "pad_exclusion_is_explicit_rev_b_requirement": true,
+      "shared_outline_footprint_contains_mounting_rule_areas": false,
+      "rule_areas_implemented_in_rev_b_pcb": true
+    }
+  },
+  "controller": {
+    "reference": "U1",
+    "family": "ESP32-C3 Super Mini",
+    "variant": "power_row_on_right_when_viewed_from_above_USB_up",
+    "s3_drop_in_qualified": false,
+    "socketed": true,
+    "socket_part_number": null,
+    "mating_pin_part_number": null,
+    "vendor_and_board_revision_frozen": false,
+    "socket_count": 2,
+    "socket_positions_each": 8,
+    "socket_pitch": 2.54,
+    "socket_row_spacing": 15.24,
+    "longitudinal_outline_conflict_resolved": false,
+    "native_usb_mating_face_x_measured": null,
+    "native_usb_mating_face_z_measured": null,
+    "installed_socket_height_range": null,
+    "module_retention_fixture_required": true,
+    "source_dimension_image": {
+      "publisher": "NologoTech",
+      "repository_commit": "bb8a46d2e65789ea287f21ef65e9d9b4587dacbe",
+      "repository_path": "Hardware/ESP32-C3\u5c3a\u5bf8\u56fe.png",
+      "pcb_width": 18.0,
+      "pcb_length": 22.5,
+      "readme_pcb_length": 22.52,
+      "row_spacing": 15.24,
+      "qualifies_other_vendors": false
+    },
+    "kicad_origin": {
+      "x": 36.88,
+      "y": null,
+      "rotation_degrees": 0
+    },
+    "usb_direction": "negative_y",
+    "usb_axis_x_candidate": 44.5,
+    "nominal_body_x_bounds": [
+      35.5,
+      53.5
+    ],
+    "native_usb_mating_face_y_measured": null,
+    "usb_x_offset_from_module_centre_measured": null
+  },
+  "bus_connectors": {
+    "part_number": "Molex 43045-0600",
+    "mating_housing_reference": "Molex 43025-0600",
+    "actual_bambu_cable_qualified": false,
+    "quantity": 2,
+    "positions": 6,
+    "contact_pitch": 3.0,
+    "header_body_width_nominal_primary": 12.65,
+    "stock_kicad_fab_width": 13.15,
+    "footprint_width_discrepancy_resolved": false,
+    "bare_mating_housing_width": 9.85,
+    "bare_mating_housing_width_tolerance": {
+      "plus": 0.35,
+      "minus": 0.25
+    },
+    "local_edge_to_retention_max": 10.16,
+    "stock_footprint_front_to_peg_distance": 4.6,
+    "passthrough_contact_mapping": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        6,
+        6
+      ]
+    ],
+    "passthrough_allowed_on_protoboard_power_rails": false,
+    "mounted_directly_on_custom_carrier": true,
+    "passthrough_on_dedicated_custom_pcb_paths": true,
+    "additional_branch_connector_added": false,
+    "ports": [
+      {
+        "id": "J1",
+        "direction": "negative_y",
+        "axis_x_candidate": 20.0,
+        "front_y_candidate": 0.0,
+        "front_y_qualified": false,
+        "installed_mating_axis_z": null,
+        "nominal_body_x_bounds": [
+          13.675,
+          26.325
+        ],
+        "nominal_gap_to_c3_body": 9.175
+      },
+      {
+        "id": "J2",
+        "direction": "negative_y",
+        "axis_x_candidate": 69.0,
+        "front_y_candidate": 0.0,
+        "front_y_qualified": false,
+        "installed_mating_axis_z": null,
+        "nominal_body_x_bounds": [
+          62.675,
+          75.325
+        ],
+        "nominal_gap_to_c3_body": 9.175
+      }
+    ],
+    "passthrough_current_and_temperature_qualification_complete": false
+  },
+  "interlock": {
+    "mechanism": "one_captive_translating_mask_with_fixed_escutcheon",
+    "travel_axis": "z",
+    "travel_candidate": 16.0,
+    "travel_qualified": false,
+    "state_bus_q": 0.0,
+    "state_service_q_candidate": 16.0,
+    "detents_are_not_exclusion_element": true,
+    "hard_end_stops_required": true,
+    "both_guides_captive_required": true,
+    "fixed_tunnels_prevent_bypass_required": true,
+    "positive_module_retention_required": true,
+    "mask_thickness": null,
+    "guide_clearance": null,
+    "end_stop_dimensions": null,
+    "material_and_process": null,
+    "declared_operating_force_N": null,
+    "declared_abuse_force_N": null,
+    "wear_cycle_requirement": null,
+    "rigid_mating_region_blocking_planes": {
+      "J1_y": null,
+      "J2_y": null,
+      "USB_y": null
+    },
+    "baseline_single_blocking_plane_requires_measured_face_alignment": true,
+    "flexible_wire_as_only_obstruction_allowed": false,
+    "unknown_overmold_as_only_obstruction_allowed": false,
+    "aperture_candidates": [
+      {
+        "id": "J1",
+        "height_z": 14.0,
+        "qualified": false,
+        "width_along_port_row": 14.0
+      },
+      {
+        "id": "J2",
+        "height_z": 14.0,
+        "qualified": false,
+        "width_along_port_row": 14.0
+      },
+      {
+        "id": "USB",
+        "height_z": 10.0,
+        "qualified": false,
+        "width_along_port_row": 16.0
+      }
+    ],
+    "minimum_residual_axial_margin_target": 1.0,
+    "residual_margin_is_project_target_not_manufacturer_rating": true,
+    "equations": {
+      "bus_max_motion": "q_bus_max_i = (H_i - h_i)/2 + E_i",
+      "usb_earliest_admission": "q_usb_min = T - (H_usb - h_usb)/2 - E_usb",
+      "transverse_acceptance": "q_bus_max_i < q_usb_min for each i in [J1, J2]",
+      "travel_constraint": "T > (H_i-h_i)/2 + (H_usb-h_usb)/2 + E_i + E_usb for each bus port",
+      "axial_acceptance": "d_block_max + 1.0 <= d_first_contact_min for every blocked port",
+      "contact_invariant": "C_usb AND (C_J1 OR C_J2) = false for all slider and plug positions",
+      "remaining_deadband": "D_i = q_usb_min - q_bus_max_i; D_i > 0 for each bus port after all worst-case terms"
+    },
+    "equation_parameters": {
+      "T": "total slider travel",
+      "H_i": "maximum manufactured aperture height",
+      "h_i": "minimum rigid section height at blocking plane while any relevant contact remains closed",
+      "E_i": "worst-case added Z motion from tolerances, guide play, tilt, angle, wear and deflection",
+      "d_first_contact_min": "earliest electrical contact insertion depth across qualified samples and approaches",
+      "d_block_max": "greatest blocked insertion depth under qualified force and worst permitted deflection"
+    },
+    "measurements": {
+      "J1_h": null,
+      "J2_h": null,
+      "USB_h": null,
+      "J1_E": null,
+      "J2_E": null,
+      "USB_E": null,
+      "J1_first_contact_min": null,
+      "J2_first_contact_min": null,
+      "USB_first_contact_min": null,
+      "J1_last_break_depth": null,
+      "J2_last_break_depth": null,
+      "USB_last_break_depth": null,
+      "J1_block_max": null,
+      "J2_block_max": null,
+      "USB_block_max": null
+    },
+    "state_requirements": [
+      {
+        "state": "BUS",
+        "J1_accessible": true,
+        "J2_accessible": true,
+        "USB_accessible": false,
+        "J1_alone_traps_state": true,
+        "J2_alone_traps_state": true
+      },
+      {
+        "state": "SERVICE",
+        "J1_accessible": false,
+        "J2_accessible": false,
+        "USB_accessible": true,
+        "USB_traps_state": true
+      }
+    ],
+    "mechanical_exclusion_independent_of_power": true,
+    "must_trap_before_first_contact": true,
+    "must_remain_trapped_until_last_contact_opens": true,
+    "swept_solid_and_physical_tests_required_in_addition_to_rectangle_equations": true,
+    "port_row_axis": "x",
+    "nominal_neighbouring_aperture_web_x": 9.5
+  },
+  "qualification": {
+    "status": "all_physical_tests_pending",
+    "fixture": "unpowered contact continuity fixture isolated from printer and USB host",
+    "requirements": [
+      "J1 alone fully and partially inserted",
+      "J2 alone fully and partially inserted",
+      "both bus plugs and removal of either one",
+      "USB first in both orientations",
+      "each bus plug first with attempted USB insertion",
+      "every intermediate slider position",
+      "first make and last break separately for all contacts",
+      "minimum rigid plug sections and maximum admitted plug envelopes",
+      "qualified insertion angles and intended right-angle cable variants",
+      "worst-case manufacturing tolerance, guide play, elastic deflection and wear",
+      "module retained against lift, extraction and tilt",
+      "partial module seating cannot be accepted as completed assembly",
+      "all mounting hole reserves, screw heads and insertion sweeps",
+      "latch release, cable bend space and absence of terminal side load",
+      "slider and guard cannot be removed during normal connected operation"
+    ],
+    "qualified_bambu_cables": [],
+    "qualified_usb_cables": [],
+    "minimum_recorded_transverse_margin": null,
+    "minimum_recorded_axial_margin": null
+  },
+  "diagnostic_consequences": {
+    "simultaneous_live_bus_and_native_usb_allowed": false,
+    "live_capture_transport": "Wi-Fi or separately designed interface",
+    "usb_snapshot_export_requires_prior_nonvolatile_save": true,
+    "ram_capture_survives_bus_to_usb_power_transition": false
+  },
+  "sources": [
+    {
+      "id": "M1",
+      "publisher": "Molex",
+      "document": "SD-43045-001 revision H1",
+      "url": "https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/430/43045/430450600_sd.pdf"
+    },
+    {
+      "id": "M2",
+      "publisher": "Molex",
+      "document": "430250000-SD revision A",
+      "url": "https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/430/43025/430250600_sd.pdf"
+    },
+    {
+      "id": "M3",
+      "publisher": "Molex",
+      "document": "430450001-AS revision A1, especially page 12",
+      "url": "https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/applicationspecificationspdf/430/43045/430450001-AS-000.pdf"
+    },
+    {
+      "id": "N1",
+      "publisher": "NologoTech",
+      "document": "ESP32-C3 Super Mini product documentation",
+      "url": "https://www.nologo.tech/product/esp32/esp32c3/esp32c3supermini/esp32C3SuperMini.html"
+    },
+    {
+      "id": "N2",
+      "publisher": "NologoTech",
+      "document": "Hardware dimension image at pinned source commit",
+      "url": "https://github.com/NologoTech/ESP32C3-Supermini/tree/bb8a46d2e65789ea287f21ef65e9d9b4587dacbe"
+    },
+    {
+      "id": "R1",
+      "path": "standard.md",
+      "url": "https://github.com/thompsonfabco/Spoolwarden-Hardware/blob/design/bus-tag-reader/standard.md"
+    },
+    {
+      "id": "R2",
+      "path": "tools/protoboard.py",
+      "url": "https://github.com/thompsonfabco/Spoolwarden-Hardware/blob/design/bus-tag-reader/tools/protoboard.py"
+    },
+    {
+      "id": "R3",
+      "path": "kicad/spoolwarden.pretty/ESP32-C3_SuperMini_Socket.kicad_mod",
+      "url": "https://github.com/thompsonfabco/Spoolwarden-Hardware/blob/design/bus-tag-reader/kicad/spoolwarden.pretty/ESP32-C3_SuperMini_Socket.kicad_mod"
+    },
+    {
+      "id": "R4",
+      "path": "kicad/spoolwarden.pretty/ElectroCookie_Full.kicad_mod",
+      "url": "https://github.com/thompsonfabco/Spoolwarden-Hardware/blob/design/bus-tag-reader/kicad/spoolwarden.pretty/ElectroCookie_Full.kicad_mod"
+    },
+    {
+      "id": "R5",
+      "path": "devices/printer-station/kicad/printer-station.kicad_pcb",
+      "url": "https://github.com/thompsonfabco/Spoolwarden-Hardware/blob/design/bus-tag-reader/devices/printer-station/kicad/printer-station.kicad_pcb"
+    },
+    {
+      "id": "R6",
+      "path": "devices/intake-panel/kicad/intake-panel.kicad_pcb",
+      "url": "https://github.com/thompsonfabco/Spoolwarden-Hardware/blob/design/bus-tag-reader/devices/intake-panel/kicad/intake-panel.kicad_pcb"
+    }
+  ],
+  "layout_selection": {
+    "selected": "custom_pcb_standard_outline",
+    "interpretation": "standard protoboard layout means 89 x 52 mm outline and exact six mounting holes; custom copper permitted",
+    "user_confirmed": false,
+    "literal_protoboard_is_conditional_appendix_only": true
+  },
+  "literal_protoboard_appendix": {
+    "selected": false,
+    "released_alternate_build": false,
+    "new_branch_connector_in_selected_bom": false,
+    "controller_placement": {
+      "gpio_pin_1_to_8_holes": [
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C9",
+        "C10",
+        "C11"
+      ],
+      "power_pin_9_to_16_holes": [
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11"
+      ],
+      "kicad_origin": {
+        "x": 15.29,
+        "y": 34.89,
+        "rotation_degrees": 90
+      },
+      "usb_direction": "negative_x",
+      "axis_y": 27.27,
+      "nominal_body_y_bounds": [
+        18.27,
+        36.27
+      ],
+      "footprint_body_x_bounds_assumed": [
+        12.92,
+        35.44
+      ],
+      "renderer_body_x_bounds_assumed": [
+        11.79,
+        34.31
+      ]
+    },
+    "bus_feasibility": {
+      "raised_secured_breakouts_required_by_candidate": true,
+      "separate_riser_count": 2,
+      "rear_u_shaped_adapter_near_antenna_allowed": false,
+      "risers_and_fixture_are_required_assembly_parts": true,
+      "risers_and_fixture_within_board_plan_projection_required": true,
+      "local_riser_edge_at_mating_face_required": true,
+      "riser_rear_mechanical_anchors_required": true,
+      "riser_latch_release_clearance_required": true,
+      "riser_antenna_exclusion_qualified": false,
+      "breakout_part_or_cad": null,
+      "main_board_insertion_sweep_validated": false,
+      "passthrough_uses_direct_six_conductor_harness": true,
+      "power_and_return_wire_candidate_AWG": 20,
+      "rs485_pair_twisted_required": true,
+      "ports": [
+        {
+          "id": "J1",
+          "direction": "negative_x",
+          "axis_y_candidate": 10.5,
+          "front_x": null,
+          "breakout_z": null,
+          "nominal_body_y_bounds": [
+            4.175,
+            16.825
+          ],
+          "nominal_gap_to_c3_body": 1.445
+        },
+        {
+          "id": "J2",
+          "direction": "negative_x",
+          "axis_y_candidate": 44.0,
+          "front_x": null,
+          "breakout_z": null,
+          "nominal_body_y_bounds": [
+            37.675,
+            50.325
+          ],
+          "nominal_gap_to_c3_body": 1.405
+        }
+      ]
+    },
+    "nominal_neighbouring_aperture_web_y": 1.77,
+    "nominal_j2_aperture_to_board_edge_y": 1.0,
+    "additional_design_required": "riser procurement, local branch interface, strain relief and 3D clearance before a literal build exists"
+  },
+  "cad_implementation": {
+    "native_project": "../kicad-rev-b/bus-tag-reader-rev-b.kicad_pro",
+    "mechanical_source": "board-design/mechanical/build_guard.py",
+    "candidate_parameters": "board-design/mechanical/parameters.json",
+    "placement_assumptions": "../kicad-rev-b/placement-assumptions.json",
+    "digital_evidence": "board-design/reports/cad-status.json",
+    "measured_geometry_is_distinct_from_candidate_geometry": true,
+    "manufacturing_release": false,
+    "physical_tests": "USER_FINAL / NOT_RUN / QUEUED_FOR_FINAL"
+  }
+}

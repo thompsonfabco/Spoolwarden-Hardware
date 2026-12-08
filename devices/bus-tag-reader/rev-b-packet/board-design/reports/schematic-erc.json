@@ -1,0 +1,61 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-08T16:48:38",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/93328cd0-6e77-56ac-ad0e-b3758f457115",
+            "violations": []
+        },
+        {
+            "path": "/24 V to 5 V/",
+            "uuid_path": "/93328cd0-6e77-56ac-ad0e-b3758f457115/8b74aef5-21ea-51b6-975b-f71ffb169990",
+            "violations": []
+        },
+        {
+            "path": "/3.3 V supply/",
+            "uuid_path": "/93328cd0-6e77-56ac-ad0e-b3758f457115/8471b083-7796-5712-84ff-6dbc467e1da0",
+            "violations": []
+        },
+        {
+            "path": "/ESP32-C3/",
+            "uuid_path": "/93328cd0-6e77-56ac-ad0e-b3758f457115/a99fc0d5-67b0-5099-ba0d-d3994c745156",
+            "violations": []
+        },
+        {
+            "path": "/User interface/",
+            "uuid_path": "/93328cd0-6e77-56ac-ad0e-b3758f457115/deb4c469-5688-5d8b-87c9-804a593f28ef",
+            "violations": []
+        },
+        {
+            "path": "/I2C isolation/",
+            "uuid_path": "/93328cd0-6e77-56ac-ad0e-b3758f457115/000f7293-52e2-5958-81d4-4de50e5f1cef",
+            "violations": []
+        }
+    ],
+    "source": "bus-tag-reader-rev-b.kicad_sch"
+}

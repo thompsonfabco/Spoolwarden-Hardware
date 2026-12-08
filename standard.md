@@ -25,6 +25,24 @@ Pin rules:
 - A load a GPIO pin can't drive directly goes through an N-MOSFET with a 220 Ω gate resistor and a 100 kΩ gate
   pull-down, so it stays off during reset. The Weigh Station display's LED stages are built this way.
 
+### Bus Tag Reader profile
+
+The separate [`bus-tag-reader` rev B design](devices/bus-tag-reader/rev-b-packet/README.md) uses a socketed,
+power-right ESP32-C3 Super Mini on the standard 89 × 52 mm outline and M2/M3 mounting-hole pattern.
+Its normal supply is regulated from a protected nominal 24 V bus branch. Two six-contact Micro-Fit 3.0
+connector candidates provide passive passthrough, with a hardware-disabled RS-485 transmitter for reception.
+
+The Super Mini's native USB port is available only in SERVICE mode with both Bambu cables disconnected;
+USB may power the MCU for service. The mechanical interlock must prevent USB electrical connection while
+either Bambu cable is present and prevent either Bambu cable's electrical connection while USB is present.
+The local bus supply must block reverse current from USB-powered service. The Super Mini's 3V3 output
+must never be paralleled with another regulator output. The packet defines the separate supply domains
+and their power-state requirements.
+
+These power and service rules apply to `bus-tag-reader` only. Its peripheral harness pin orders retain
+the Tag Reader's documented PN532, OLED, encoder and buzzer connections, including the OLED's SCL/SDA order.
+The earlier integrated-module rev A CAD is retained as a superseded reference and is not the rev B build.
+
 ### Audio
 
 A Spoolwarden-built device with a speaker uses a MAX98357 I2S amplifier, a breakout board or the MAX98357A chip on a custom

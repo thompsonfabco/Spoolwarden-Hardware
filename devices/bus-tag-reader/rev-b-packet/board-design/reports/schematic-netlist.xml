@@ -1,0 +1,3081 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/workspace/scratch/96e6ac3a2804/Spoolwarden-Hardware/devices/bus-tag-reader/kicad-rev-b/bus-tag-reader-rev-b.kicad_sch</source>
+    <date>2026-12-08T16:48:37</date>
+    <tool>Eeschema 10.0.8</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>Bus pass-through and receive-only tap</title>
+        <company>Spoolwarden</company>
+        <rev>B CAD</rev>
+        <date/>
+        <source>bus-tag-reader-rev-b.kicad_sch</source>
+        <comment number="1" value="Engineering CAD - physical qualification pending"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="2" name="/24 V to 5 V/" tstamps="/8b74aef5-21ea-51b6-975b-f71ffb169990/">
+      <title_block>
+        <title>Protected 24 V branch to 5 V</title>
+        <company>Spoolwarden</company>
+        <rev>B CAD</rev>
+        <date/>
+        <source>power.kicad_sch</source>
+        <comment number="1" value="Engineering CAD - physical qualification pending"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="3" name="/3.3 V supply/" tstamps="/8471b083-7796-5712-84ff-6dbc467e1da0/">
+      <title_block>
+        <title>Independent peripheral 3.3 V supply</title>
+        <company>Spoolwarden</company>
+        <rev>B CAD</rev>
+        <date/>
+        <source>logic-power.kicad_sch</source>
+        <comment number="1" value="Engineering CAD - physical qualification pending"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="4" name="/ESP32-C3/" tstamps="/a99fc0d5-67b0-5099-ba0d-d3994c745156/">
+      <title_block>
+        <title>Socketed C3, source isolation and bus presence</title>
+        <company>Spoolwarden</company>
+        <rev>B CAD</rev>
+        <date/>
+        <source>controller.kicad_sch</source>
+        <comment number="1" value="Engineering CAD - physical qualification pending"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="5" name="/User interface/" tstamps="/deb4c469-5688-5d8b-87c9-804a593f28ef/">
+      <title_block>
+        <title>NFC, display, encoder and buzzer</title>
+        <company>Spoolwarden</company>
+        <rev>B CAD</rev>
+        <date/>
+        <source>user-interface.kicad_sch</source>
+        <comment number="1" value="Engineering CAD - physical qualification pending"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="6" name="/I2C isolation/" tstamps="/000f7293-52e2-5958-81d4-4de50e5f1cef/">
+      <title_block>
+        <title>I2C isolation between independent power domains</title>
+        <company>Spoolwarden</company>
+        <rev>B CAD</rev>
+        <date/>
+        <source>i2c-isolation.kicad_sch</source>
+        <comment number="1" value="Engineering CAD - physical qualification pending"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C20">
+      <value>100nF 16V X7R</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <datasheet>https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA</datasheet>
+      <fields>
+        <field name="Design_note">Exact selected part reused from C5. 50 V selected rating exceeds the schematic 16 V minimum, with the same 0603 footprint.</field>
+        <field name="MPN">C1608X7R1H104K080AA</field>
+        <field name="manufacturer">TDK</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet">https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_C20" description=""/>
+      <property name="Design_note" value="Exact selected part reused from C5. 50 V selected rating exceeds the schematic 16 V minimum, with the same 0603 footprint."/>
+      <property name="MPN" value="C1608X7R1H104K080AA"/>
+      <property name="manufacturer" value="TDK"/>
+      <property name="Sheetname" value="bus-tag-reader-rev-b"/>
+      <property name="Sheetfile" value="bus-tag-reader-rev-b.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c32ff5bd-7e4e-5c61-b98d-4683eadda356</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J1">
+      <value>43045-0600 / BUS</value>
+      <footprint>Connector_Molex:Molex_Micro-Fit_3.0_43045-0600_2x03_P3.00mm_Horizontal</footprint>
+      <datasheet>https://www.molex.com/en-us/products/part-detail/43045-0600</datasheet>
+      <fields>
+        <field name="Design_note">Selected connector; actual Bambu cable mating, orientation and cable-chain mapping are UNVALIDATED. All six contacts pass straight through.</field>
+        <field name="MPN">43045-0600</field>
+        <field name="manufacturer">Molex</field>
+        <field name="Footprint">Connector_Molex:Molex_Micro-Fit_3.0_43045-0600_2x03_P3.00mm_Horizontal</field>
+        <field name="Datasheet">https://www.molex.com/en-us/products/part-detail/43045-0600</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_J1" description=""/>
+      <property name="Design_note" value="Selected connector; actual Bambu cable mating, orientation and cable-chain mapping are UNVALIDATED. All six contacts pass straight through."/>
+      <property name="MPN" value="43045-0600"/>
+      <property name="manufacturer" value="Molex"/>
+      <property name="Sheetname" value="bus-tag-reader-rev-b"/>
+      <property name="Sheetfile" value="bus-tag-reader-rev-b.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9567a0e2-8416-515d-b087-997818bc7a8e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J2">
+      <value>43045-0600 / BUS</value>
+      <footprint>Connector_Molex:Molex_Micro-Fit_3.0_43045-0600_2x03_P3.00mm_Horizontal</footprint>
+      <datasheet>https://www.molex.com/en-us/products/part-detail/43045-0600</datasheet>
+      <fields>
+        <field name="Design_note">Selected connector; actual Bambu cable mating, orientation and cable-chain mapping are UNVALIDATED. All six contacts pass straight through.</field>
+        <field name="MPN">43045-0600</field>
+        <field name="manufacturer">Molex</field>
+        <field name="Footprint">Connector_Molex:Molex_Micro-Fit_3.0_43045-0600_2x03_P3.00mm_Horizontal</field>
+        <field name="Datasheet">https://www.molex.com/en-us/products/part-detail/43045-0600</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_J2" description=""/>
+      <property name="Design_note" value="Selected connector; actual Bambu cable mating, orientation and cable-chain mapping are UNVALIDATED. All six contacts pass straight through."/>
+      <property name="MPN" value="43045-0600"/>
+      <property name="manufacturer" value="Molex"/>
+      <property name="Sheetname" value="bus-tag-reader-rev-b"/>
+      <property name="Sheetfile" value="bus-tag-reader-rev-b.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5a592804-aa39-57ce-8611-fa246db1558e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R20">
+      <value>33R</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Design_note">Values are purchase requirements, not ratings of an already selected manufacturer part.</field>
+        <field name="MPN">UNQUALIFIED</field>
+        <field name="manufacturer">UNQUALIFIED</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_R20" description=""/>
+      <property name="Design_note" value="Values are purchase requirements, not ratings of an already selected manufacturer part."/>
+      <property name="MPN" value="UNQUALIFIED"/>
+      <property name="manufacturer" value="UNQUALIFIED"/>
+      <property name="Sheetname" value="bus-tag-reader-rev-b"/>
+      <property name="Sheetfile" value="bus-tag-reader-rev-b.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0ec45ecd-dd97-5dc4-893d-65d047ea3898</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R40">
+      <value>0R QUALIFICATION / DNP</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <datasheet>https://www.vishay.com/docs/20043/crcwhpe3.pdf</datasheet>
+      <fields>
+        <field name="Design_note">Exact selected part reused from R1.  Initial qualification link intentionally omitted; all six J1-J2 passthrough contacts remain connected by PCB copper. No printer connection until this packet's mating, pin-map and electrical qualification gates are complete.</field>
+        <field name="MPN">CRCW12060000Z0EAHP</field>
+        <field name="manufacturer">Vishay</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet">https://www.vishay.com/docs/20043/crcwhpe3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_R40" description=""/>
+      <property name="Design_note" value="Exact selected part reused from R1.  Initial qualification link intentionally omitted; all six J1-J2 passthrough contacts remain connected by PCB copper. No printer connection until this packet's mating, pin-map and electrical qualification gates are complete."/>
+      <property name="MPN" value="CRCW12060000Z0EAHP"/>
+      <property name="manufacturer" value="Vishay"/>
+      <property name="Sheetname" value="bus-tag-reader-rev-b"/>
+      <property name="Sheetfile" value="bus-tag-reader-rev-b.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6fabf77d-9847-57bb-9d77-7c46d0e0a333</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R41">
+      <value>0R QUALIFICATION / DNP</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <datasheet>https://www.vishay.com/docs/20043/crcwhpe3.pdf</datasheet>
+      <fields>
+        <field name="Design_note">Exact selected part reused from R1.  Initial qualification link intentionally omitted; all six J1-J2 passthrough contacts remain connected by PCB copper. No printer connection until this packet's mating, pin-map and electrical qualification gates are complete.</field>
+        <field name="MPN">CRCW12060000Z0EAHP</field>
+        <field name="manufacturer">Vishay</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet">https://www.vishay.com/docs/20043/crcwhpe3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_R41" description=""/>
+      <property name="Design_note" value="Exact selected part reused from R1.  Initial qualification link intentionally omitted; all six J1-J2 passthrough contacts remain connected by PCB copper. No printer connection until this packet's mating, pin-map and electrical qualification gates are complete."/>
+      <property name="MPN" value="CRCW12060000Z0EAHP"/>
+      <property name="manufacturer" value="Vishay"/>
+      <property name="Sheetname" value="bus-tag-reader-rev-b"/>
+      <property name="Sheetfile" value="bus-tag-reader-rev-b.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f213f1a3-5898-56e7-8f75-df95a0f1b2b0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R42">
+      <value>10R QUALIFICATION / DNP</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Design_note">Values are purchase requirements, not ratings of an already selected manufacturer part. Initial qualification link intentionally omitted; all six J1-J2 passthrough contacts remain connected by PCB copper. No printer connection until this packet's mating, pin-map and electrical qualification gates are complete.</field>
+        <field name="MPN">UNQUALIFIED</field>
+        <field name="manufacturer">UNQUALIFIED</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_R42" description=""/>
+      <property name="Design_note" value="Values are purchase requirements, not ratings of an already selected manufacturer part. Initial qualification link intentionally omitted; all six J1-J2 passthrough contacts remain connected by PCB copper. No printer connection until this packet's mating, pin-map and electrical qualification gates are complete."/>
+      <property name="MPN" value="UNQUALIFIED"/>
+      <property name="manufacturer" value="UNQUALIFIED"/>
+      <property name="Sheetname" value="bus-tag-reader-rev-b"/>
+      <property name="Sheetfile" value="bus-tag-reader-rev-b.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5cbef1ae-c454-5f30-8618-909dc34d037b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R43">
+      <value>10R QUALIFICATION / DNP</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Design_note">Values are purchase requirements, not ratings of an already selected manufacturer part. Initial qualification link intentionally omitted; all six J1-J2 passthrough contacts remain connected by PCB copper. No printer connection until this packet's mating, pin-map and electrical qualification gates are complete.</field>
+        <field name="MPN">UNQUALIFIED</field>
+        <field name="manufacturer">UNQUALIFIED</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_R43" description=""/>
+      <property name="Design_note" value="Values are purchase requirements, not ratings of an already selected manufacturer part. Initial qualification link intentionally omitted; all six J1-J2 passthrough contacts remain connected by PCB copper. No printer connection until this packet's mating, pin-map and electrical qualification gates are complete."/>
+      <property name="MPN" value="UNQUALIFIED"/>
+      <property name="manufacturer" value="UNQUALIFIED"/>
+      <property name="Sheetname" value="bus-tag-reader-rev-b"/>
+      <property name="Sheetfile" value="bus-tag-reader-rev-b.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a2e06170-7804-5351-adf4-1d5d6540416a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U4">
+      <value>THVD1450DR / RX only</value>
+      <footprint>Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/thvd1450.pdf</datasheet>
+      <fields>
+        <field name="Design_note">Pins 2 /RE, 3 DE and 4 D are tied to GND; no MCU transmitter path. No bus termination or bias resistors are fitted.</field>
+        <field name="MPN">THVD1450DR</field>
+        <field name="manufacturer">Texas Instruments</field>
+        <field name="Footprint">Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/thvd1450.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_U4" description=""/>
+      <property name="Design_note" value="Pins 2 /RE, 3 DE and 4 D are tied to GND; no MCU transmitter path. No bus termination or bias resistors are fitted."/>
+      <property name="MPN" value="THVD1450DR"/>
+      <property name="manufacturer" value="Texas Instruments"/>
+      <property name="Sheetname" value="bus-tag-reader-rev-b"/>
+      <property name="Sheetfile" value="bus-tag-reader-rev-b.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>623cb1be-aae4-5caf-b150-ed5a4632f920</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="7"/>
+            <pin num="6"/>
+            <pin num="2"/>
+            <pin num="8"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C1">
+      <value>2.2uF 100V X7R</value>
+      <footprint>Capacitor_SMD:C_1210_3225Metric</footprint>
+      <datasheet>https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R2A225K230AB</datasheet>
+      <fields>
+        <field name="Design_note">X7R; qualify effective capacitance and output transient behavior</field>
+        <field name="MPN">C3225X7R2A225K230AB</field>
+        <field name="manufacturer">TDK</field>
+        <field name="Footprint">Capacitor_SMD:C_1210_3225Metric</field>
+        <field name="Datasheet">https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R2A225K230AB</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_C1" description=""/>
+      <property name="Design_note" value="X7R; qualify effective capacitance and output transient behavior"/>
+      <property name="MPN" value="C3225X7R2A225K230AB"/>
+      <property name="manufacturer" value="TDK"/>
+      <property name="Sheetname" value="24 V to 5 V"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <sheetpath names="/24 V to 5 V/" tstamps="/8b74aef5-21ea-51b6-975b-f71ffb169990/"/>
+      <tstamps>03ca64fa-ac34-5712-a1de-3d892356c98d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C2">
+      <value>2.2uF 100V X7R</value>
+      <footprint>Capacitor_SMD:C_1210_3225Metric</footprint>
+      <datasheet>https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R2A225K230AB</datasheet>
+      <fields>
+        <field name="Design_note">X7R; qualify effective capacitance and output transient behavior</field>
+        <field name="MPN">C3225X7R2A225K230AB</field>
+        <field name="manufacturer">TDK</field>
+        <field name="Footprint">Capacitor_SMD:C_1210_3225Metric</field>
+        <field name="Datasheet">https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R2A225K230AB</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_C2" description=""/>
+      <property name="Design_note" value="X7R; qualify effective capacitance and output transient behavior"/>
+      <property name="MPN" value="C3225X7R2A225K230AB"/>
+      <property name="manufacturer" value="TDK"/>
+      <property name="Sheetname" value="24 V to 5 V"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <sheetpath names="/24 V to 5 V/" tstamps="/8b74aef5-21ea-51b6-975b-f71ffb169990/"/>
+      <tstamps>df3391ed-73fd-58f1-9f46-67921d0ae130</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C3">
+      <value>220nF 100V X7R</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <datasheet>https://search.kemet.com/component-documentation/download/specsheet/C0805C224K1RACTU</datasheet>
+      <fields>
+        <field name="Design_note">Manufacturer part-specific sheet confirms 220 nF 100 V X7R 0805; place directly at U2 VIN and PGND</field>
+        <field name="MPN">C0805C224K1RACTU</field>
+        <field name="manufacturer">KEMET</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet">https://search.kemet.com/component-documentation/download/specsheet/C0805C224K1RACTU</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_C3" description=""/>
+      <property name="Design_note" value="Manufacturer part-specific sheet confirms 220 nF 100 V X7R 0805; place directly at U2 VIN and PGND"/>
+      <property name="MPN" value="C0805C224K1RACTU"/>
+      <property name="manufacturer" value="KEMET"/>
+      <property name="Sheetname" value="24 V to 5 V"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <sheetpath names="/24 V to 5 V/" tstamps="/8b74aef5-21ea-51b6-975b-f71ffb169990/"/>
+      <tstamps>22d5d773-6c5c-51c9-b664-4357fcad0a42</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C4">
+      <value>1uF 16V X7R</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <datasheet>https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1C105K080AC</datasheet>
+      <fields>
+        <field name="Design_note">X7R; qualify effective capacitance and output transient behavior</field>
+        <field name="MPN">C1608X7R1C105K080AC</field>
+        <field name="manufacturer">TDK</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet">https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1C105K080AC</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_C4" description=""/>
+      <property name="Design_note" value="X7R; qualify effective capacitance and output transient behavior"/>
+      <property name="MPN" value="C1608X7R1C105K080AC"/>
+      <property name="manufacturer" value="TDK"/>
+      <property name="Sheetname" value="24 V to 5 V"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <sheetpath names="/24 V to 5 V/" tstamps="/8b74aef5-21ea-51b6-975b-f71ffb169990/"/>
+      <tstamps>0b071615-4af5-5d0c-9fec-b8aa4caee613</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C5">
+      <value>100nF 50V X7R</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <datasheet>https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA</datasheet>
+      <fields>
+        <field name="Design_note">X7R; qualify effective capacitance and output transient behavior</field>
+        <field name="MPN">C1608X7R1H104K080AA</field>
+        <field name="manufacturer">TDK</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet">https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_C5" description=""/>
+      <property name="Design_note" value="X7R; qualify effective capacitance and output transient behavior"/>
+      <property name="MPN" value="C1608X7R1H104K080AA"/>
+      <property name="manufacturer" value="TDK"/>
+      <property name="Sheetname" value="24 V to 5 V"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <sheetpath names="/24 V to 5 V/" tstamps="/8b74aef5-21ea-51b6-975b-f71ffb169990/"/>
+      <tstamps>452ae481-9dbc-5a58-b73f-596cc4ffe946</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C6">
+      <value>22uF 25V X7R</value>
+      <footprint>Capacitor_SMD:C_1210_3225Metric</footprint>
+      <datasheet>https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E226M250AB</datasheet>
+      <fields>
+        <field name="Design_note">X7R; qualify effective capacitance and output transient behavior</field>
+        <field name="MPN">C3225X7R1E226M250AB</field>
+        <field name="manufacturer">TDK</field>
+        <field name="Footprint">Capacitor_SMD:C_1210_3225Metric</field>
+        <field name="Datasheet">https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E226M250AB</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_C6" description=""/>
+      <property name="Design_note" value="X7R; qualify effective capacitance and output transient behavior"/>
+      <property name="MPN" value="C3225X7R1E226M250AB"/>
+      <property name="manufacturer" value="TDK"/>
+      <property name="Sheetname" value="24 V to 5 V"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <sheetpath names="/24 V to 5 V/" tstamps="/8b74aef5-21ea-51b6-975b-f71ffb169990/"/>
+      <tstamps>29018f83-298e-51eb-a39c-806e4952dabd</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C7">
+      <value>22uF 25V X7R</value>
+      <footprint>Capacitor_SMD:C_1210_3225Metric</footprint>
+      <datasheet>https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E226M250AB</datasheet>
+      <fields>
+        <field name="Design_note">X7R; qualify effective capacitance and output transient behavior</field>
+        <field name="MPN">C3225X7R1E226M250AB</field>
+        <field name="manufacturer">TDK</field>
+        <field name="Footprint">Capacitor_SMD:C_1210_3225Metric</field>
+        <field name="Datasheet">https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E226M250AB</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_C7" description=""/>
+      <property name="Design_note" value="X7R; qualify effective capacitance and output transient behavior"/>
+      <property name="MPN" value="C3225X7R1E226M250AB"/>
+      <property name="manufacturer" value="TDK"/>
+      <property name="Sheetname" value="24 V to 5 V"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <sheetpath names="/24 V to 5 V/" tstamps="/8b74aef5-21ea-51b6-975b-f71ffb169990/"/>
+      <tstamps>bcd513e3-c965-5c4d-b170-8b3fdefabf58</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D1">
+      <value>PMEG10010ELRX</value>
+      <footprint>Diode_SMD:Nexperia_CFP3_SOD-123W</footprint>
+      <datasheet>https://assets.nexperia.com/documents/data-sheet/PMEG10010ELR.pdf</datasheet>
+      <fields>
+        <field name="Design_note">Local reverse-polarity protection; cathode stripe marks pin 1</field>
+        <field name="MPN">PMEG10010ELRX</field>
+        <field name="manufacturer">Nexperia</field>
+        <field name="Footprint">Diode_SMD:Nexperia_CFP3_SOD-123W</field>
+        <field name="Datasheet">https://assets.nexperia.com/documents/data-sheet/PMEG10010ELR.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_D1" description=""/>
+      <property name="Design_note" value="Local reverse-polarity protection; cathode stripe marks pin 1"/>
+      <property name="MPN" value="PMEG10010ELRX"/>
+      <property name="manufacturer" value="Nexperia"/>
+      <property name="Sheetname" value="24 V to 5 V"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <sheetpath names="/24 V to 5 V/" tstamps="/8b74aef5-21ea-51b6-975b-f71ffb169990/"/>
+      <tstamps>a78450cc-0090-5fa3-b886-2c8e69a7c562</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D2">
+      <value>SMBJ33A-13-F</value>
+      <footprint>Diode_SMD:D_SMB</footprint>
+      <datasheet>https://www.diodes.com/datasheet/download/SMBJ5.0(C)A-SMBJ170(C)A.pdf</datasheet>
+      <fields>
+        <field name="Design_note">Do not interpret stand-off voltage as destructive voltage or 600 W as continuous dissipation</field>
+        <field name="MPN">SMBJ33A-13-F</field>
+        <field name="manufacturer">Diodes Incorporated</field>
+        <field name="Footprint">Diode_SMD:D_SMB</field>
+        <field name="Datasheet">https://www.diodes.com/datasheet/download/SMBJ5.0(C)A-SMBJ170(C)A.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_D2" description=""/>
+      <property name="Design_note" value="Do not interpret stand-off voltage as destructive voltage or 600 W as continuous dissipation"/>
+      <property name="MPN" value="SMBJ33A-13-F"/>
+      <property name="manufacturer" value="Diodes Incorporated"/>
+      <property name="Sheetname" value="24 V to 5 V"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <sheetpath names="/24 V to 5 V/" tstamps="/8b74aef5-21ea-51b6-975b-f71ffb169990/"/>
+      <tstamps>eef72449-977c-5ad0-8966-014b060099c8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="F1">
+      <value>SF-2410FP050T-2 / 0.5A</value>
+      <footprint>bus-tag-reader:Fuse_2410_6125</footprint>
+      <datasheet>https://www.bourns.com/docs/product-datasheets/sf-2410fp-t.pdf</datasheet>
+      <fields>
+        <field name="Design_note">Typical cold resistance 0.476 ohm; 50 A interrupt at 125 VDC or 300 A at 32 VDC; check thermal derating; Assembly: &lt;1 A version has 235 +/-5 degC reflow peak; qualify compatible profile or controlled second operation, not a general 250-260 degC reflow</field>
+        <field name="MPN">SF-2410FP050T-2</field>
+        <field name="manufacturer">Bourns</field>
+        <field name="Footprint">bus-tag-reader:Fuse_2410_6125</field>
+        <field name="Datasheet">https://www.bourns.com/docs/product-datasheets/sf-2410fp-t.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_F1" description=""/>
+      <property name="Design_note" value="Typical cold resistance 0.476 ohm; 50 A interrupt at 125 VDC or 300 A at 32 VDC; check thermal derating; Assembly: &lt;1 A version has 235 +/-5 degC reflow peak; qualify compatible profile or controlled second operation, not a general 250-260 degC reflow"/>
+      <property name="MPN" value="SF-2410FP050T-2"/>
+      <property name="manufacturer" value="Bourns"/>
+      <property name="Sheetname" value="24 V to 5 V"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <sheetpath names="/24 V to 5 V/" tstamps="/8b74aef5-21ea-51b6-975b-f71ffb169990/"/>
+      <tstamps>a91445fc-2322-5ac2-9b19-227e741653db</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="L1">
+      <value>22uH SRN1060-220M</value>
+      <footprint>Inductor_SMD:L_Bourns-SRN1060</footprint>
+      <datasheet>https://www.bourns.com/docs/Product-Datasheets/SRN1060.pdf</datasheet>
+      <fields>
+        <field name="Design_note">53 milliohm maximum DCR; no isolation or voltage rating asserted</field>
+        <field name="MPN">SRN1060-220M</field>
+        <field name="manufacturer">Bourns</field>
+        <field name="Footprint">Inductor_SMD:L_Bourns-SRN1060</field>
+        <field name="Datasheet">https://www.bourns.com/docs/Product-Datasheets/SRN1060.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_L1" description=""/>
+      <property name="Design_note" value="53 milliohm maximum DCR; no isolation or voltage rating asserted"/>
+      <property name="MPN" value="SRN1060-220M"/>
+      <property name="manufacturer" value="Bourns"/>
+      <property name="Sheetname" value="24 V to 5 V"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <sheetpath names="/24 V to 5 V/" tstamps="/8b74aef5-21ea-51b6-975b-f71ffb169990/"/>
+      <tstamps>1d1d83b1-7537-5d97-956c-00e28c1e31ea</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R1">
+      <value>0R / 10A jumper</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <datasheet>https://www.vishay.com/docs/20043/crcwhpe3.pdf</datasheet>
+      <fields>
+        <field name="Design_note">Default fitted 0 ohm link; 2.2 ohm CRCW12062R20FKEAHP is an unqualified experiment only and is not fitted</field>
+        <field name="MPN">CRCW12060000Z0EAHP</field>
+        <field name="manufacturer">Vishay</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet">https://www.vishay.com/docs/20043/crcwhpe3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_R1" description=""/>
+      <property name="Design_note" value="Default fitted 0 ohm link; 2.2 ohm CRCW12062R20FKEAHP is an unqualified experiment only and is not fitted"/>
+      <property name="MPN" value="CRCW12060000Z0EAHP"/>
+      <property name="manufacturer" value="Vishay"/>
+      <property name="Sheetname" value="24 V to 5 V"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <sheetpath names="/24 V to 5 V/" tstamps="/8b74aef5-21ea-51b6-975b-f71ffb169990/"/>
+      <tstamps>7c82e4b0-1d0b-501b-892e-25aae51b4652</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R2">
+      <value>100k 1%</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <datasheet>https://www.vishay.com/docs/20035/dcrcwe3.pdf</datasheet>
+      <fields>
+        <field name="Design_note">Standard operating mode power rating used; 100 ppm/K; exact value per manufacturer ordering convention</field>
+        <field name="MPN">CRCW0603100KFKEA</field>
+        <field name="manufacturer">Vishay</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet">https://www.vishay.com/docs/20035/dcrcwe3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_R2" description=""/>
+      <property name="Design_note" value="Standard operating mode power rating used; 100 ppm/K; exact value per manufacturer ordering convention"/>
+      <property name="MPN" value="CRCW0603100KFKEA"/>
+      <property name="manufacturer" value="Vishay"/>
+      <property name="Sheetname" value="24 V to 5 V"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <sheetpath names="/24 V to 5 V/" tstamps="/8b74aef5-21ea-51b6-975b-f71ffb169990/"/>
+      <tstamps>8ddaf868-6f24-512a-bd7b-e96519a4e0f8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R3">
+      <value>24.9k 1%</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <datasheet>https://www.vishay.com/docs/20035/dcrcwe3.pdf</datasheet>
+      <fields>
+        <field name="Design_note">Standard operating mode power rating used; 100 ppm/K; exact value per manufacturer ordering convention</field>
+        <field name="MPN">CRCW060324K9FKEA</field>
+        <field name="manufacturer">Vishay</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet">https://www.vishay.com/docs/20035/dcrcwe3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_R3" description=""/>
+      <property name="Design_note" value="Standard operating mode power rating used; 100 ppm/K; exact value per manufacturer ordering convention"/>
+      <property name="MPN" value="CRCW060324K9FKEA"/>
+      <property name="manufacturer" value="Vishay"/>
+      <property name="Sheetname" value="24 V to 5 V"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <sheetpath names="/24 V to 5 V/" tstamps="/8b74aef5-21ea-51b6-975b-f71ffb169990/"/>
+      <tstamps>0d74246e-5053-5ece-a8dd-ae854d91450e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R4">
+      <value>140k 1%</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <datasheet>https://www.vishay.com/docs/20035/dcrcwe3.pdf</datasheet>
+      <fields>
+        <field name="Design_note">Standard operating mode power rating used; 100 ppm/K; exact value per manufacturer ordering convention</field>
+        <field name="MPN">CRCW0603140KFKEA</field>
+        <field name="manufacturer">Vishay</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet">https://www.vishay.com/docs/20035/dcrcwe3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_R4" description=""/>
+      <property name="Design_note" value="Standard operating mode power rating used; 100 ppm/K; exact value per manufacturer ordering convention"/>
+      <property name="MPN" value="CRCW0603140KFKEA"/>
+      <property name="manufacturer" value="Vishay"/>
+      <property name="Sheetname" value="24 V to 5 V"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <sheetpath names="/24 V to 5 V/" tstamps="/8b74aef5-21ea-51b6-975b-f71ffb169990/"/>
+      <tstamps>07ecbd86-0dc5-588f-830f-568db0af51ca</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R5">
+      <value>10k 1%</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <datasheet>https://www.vishay.com/docs/20035/dcrcwe3.pdf</datasheet>
+      <fields>
+        <field name="Design_note">Standard operating mode power rating used; 100 ppm/K; exact value per manufacturer ordering convention</field>
+        <field name="MPN">CRCW060310K0FKEA</field>
+        <field name="manufacturer">Vishay</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet">https://www.vishay.com/docs/20035/dcrcwe3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_R5" description=""/>
+      <property name="Design_note" value="Standard operating mode power rating used; 100 ppm/K; exact value per manufacturer ordering convention"/>
+      <property name="MPN" value="CRCW060310K0FKEA"/>
+      <property name="manufacturer" value="Vishay"/>
+      <property name="Sheetname" value="24 V to 5 V"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <sheetpath names="/24 V to 5 V/" tstamps="/8b74aef5-21ea-51b6-975b-f71ffb169990/"/>
+      <tstamps>ec31e7e0-3da7-56d3-92e3-68bf63622ad6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U2">
+      <value>LMR36510ADDAR</value>
+      <footprint>Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.71x3.4mm_ThermalVias</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/lmr36510.pdf</datasheet>
+      <fields>
+        <field name="Design_note">400 kHz PFM variant; VCC is internal bias only; EP is thermal connection and does not replace PGND</field>
+        <field name="MPN">LMR36510ADDAR</field>
+        <field name="manufacturer">Texas Instruments</field>
+        <field name="Footprint">Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.71x3.4mm_ThermalVias</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/lmr36510.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_U2" description=""/>
+      <property name="Design_note" value="400 kHz PFM variant; VCC is internal bias only; EP is thermal connection and does not replace PGND"/>
+      <property name="MPN" value="LMR36510ADDAR"/>
+      <property name="manufacturer" value="Texas Instruments"/>
+      <property name="Sheetname" value="24 V to 5 V"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <sheetpath names="/24 V to 5 V/" tstamps="/8b74aef5-21ea-51b6-975b-f71ffb169990/"/>
+      <tstamps>5574b311-7a2a-5422-9d00-27c437b77925</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="6"/>
+            <pin num="1"/>
+            <pin num="9"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="5"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C8">
+      <value>10uF 16V X7R</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <datasheet>https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3216X7R1C106K160AC</datasheet>
+      <fields>
+        <field name="Design_note">X7R; qualify effective capacitance and output transient behavior</field>
+        <field name="MPN">C3216X7R1C106K160AC</field>
+        <field name="manufacturer">TDK</field>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet">https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3216X7R1C106K160AC</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_C8" description=""/>
+      <property name="Design_note" value="X7R; qualify effective capacitance and output transient behavior"/>
+      <property name="MPN" value="C3216X7R1C106K160AC"/>
+      <property name="manufacturer" value="TDK"/>
+      <property name="Sheetname" value="3.3 V supply"/>
+      <property name="Sheetfile" value="logic-power.kicad_sch"/>
+      <sheetpath names="/3.3 V supply/" tstamps="/8471b083-7796-5712-84ff-6dbc467e1da0/"/>
+      <tstamps>713820db-e191-57ac-823a-c3b578dea24a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C9">
+      <value>100nF 50V X7R</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <datasheet>https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA</datasheet>
+      <fields>
+        <field name="Design_note">X7R; qualify effective capacitance and output transient behavior</field>
+        <field name="MPN">C1608X7R1H104K080AA</field>
+        <field name="manufacturer">TDK</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet">https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_C9" description=""/>
+      <property name="Design_note" value="X7R; qualify effective capacitance and output transient behavior"/>
+      <property name="MPN" value="C1608X7R1H104K080AA"/>
+      <property name="manufacturer" value="TDK"/>
+      <property name="Sheetname" value="3.3 V supply"/>
+      <property name="Sheetfile" value="logic-power.kicad_sch"/>
+      <sheetpath names="/3.3 V supply/" tstamps="/8471b083-7796-5712-84ff-6dbc467e1da0/"/>
+      <tstamps>b12b75f9-41f6-5b3a-9806-d5ee705925d0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C10">
+      <value>100nF 50V X7R</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <datasheet>https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA</datasheet>
+      <fields>
+        <field name="Design_note">X7R; qualify effective capacitance and output transient behavior</field>
+        <field name="MPN">C1608X7R1H104K080AA</field>
+        <field name="manufacturer">TDK</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet">https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_C10" description=""/>
+      <property name="Design_note" value="X7R; qualify effective capacitance and output transient behavior"/>
+      <property name="MPN" value="C1608X7R1H104K080AA"/>
+      <property name="manufacturer" value="TDK"/>
+      <property name="Sheetname" value="3.3 V supply"/>
+      <property name="Sheetfile" value="logic-power.kicad_sch"/>
+      <sheetpath names="/3.3 V supply/" tstamps="/8471b083-7796-5712-84ff-6dbc467e1da0/"/>
+      <tstamps>2a720cfd-eb03-5113-948b-43a2ac07c0d2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C11">
+      <value>22uF 25V X7R</value>
+      <footprint>Capacitor_SMD:C_1210_3225Metric</footprint>
+      <datasheet>https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E226M250AB</datasheet>
+      <fields>
+        <field name="Design_note">X7R; qualify effective capacitance and output transient behavior</field>
+        <field name="MPN">C3225X7R1E226M250AB</field>
+        <field name="manufacturer">TDK</field>
+        <field name="Footprint">Capacitor_SMD:C_1210_3225Metric</field>
+        <field name="Datasheet">https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E226M250AB</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_C11" description=""/>
+      <property name="Design_note" value="X7R; qualify effective capacitance and output transient behavior"/>
+      <property name="MPN" value="C3225X7R1E226M250AB"/>
+      <property name="manufacturer" value="TDK"/>
+      <property name="Sheetname" value="3.3 V supply"/>
+      <property name="Sheetfile" value="logic-power.kicad_sch"/>
+      <sheetpath names="/3.3 V supply/" tstamps="/8471b083-7796-5712-84ff-6dbc467e1da0/"/>
+      <tstamps>88470b2c-c850-5f3f-9050-a0c40a698634</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C12">
+      <value>22uF 25V X7R</value>
+      <footprint>Capacitor_SMD:C_1210_3225Metric</footprint>
+      <datasheet>https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E226M250AB</datasheet>
+      <fields>
+        <field name="Design_note">X7R; qualify effective capacitance and output transient behavior</field>
+        <field name="MPN">C3225X7R1E226M250AB</field>
+        <field name="manufacturer">TDK</field>
+        <field name="Footprint">Capacitor_SMD:C_1210_3225Metric</field>
+        <field name="Datasheet">https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E226M250AB</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_C12" description=""/>
+      <property name="Design_note" value="X7R; qualify effective capacitance and output transient behavior"/>
+      <property name="MPN" value="C3225X7R1E226M250AB"/>
+      <property name="manufacturer" value="TDK"/>
+      <property name="Sheetname" value="3.3 V supply"/>
+      <property name="Sheetfile" value="logic-power.kicad_sch"/>
+      <sheetpath names="/3.3 V supply/" tstamps="/8471b083-7796-5712-84ff-6dbc467e1da0/"/>
+      <tstamps>b737312d-21bf-51fa-8498-2501995951c3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="L2">
+      <value>4.7uH SRN6045-4R7Y</value>
+      <footprint>bus-tag-reader:L_Bourns_SRN6045_6x6</footprint>
+      <datasheet>https://www.bourns.com/docs/product-datasheets/srn6045.pdf</datasheet>
+      <fields>
+        <field name="Design_note">37.6 milliohm maximum DCR; selected within AP63203 stated 2.2 to 10 uH range</field>
+        <field name="MPN">SRN6045-4R7Y</field>
+        <field name="manufacturer">Bourns</field>
+        <field name="Footprint">bus-tag-reader:L_Bourns_SRN6045_6x6</field>
+        <field name="Datasheet">https://www.bourns.com/docs/product-datasheets/srn6045.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_L2" description=""/>
+      <property name="Design_note" value="37.6 milliohm maximum DCR; selected within AP63203 stated 2.2 to 10 uH range"/>
+      <property name="MPN" value="SRN6045-4R7Y"/>
+      <property name="manufacturer" value="Bourns"/>
+      <property name="Sheetname" value="3.3 V supply"/>
+      <property name="Sheetfile" value="logic-power.kicad_sch"/>
+      <sheetpath names="/3.3 V supply/" tstamps="/8471b083-7796-5712-84ff-6dbc467e1da0/"/>
+      <tstamps>dea75774-daa4-51e7-a82f-afc3b1ed0ea0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U3">
+      <value>AP63203WU-7</value>
+      <footprint>Package_TO_SOT_SMD:TSOT-23-6</footprint>
+      <datasheet>https://www.diodes.com/datasheet/download/AP63200-AP63201-AP63203-AP63205.pdf</datasheet>
+      <fields>
+        <field name="Design_note">No feedback divider; pin 1 senses 3V3_PERIPH directly. This output supplies PN532, OLED and U7 B side only; do not join it to U1 3V3 output.</field>
+        <field name="MPN">AP63203WU-7</field>
+        <field name="manufacturer">Diodes Incorporated</field>
+        <field name="Footprint">Package_TO_SOT_SMD:TSOT-23-6</field>
+        <field name="Datasheet">https://www.diodes.com/datasheet/download/AP63200-AP63201-AP63203-AP63205.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_U3" description=""/>
+      <property name="Design_note" value="No feedback divider; pin 1 senses 3V3_PERIPH directly. This output supplies PN532, OLED and U7 B side only; do not join it to U1 3V3 output."/>
+      <property name="MPN" value="AP63203WU-7"/>
+      <property name="manufacturer" value="Diodes Incorporated"/>
+      <property name="Sheetname" value="3.3 V supply"/>
+      <property name="Sheetfile" value="logic-power.kicad_sch"/>
+      <sheetpath names="/3.3 V supply/" tstamps="/8471b083-7796-5712-84ff-6dbc467e1da0/"/>
+      <tstamps>16eba388-5dc7-5338-bd0d-ebdd15fa07dd</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="2"/>
+            <pin num="4"/>
+            <pin num="6"/>
+            <pin num="5"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C22">
+      <value>10uF 16V X7R</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Design_note">Exact 0805 orderable part pending. C8 is 1206 and is not a footprint-compatible substitute. Check rail transient response with the selected MLCC. Retained local reservoir on 3V3_MCU; not connected to AP63203 output.</field>
+        <field name="MPN">UNQUALIFIED</field>
+        <field name="manufacturer">UNQUALIFIED</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_C22" description=""/>
+      <property name="Design_note" value="Exact 0805 orderable part pending. C8 is 1206 and is not a footprint-compatible substitute. Check rail transient response with the selected MLCC. Retained local reservoir on 3V3_MCU; not connected to AP63203 output."/>
+      <property name="MPN" value="UNQUALIFIED"/>
+      <property name="manufacturer" value="UNQUALIFIED"/>
+      <property name="Sheetname" value="ESP32-C3"/>
+      <property name="Sheetfile" value="controller.kicad_sch"/>
+      <sheetpath names="/ESP32-C3/" tstamps="/a99fc0d5-67b0-5099-ba0d-d3994c745156/"/>
+      <tstamps>c7692701-fd63-557c-8358-7f5032bbb01d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C23">
+      <value>100nF 16V X7R</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <datasheet>https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA</datasheet>
+      <fields>
+        <field name="Design_note">Exact selected part reused from C5. 50 V selected rating exceeds the schematic 16 V minimum, with the same 0603 footprint. Retained local bypass on 3V3_MCU; not connected to AP63203 output.</field>
+        <field name="MPN">C1608X7R1H104K080AA</field>
+        <field name="manufacturer">TDK</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet">https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_C23" description=""/>
+      <property name="Design_note" value="Exact selected part reused from C5. 50 V selected rating exceeds the schematic 16 V minimum, with the same 0603 footprint. Retained local bypass on 3V3_MCU; not connected to AP63203 output."/>
+      <property name="MPN" value="C1608X7R1H104K080AA"/>
+      <property name="manufacturer" value="TDK"/>
+      <property name="Sheetname" value="ESP32-C3"/>
+      <property name="Sheetfile" value="controller.kicad_sch"/>
+      <sheetpath names="/ESP32-C3/" tstamps="/a99fc0d5-67b0-5099-ba0d-d3994c745156/"/>
+      <tstamps>d85c65a2-9912-521d-b095-e7085be9f6c3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C30">
+      <value>1uF 16V X7R</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <datasheet>https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1C105K080AC</datasheet>
+      <fields>
+        <field name="Design_note">Exact C4 part reused as local LM66100 bypass. Place close to the corresponding U6 rail pin and ground; qualify effective capacitance and startup transient behavior.</field>
+        <field name="MPN">C1608X7R1C105K080AC</field>
+        <field name="manufacturer">TDK</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet">https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1C105K080AC</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_C30" description=""/>
+      <property name="Design_note" value="Exact C4 part reused as local LM66100 bypass. Place close to the corresponding U6 rail pin and ground; qualify effective capacitance and startup transient behavior."/>
+      <property name="MPN" value="C1608X7R1C105K080AC"/>
+      <property name="manufacturer" value="TDK"/>
+      <property name="Sheetname" value="ESP32-C3"/>
+      <property name="Sheetfile" value="controller.kicad_sch"/>
+      <sheetpath names="/ESP32-C3/" tstamps="/a99fc0d5-67b0-5099-ba0d-d3994c745156/"/>
+      <tstamps>d6f935e4-aba4-5b3c-ab11-3d66ca49bfd6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C31">
+      <value>1uF 16V X7R</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <datasheet>https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1C105K080AC</datasheet>
+      <fields>
+        <field name="Design_note">Exact C4 part reused as local LM66100 bypass. Place close to the corresponding U6 rail pin and ground; qualify effective capacitance and startup transient behavior.</field>
+        <field name="MPN">C1608X7R1C105K080AC</field>
+        <field name="manufacturer">TDK</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet">https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1C105K080AC</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_C31" description=""/>
+      <property name="Design_note" value="Exact C4 part reused as local LM66100 bypass. Place close to the corresponding U6 rail pin and ground; qualify effective capacitance and startup transient behavior."/>
+      <property name="MPN" value="C1608X7R1C105K080AC"/>
+      <property name="manufacturer" value="TDK"/>
+      <property name="Sheetname" value="ESP32-C3"/>
+      <property name="Sheetfile" value="controller.kicad_sch"/>
+      <sheetpath names="/ESP32-C3/" tstamps="/a99fc0d5-67b0-5099-ba0d-d3994c745156/"/>
+      <tstamps>47947f1b-4d96-500d-a939-33acc4ddf002</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q2">
+      <value>BSS138LT1G</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <datasheet>https://www.onsemi.com/download/data-sheet/pdf/bss138lt1-d.pdf</datasheet>
+      <fields>
+        <field name="Design_note">REPURPOSED from the old USB-VBUS detector. Pin 1 gate is driven only by BUS_5V through R33, with R34 to GND; pin 2 source to GND; pin 3 drain to GPIO7 and R32 pullup on 3V3_MCU. No native USB VBUS sense. This is supply presence, not power-good or a calibrated voltage threshold.</field>
+        <field name="MPN">BSS138LT1G</field>
+        <field name="manufacturer">onsemi</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet">https://www.onsemi.com/download/data-sheet/pdf/bss138lt1-d.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_Q2" description=""/>
+      <property name="Design_note" value="REPURPOSED from the old USB-VBUS detector. Pin 1 gate is driven only by BUS_5V through R33, with R34 to GND; pin 2 source to GND; pin 3 drain to GPIO7 and R32 pullup on 3V3_MCU. No native USB VBUS sense. This is supply presence, not power-good or a calibrated voltage threshold."/>
+      <property name="MPN" value="BSS138LT1G"/>
+      <property name="manufacturer" value="onsemi"/>
+      <property name="Sheetname" value="ESP32-C3"/>
+      <property name="Sheetfile" value="controller.kicad_sch"/>
+      <sheetpath names="/ESP32-C3/" tstamps="/a99fc0d5-67b0-5099-ba0d-d3994c745156/"/>
+      <tstamps>6fe5dc69-1f11-5303-8157-3aca3c31c388</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R32">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <datasheet>https://www.vishay.com/docs/20035/dcrcwe3.pdf</datasheet>
+      <fields>
+        <field name="Design_note">REPURPOSED as 10 kohm detector-drain pullup; GPIO7 sees only the MCU domain. Exact selected part retained from Rev A.</field>
+        <field name="MPN">CRCW060310K0FKEA</field>
+        <field name="manufacturer">Vishay</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet">https://www.vishay.com/docs/20035/dcrcwe3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_R32" description=""/>
+      <property name="Design_note" value="REPURPOSED as 10 kohm detector-drain pullup; GPIO7 sees only the MCU domain. Exact selected part retained from Rev A."/>
+      <property name="MPN" value="CRCW060310K0FKEA"/>
+      <property name="manufacturer" value="Vishay"/>
+      <property name="Sheetname" value="ESP32-C3"/>
+      <property name="Sheetfile" value="controller.kicad_sch"/>
+      <sheetpath names="/ESP32-C3/" tstamps="/a99fc0d5-67b0-5099-ba0d-d3994c745156/"/>
+      <tstamps>48b9023a-0a2f-56bb-881c-e11e7e11d685</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R33">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <datasheet>https://www.vishay.com/docs/20035/dcrcwe3.pdf</datasheet>
+      <fields>
+        <field name="Design_note">REPURPOSED as 10 kohm series feed from BUS_5V to Q2 gate. Together with R34 this gives about 0.909 x BUS_5V at the unloaded gate; it is not a GPIO voltage divider.</field>
+        <field name="MPN">CRCW060310K0FKEA</field>
+        <field name="manufacturer">Vishay</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet">https://www.vishay.com/docs/20035/dcrcwe3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_R33" description=""/>
+      <property name="Design_note" value="REPURPOSED as 10 kohm series feed from BUS_5V to Q2 gate. Together with R34 this gives about 0.909 x BUS_5V at the unloaded gate; it is not a GPIO voltage divider."/>
+      <property name="MPN" value="CRCW060310K0FKEA"/>
+      <property name="manufacturer" value="Vishay"/>
+      <property name="Sheetname" value="ESP32-C3"/>
+      <property name="Sheetfile" value="controller.kicad_sch"/>
+      <sheetpath names="/ESP32-C3/" tstamps="/a99fc0d5-67b0-5099-ba0d-d3994c745156/"/>
+      <tstamps>d7ad1c99-585f-5588-9c28-1dec00391bce</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R34">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <datasheet>https://www.vishay.com/docs/20035/dcrcwe3.pdf</datasheet>
+      <fields>
+        <field name="Design_note">REPURPOSED as 100 kohm Q2 gate pulldown. Makes presence output high when BUS_5V is absent and MCU supply is valid; no claim about the transition voltage.</field>
+        <field name="MPN">CRCW0603100KFKEA</field>
+        <field name="manufacturer">Vishay</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet">https://www.vishay.com/docs/20035/dcrcwe3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_R34" description=""/>
+      <property name="Design_note" value="REPURPOSED as 100 kohm Q2 gate pulldown. Makes presence output high when BUS_5V is absent and MCU supply is valid; no claim about the transition voltage."/>
+      <property name="MPN" value="CRCW0603100KFKEA"/>
+      <property name="manufacturer" value="Vishay"/>
+      <property name="Sheetname" value="ESP32-C3"/>
+      <property name="Sheetfile" value="controller.kicad_sch"/>
+      <sheetpath names="/ESP32-C3/" tstamps="/a99fc0d5-67b0-5099-ba0d-d3994c745156/"/>
+      <tstamps>c4f4ecbb-d72d-5ad8-813a-80b9a0b1adec</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U1">
+      <value>ESP32-C3 SuperMini socketed assembly / power-right</value>
+      <footprint>spoolwarden:ESP32-C3_SuperMini_Socket</footprint>
+      <datasheet>https://wiki.nologo.tech/en/product/esp32/esp32c3SuperMini/esp32C3SuperMini.html</datasheet>
+      <fields>
+        <field name="Design_note">Circuit count includes U1 once. Procure the separate U1-MODULE and U1-SOCKETS rows, not an additional assembly. Power-right carrier pad numbers are not the vendor schematic H1/H2 numbering. Native USB VBUS is assumed common with header 5V until qualified. Do not substitute S3 or another SuperMini pinout. Do not attach both native USB and any Bambu cable.</field>
+        <field name="MPN">ASSEMBLY: U1-MODULE + 2 x U1-SOCKETS</field>
+        <field name="manufacturer">ASSEMBLY</field>
+        <field name="Footprint">spoolwarden:ESP32-C3_SuperMini_Socket</field>
+        <field name="Datasheet">https://wiki.nologo.tech/en/product/esp32/esp32c3SuperMini/esp32C3SuperMini.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_U1" description=""/>
+      <property name="Design_note" value="Circuit count includes U1 once. Procure the separate U1-MODULE and U1-SOCKETS rows, not an additional assembly. Power-right carrier pad numbers are not the vendor schematic H1/H2 numbering. Native USB VBUS is assumed common with header 5V until qualified. Do not substitute S3 or another SuperMini pinout. Do not attach both native USB and any Bambu cable."/>
+      <property name="MPN" value="ASSEMBLY: U1-MODULE + 2 x U1-SOCKETS"/>
+      <property name="manufacturer" value="ASSEMBLY"/>
+      <property name="Sheetname" value="ESP32-C3"/>
+      <property name="Sheetfile" value="controller.kicad_sch"/>
+      <sheetpath names="/ESP32-C3/" tstamps="/a99fc0d5-67b0-5099-ba0d-d3994c745156/"/>
+      <tstamps>e221e335-ef83-540e-bb95-694b41cf4d67</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="15"/>
+            <pin num="16"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U6">
+      <value>LM66100DCKR</value>
+      <footprint>Package_TO_SOT_SMD:SOT-363_SC-70-6</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/lm66100.pdf</datasheet>
+      <fields>
+        <field name="Design_note">Pin 3 CE must connect to pin 6 VOUT/C3_5V, not GND; unused ST pin 5 tied to GND per datasheet; NC pin 4 open. Blocks C3_5V-to-BUS_5V reverse current. Does not stop BUS_5V powering a USB host through the SuperMini common header/VBUS node. Physical USB exclusion remains mandatory.</field>
+        <field name="MPN">LM66100DCKR</field>
+        <field name="manufacturer">Texas Instruments</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-363_SC-70-6</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/lm66100.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_U6" description=""/>
+      <property name="Design_note" value="Pin 3 CE must connect to pin 6 VOUT/C3_5V, not GND; unused ST pin 5 tied to GND per datasheet; NC pin 4 open. Blocks C3_5V-to-BUS_5V reverse current. Does not stop BUS_5V powering a USB host through the SuperMini common header/VBUS node. Physical USB exclusion remains mandatory."/>
+      <property name="MPN" value="LM66100DCKR"/>
+      <property name="manufacturer" value="Texas Instruments"/>
+      <property name="Sheetname" value="ESP32-C3"/>
+      <property name="Sheetfile" value="controller.kicad_sch"/>
+      <sheetpath names="/ESP32-C3/" tstamps="/a99fc0d5-67b0-5099-ba0d-d3994c745156/"/>
+      <tstamps>5e432255-7cf9-5df0-a42c-8469bb9bd897</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C24">
+      <value>10uF 16V X7R</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Design_note">Exact 0805 orderable part pending. C8 is 1206 and is not a footprint-compatible substitute. Check rail transient response with the selected MLCC.</field>
+        <field name="MPN">UNQUALIFIED</field>
+        <field name="manufacturer">UNQUALIFIED</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_C24" description=""/>
+      <property name="Design_note" value="Exact 0805 orderable part pending. C8 is 1206 and is not a footprint-compatible substitute. Check rail transient response with the selected MLCC."/>
+      <property name="MPN" value="UNQUALIFIED"/>
+      <property name="manufacturer" value="UNQUALIFIED"/>
+      <property name="Sheetname" value="User interface"/>
+      <property name="Sheetfile" value="user-interface.kicad_sch"/>
+      <sheetpath names="/User interface/" tstamps="/deb4c469-5688-5d8b-87c9-804a593f28ef/"/>
+      <tstamps>24d2fa8c-e3f7-5cd5-b378-d32e5194020e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C25">
+      <value>100nF 16V X7R</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <datasheet>https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA</datasheet>
+      <fields>
+        <field name="Design_note">Exact selected part reused from C5. 50 V selected rating exceeds the schematic 16 V minimum, with the same 0603 footprint.</field>
+        <field name="MPN">C1608X7R1H104K080AA</field>
+        <field name="manufacturer">TDK</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet">https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_C25" description=""/>
+      <property name="Design_note" value="Exact selected part reused from C5. 50 V selected rating exceeds the schematic 16 V minimum, with the same 0603 footprint."/>
+      <property name="MPN" value="C1608X7R1H104K080AA"/>
+      <property name="manufacturer" value="TDK"/>
+      <property name="Sheetname" value="User interface"/>
+      <property name="Sheetfile" value="user-interface.kicad_sch"/>
+      <sheetpath names="/User interface/" tstamps="/deb4c469-5688-5d8b-87c9-804a593f28ef/"/>
+      <tstamps>e0ae5cfd-2feb-5d82-b8eb-81605994c5fe</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D3">
+      <value>M7</value>
+      <footprint>Diode_SMD:D_SMA</footprint>
+      <datasheet>https://diotec.com/en/product/M7.html</datasheet>
+      <fields>
+        <field name="Design_note">Specific manufacturer selection for the schematic M7 value. Cathode pin 1 to BUS_5V; anode pin 2 to BZ_MINUS. Qualify flyback waveform and assembly material requirements before ordering.</field>
+        <field name="MPN">M7</field>
+        <field name="manufacturer">Diotec Semiconductor</field>
+        <field name="Footprint">Diode_SMD:D_SMA</field>
+        <field name="Datasheet">https://diotec.com/en/product/M7.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_D3" description=""/>
+      <property name="Design_note" value="Specific manufacturer selection for the schematic M7 value. Cathode pin 1 to BUS_5V; anode pin 2 to BZ_MINUS. Qualify flyback waveform and assembly material requirements before ordering."/>
+      <property name="MPN" value="M7"/>
+      <property name="manufacturer" value="Diotec Semiconductor"/>
+      <property name="Sheetname" value="User interface"/>
+      <property name="Sheetfile" value="user-interface.kicad_sch"/>
+      <sheetpath names="/User interface/" tstamps="/deb4c469-5688-5d8b-87c9-804a593f28ef/"/>
+      <tstamps>bef654b2-45c0-56db-b599-2d496ae6261b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J3">
+      <value>PN532 I2C</value>
+      <footprint>Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical</footprint>
+      <datasheet>https://www.jst-mfg.com/product/pdf/eng/eXH.pdf</datasheet>
+      <fields>
+        <field name="Design_note">PN532 cable pinout: 1 GND, 2 3V3_PERIPH, 3 SDA, 4 SCL. JST lists B4B-XH-A and (LF)(SN) label marking; do not substitute boss or side-entry version.</field>
+        <field name="MPN">B4B-XH-A(LF)(SN)</field>
+        <field name="manufacturer">JST</field>
+        <field name="Footprint">Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical</field>
+        <field name="Datasheet">https://www.jst-mfg.com/product/pdf/eng/eXH.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_J3" description=""/>
+      <property name="Design_note" value="PN532 cable pinout: 1 GND, 2 3V3_PERIPH, 3 SDA, 4 SCL. JST lists B4B-XH-A and (LF)(SN) label marking; do not substitute boss or side-entry version."/>
+      <property name="MPN" value="B4B-XH-A(LF)(SN)"/>
+      <property name="manufacturer" value="JST"/>
+      <property name="Sheetname" value="User interface"/>
+      <property name="Sheetfile" value="user-interface.kicad_sch"/>
+      <sheetpath names="/User interface/" tstamps="/deb4c469-5688-5d8b-87c9-804a593f28ef/"/>
+      <tstamps>0ee083c0-8869-51c7-bb93-eb691eada277</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J4">
+      <value>OLED I2C</value>
+      <footprint>Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical</footprint>
+      <datasheet>https://www.jst-mfg.com/product/pdf/eng/eXH.pdf</datasheet>
+      <fields>
+        <field name="Design_note">OLED cable pinout: 1 GND, 2 3V3_PERIPH, 3 SCL, 4 SDA. Signal order differs from J3. Do not assume a purchased module cable is pin-compatible.</field>
+        <field name="MPN">B4B-XH-A(LF)(SN)</field>
+        <field name="manufacturer">JST</field>
+        <field name="Footprint">Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical</field>
+        <field name="Datasheet">https://www.jst-mfg.com/product/pdf/eng/eXH.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_J4" description=""/>
+      <property name="Design_note" value="OLED cable pinout: 1 GND, 2 3V3_PERIPH, 3 SCL, 4 SDA. Signal order differs from J3. Do not assume a purchased module cable is pin-compatible."/>
+      <property name="MPN" value="B4B-XH-A(LF)(SN)"/>
+      <property name="manufacturer" value="JST"/>
+      <property name="Sheetname" value="User interface"/>
+      <property name="Sheetfile" value="user-interface.kicad_sch"/>
+      <sheetpath names="/User interface/" tstamps="/deb4c469-5688-5d8b-87c9-804a593f28ef/"/>
+      <tstamps>58d064fc-53d5-5622-823b-b70cbfe0d20c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J5">
+      <value>EC11 ENCODER</value>
+      <footprint>Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical</footprint>
+      <datasheet>https://www.jst-mfg.com/product/pdf/eng/eXH.pdf</datasheet>
+      <fields>
+        <field name="Design_note">Encoder cable: 1 ENC_CLK, 2 GND, 3 ENC_DT, 4 ENC_SW, 5 3V3_MCU. Push switch closes to 3V3_MCU and is active high.</field>
+        <field name="MPN">B5B-XH-A(LF)(SN)</field>
+        <field name="manufacturer">JST</field>
+        <field name="Footprint">Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical</field>
+        <field name="Datasheet">https://www.jst-mfg.com/product/pdf/eng/eXH.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_J5" description=""/>
+      <property name="Design_note" value="Encoder cable: 1 ENC_CLK, 2 GND, 3 ENC_DT, 4 ENC_SW, 5 3V3_MCU. Push switch closes to 3V3_MCU and is active high."/>
+      <property name="MPN" value="B5B-XH-A(LF)(SN)"/>
+      <property name="manufacturer" value="JST"/>
+      <property name="Sheetname" value="User interface"/>
+      <property name="Sheetfile" value="user-interface.kicad_sch"/>
+      <sheetpath names="/User interface/" tstamps="/deb4c469-5688-5d8b-87c9-804a593f28ef/"/>
+      <tstamps>5366d4f2-c03f-5987-a1a0-c795d8bfbaf8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J6">
+      <value>BUZZER</value>
+      <footprint>Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</footprint>
+      <datasheet>https://www.jst-mfg.com/product/pdf/eng/eXH.pdf</datasheet>
+      <fields>
+        <field name="Design_note">Buzzer cable: 1 BUS_5V, 2 BZ_MINUS; external buzzer load must remain inside the 120 mA allocation.</field>
+        <field name="MPN">B2B-XH-A(LF)(SN)</field>
+        <field name="manufacturer">JST</field>
+        <field name="Footprint">Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</field>
+        <field name="Datasheet">https://www.jst-mfg.com/product/pdf/eng/eXH.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_J6" description=""/>
+      <property name="Design_note" value="Buzzer cable: 1 BUS_5V, 2 BZ_MINUS; external buzzer load must remain inside the 120 mA allocation."/>
+      <property name="MPN" value="B2B-XH-A(LF)(SN)"/>
+      <property name="manufacturer" value="JST"/>
+      <property name="Sheetname" value="User interface"/>
+      <property name="Sheetfile" value="user-interface.kicad_sch"/>
+      <sheetpath names="/User interface/" tstamps="/deb4c469-5688-5d8b-87c9-804a593f28ef/"/>
+      <tstamps>8b0d746b-1e6c-5a9d-91e1-865b388ddbe0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q1">
+      <value>AO3400A</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <datasheet>https://www.aosmd.com/sites/default/files/res/datasheets/AO3400A.pdf</datasheet>
+      <fields>
+        <field name="Design_note">Buzzer low-side switch; pin 1 gate, 2 source, 3 drain. Board buzzer allocation is 120 mA; transistor headline current is not a board rating.</field>
+        <field name="MPN">AO3400A</field>
+        <field name="manufacturer">Alpha and Omega Semiconductor</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet">https://www.aosmd.com/sites/default/files/res/datasheets/AO3400A.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_Q1" description=""/>
+      <property name="Design_note" value="Buzzer low-side switch; pin 1 gate, 2 source, 3 drain. Board buzzer allocation is 120 mA; transistor headline current is not a board rating."/>
+      <property name="MPN" value="AO3400A"/>
+      <property name="manufacturer" value="Alpha and Omega Semiconductor"/>
+      <property name="Sheetname" value="User interface"/>
+      <property name="Sheetfile" value="user-interface.kicad_sch"/>
+      <sheetpath names="/User interface/" tstamps="/deb4c469-5688-5d8b-87c9-804a593f28ef/"/>
+      <tstamps>5ee75029-50ba-582b-ba9a-41ad11a80470</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R25">
+      <value>220R</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Design_note">Values are purchase requirements, not ratings of an already selected manufacturer part.</field>
+        <field name="MPN">UNQUALIFIED</field>
+        <field name="manufacturer">UNQUALIFIED</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_R25" description=""/>
+      <property name="Design_note" value="Values are purchase requirements, not ratings of an already selected manufacturer part."/>
+      <property name="MPN" value="UNQUALIFIED"/>
+      <property name="manufacturer" value="UNQUALIFIED"/>
+      <property name="Sheetname" value="User interface"/>
+      <property name="Sheetfile" value="user-interface.kicad_sch"/>
+      <sheetpath names="/User interface/" tstamps="/deb4c469-5688-5d8b-87c9-804a593f28ef/"/>
+      <tstamps>9e6fce0e-8604-5184-9314-dee3e4e9ffa2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R26">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <datasheet>https://www.vishay.com/docs/20035/dcrcwe3.pdf</datasheet>
+      <fields>
+        <field name="Design_note">Exact selected part reused from R2. 1 percent, 100 ppm/K; check power derating and maximum working voltage.</field>
+        <field name="MPN">CRCW0603100KFKEA</field>
+        <field name="manufacturer">Vishay</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet">https://www.vishay.com/docs/20035/dcrcwe3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_R26" description=""/>
+      <property name="Design_note" value="Exact selected part reused from R2. 1 percent, 100 ppm/K; check power derating and maximum working voltage."/>
+      <property name="MPN" value="CRCW0603100KFKEA"/>
+      <property name="manufacturer" value="Vishay"/>
+      <property name="Sheetname" value="User interface"/>
+      <property name="Sheetfile" value="user-interface.kicad_sch"/>
+      <sheetpath names="/User interface/" tstamps="/deb4c469-5688-5d8b-87c9-804a593f28ef/"/>
+      <tstamps>1f20780a-404b-594a-acdd-128e0993defa</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R27">
+      <value>4.7k / DNP if modules fitted</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Design_note">Values are purchase requirements, not ratings of an already selected manufacturer part. Pull up to 3V3_PERIPH only; inspect PN532 and OLED module pullups and verify combined resistance/rise time.</field>
+        <field name="MPN">UNQUALIFIED</field>
+        <field name="manufacturer">UNQUALIFIED</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_R27" description=""/>
+      <property name="Design_note" value="Values are purchase requirements, not ratings of an already selected manufacturer part. Pull up to 3V3_PERIPH only; inspect PN532 and OLED module pullups and verify combined resistance/rise time."/>
+      <property name="MPN" value="UNQUALIFIED"/>
+      <property name="manufacturer" value="UNQUALIFIED"/>
+      <property name="Sheetname" value="User interface"/>
+      <property name="Sheetfile" value="user-interface.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/User interface/" tstamps="/deb4c469-5688-5d8b-87c9-804a593f28ef/"/>
+      <tstamps>4a4d2fd3-6c60-5934-9133-fad7995c16bb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R28">
+      <value>4.7k / DNP if modules fitted</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Design_note">Values are purchase requirements, not ratings of an already selected manufacturer part. Pull up to 3V3_PERIPH only; inspect PN532 and OLED module pullups and verify combined resistance/rise time.</field>
+        <field name="MPN">UNQUALIFIED</field>
+        <field name="manufacturer">UNQUALIFIED</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_R28" description=""/>
+      <property name="Design_note" value="Values are purchase requirements, not ratings of an already selected manufacturer part. Pull up to 3V3_PERIPH only; inspect PN532 and OLED module pullups and verify combined resistance/rise time."/>
+      <property name="MPN" value="UNQUALIFIED"/>
+      <property name="manufacturer" value="UNQUALIFIED"/>
+      <property name="Sheetname" value="User interface"/>
+      <property name="Sheetfile" value="user-interface.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/User interface/" tstamps="/deb4c469-5688-5d8b-87c9-804a593f28ef/"/>
+      <tstamps>2bc2f4e5-dd6f-5c87-8b45-c75a824755ce</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C32">
+      <value>100nF 16V X7R</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <datasheet>https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA</datasheet>
+      <fields>
+        <field name="Design_note">Exact selected 50 V C23/C5 part reused; exceeds 16 V minimum. Local bypass at the associated U7 supply pin.</field>
+        <field name="MPN">C1608X7R1H104K080AA</field>
+        <field name="manufacturer">TDK</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet">https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_C32" description=""/>
+      <property name="Design_note" value="Exact selected 50 V C23/C5 part reused; exceeds 16 V minimum. Local bypass at the associated U7 supply pin."/>
+      <property name="MPN" value="C1608X7R1H104K080AA"/>
+      <property name="manufacturer" value="TDK"/>
+      <property name="Sheetname" value="I2C isolation"/>
+      <property name="Sheetfile" value="i2c-isolation.kicad_sch"/>
+      <sheetpath names="/I2C isolation/" tstamps="/000f7293-52e2-5958-81d4-4de50e5f1cef/"/>
+      <tstamps>15af7234-ef81-59fe-bfe1-1a22915ee244</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C33">
+      <value>100nF 16V X7R</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <datasheet>https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA</datasheet>
+      <fields>
+        <field name="Design_note">Exact selected 50 V C23/C5 part reused; exceeds 16 V minimum. Local bypass at the associated U7 supply pin.</field>
+        <field name="MPN">C1608X7R1H104K080AA</field>
+        <field name="manufacturer">TDK</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet">https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_C33" description=""/>
+      <property name="Design_note" value="Exact selected 50 V C23/C5 part reused; exceeds 16 V minimum. Local bypass at the associated U7 supply pin."/>
+      <property name="MPN" value="C1608X7R1H104K080AA"/>
+      <property name="manufacturer" value="TDK"/>
+      <property name="Sheetname" value="I2C isolation"/>
+      <property name="Sheetfile" value="i2c-isolation.kicad_sch"/>
+      <sheetpath names="/I2C isolation/" tstamps="/000f7293-52e2-5958-81d4-4de50e5f1cef/"/>
+      <tstamps>327e51f6-d305-5b00-82c6-5ce1bcc03c96</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R50">
+      <value>4.7k 1%</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <datasheet>https://www.vishay.com/docs/20035/dcrcwe3.pdf</datasheet>
+      <fields>
+        <field name="Design_note">Fitted MCU-side I2C pullup. Value and CRCW0603 ordering convention selected from manufacturer series data; distributor stock and assembly qualification pending. Peripheral-side pullups remain on 3V3_PERIPH.</field>
+        <field name="MPN">CRCW06034K70FKEA</field>
+        <field name="manufacturer">Vishay</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet">https://www.vishay.com/docs/20035/dcrcwe3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_R50" description=""/>
+      <property name="Design_note" value="Fitted MCU-side I2C pullup. Value and CRCW0603 ordering convention selected from manufacturer series data; distributor stock and assembly qualification pending. Peripheral-side pullups remain on 3V3_PERIPH."/>
+      <property name="MPN" value="CRCW06034K70FKEA"/>
+      <property name="manufacturer" value="Vishay"/>
+      <property name="Sheetname" value="I2C isolation"/>
+      <property name="Sheetfile" value="i2c-isolation.kicad_sch"/>
+      <sheetpath names="/I2C isolation/" tstamps="/000f7293-52e2-5958-81d4-4de50e5f1cef/"/>
+      <tstamps>b423a8db-39cc-53f8-b3d5-8ec8df1ac435</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R51">
+      <value>4.7k 1%</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <datasheet>https://www.vishay.com/docs/20035/dcrcwe3.pdf</datasheet>
+      <fields>
+        <field name="Design_note">Fitted MCU-side I2C pullup. Value and CRCW0603 ordering convention selected from manufacturer series data; distributor stock and assembly qualification pending. Peripheral-side pullups remain on 3V3_PERIPH.</field>
+        <field name="MPN">CRCW06034K70FKEA</field>
+        <field name="manufacturer">Vishay</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet">https://www.vishay.com/docs/20035/dcrcwe3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_R51" description=""/>
+      <property name="Design_note" value="Fitted MCU-side I2C pullup. Value and CRCW0603 ordering convention selected from manufacturer series data; distributor stock and assembly qualification pending. Peripheral-side pullups remain on 3V3_PERIPH."/>
+      <property name="MPN" value="CRCW06034K70FKEA"/>
+      <property name="manufacturer" value="Vishay"/>
+      <property name="Sheetname" value="I2C isolation"/>
+      <property name="Sheetfile" value="i2c-isolation.kicad_sch"/>
+      <sheetpath names="/I2C isolation/" tstamps="/000f7293-52e2-5958-81d4-4de50e5f1cef/"/>
+      <tstamps>0d8f96d8-898d-56dc-94cc-27f10709aef8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U7">
+      <value>TCA9517DR</value>
+      <footprint>Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/tca9517.pdf</datasheet>
+      <fields>
+        <field name="Design_note">A side belongs to MCU; B side to peripherals. Pin 5 EN ties to VCCB/3V3_PERIPH, not MCU rail, to avoid the internal VCCB pullup feeding an unpowered MCU rail. Internal power-good logic gates both sides independently of firmware. Each side has its own pullups. Do not connect incompatible static-offset buffers B-to-B.</field>
+        <field name="MPN">TCA9517DR</field>
+        <field name="manufacturer">Texas Instruments</field>
+        <field name="Footprint">Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tca9517.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="bus_tag_reader_revb" part="P_U7" description=""/>
+      <property name="Design_note" value="A side belongs to MCU; B side to peripherals. Pin 5 EN ties to VCCB/3V3_PERIPH, not MCU rail, to avoid the internal VCCB pullup feeding an unpowered MCU rail. Internal power-good logic gates both sides independently of firmware. Each side has its own pullups. Do not connect incompatible static-offset buffers B-to-B."/>
+      <property name="MPN" value="TCA9517DR"/>
+      <property name="manufacturer" value="Texas Instruments"/>
+      <property name="Sheetname" value="I2C isolation"/>
+      <property name="Sheetfile" value="i2c-isolation.kicad_sch"/>
+      <sheetpath names="/I2C isolation/" tstamps="/000f7293-52e2-5958-81d4-4de50e5f1cef/"/>
+      <tstamps>dafba2cb-c4c3-596a-8273-fc3dc1388fad</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="1"/>
+            <pin num="4"/>
+            <pin num="8"/>
+            <pin num="5"/>
+            <pin num="7"/>
+            <pin num="6"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="bus_tag_reader_revb" part="P_C1">
+      <docs>https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R2A225K230AB</docs>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">2.2uF 100V X7R</field>
+        <field name="Footprint">Capacitor_SMD:C_1210_3225Metric</field>
+        <field name="Datasheet">https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R2A225K230AB</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_C10">
+      <docs>https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA</docs>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100nF 50V X7R</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet">https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_C11">
+      <docs>https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E226M250AB</docs>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">22uF 25V X7R</field>
+        <field name="Footprint">Capacitor_SMD:C_1210_3225Metric</field>
+        <field name="Datasheet">https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E226M250AB</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_C12">
+      <docs>https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E226M250AB</docs>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">22uF 25V X7R</field>
+        <field name="Footprint">Capacitor_SMD:C_1210_3225Metric</field>
+        <field name="Datasheet">https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E226M250AB</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_C2">
+      <docs>https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R2A225K230AB</docs>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">2.2uF 100V X7R</field>
+        <field name="Footprint">Capacitor_SMD:C_1210_3225Metric</field>
+        <field name="Datasheet">https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R2A225K230AB</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_C20">
+      <docs>https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA</docs>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100nF 16V X7R</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet">https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_C22">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">10uF 16V X7R</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_C23">
+      <docs>https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA</docs>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100nF 16V X7R</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet">https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_C24">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">10uF 16V X7R</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_C25">
+      <docs>https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA</docs>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100nF 16V X7R</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet">https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_C3">
+      <docs>https://search.kemet.com/component-documentation/download/specsheet/C0805C224K1RACTU</docs>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">220nF 100V X7R</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet">https://search.kemet.com/component-documentation/download/specsheet/C0805C224K1RACTU</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_C30">
+      <docs>https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1C105K080AC</docs>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">1uF 16V X7R</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet">https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1C105K080AC</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_C31">
+      <docs>https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1C105K080AC</docs>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">1uF 16V X7R</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet">https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1C105K080AC</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_C32">
+      <docs>https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA</docs>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100nF 16V X7R</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet">https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_C33">
+      <docs>https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA</docs>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100nF 16V X7R</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet">https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_C4">
+      <docs>https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1C105K080AC</docs>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">1uF 16V X7R</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet">https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1C105K080AC</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_C5">
+      <docs>https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA</docs>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100nF 50V X7R</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet">https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_C6">
+      <docs>https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E226M250AB</docs>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">22uF 25V X7R</field>
+        <field name="Footprint">Capacitor_SMD:C_1210_3225Metric</field>
+        <field name="Datasheet">https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E226M250AB</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_C7">
+      <docs>https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E226M250AB</docs>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">22uF 25V X7R</field>
+        <field name="Footprint">Capacitor_SMD:C_1210_3225Metric</field>
+        <field name="Datasheet">https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E226M250AB</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_C8">
+      <docs>https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3216X7R1C106K160AC</docs>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">10uF 16V X7R</field>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet">https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3216X7R1C106K160AC</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_C9">
+      <docs>https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA</docs>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100nF 50V X7R</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet">https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_D1">
+      <docs>https://assets.nexperia.com/documents/data-sheet/PMEG10010ELR.pdf</docs>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">PMEG10010ELRX</field>
+        <field name="Footprint">Diode_SMD:Nexperia_CFP3_SOD-123W</field>
+        <field name="Datasheet">https://assets.nexperia.com/documents/data-sheet/PMEG10010ELR.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_D2">
+      <docs>https://www.diodes.com/datasheet/download/SMBJ5.0(C)A-SMBJ170(C)A.pdf</docs>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">SMBJ33A-13-F</field>
+        <field name="Footprint">Diode_SMD:D_SMB</field>
+        <field name="Datasheet">https://www.diodes.com/datasheet/download/SMBJ5.0(C)A-SMBJ170(C)A.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_D3">
+      <docs>https://diotec.com/en/product/M7.html</docs>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">M7</field>
+        <field name="Footprint">Diode_SMD:D_SMA</field>
+        <field name="Datasheet">https://diotec.com/en/product/M7.html</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_F1">
+      <docs>https://www.bourns.com/docs/product-datasheets/sf-2410fp-t.pdf</docs>
+      <fields>
+        <field name="Reference">F</field>
+        <field name="Value">SF-2410FP050T-2 / 0.5A</field>
+        <field name="Footprint">bus-tag-reader:Fuse_2410_6125</field>
+        <field name="Datasheet">https://www.bourns.com/docs/product-datasheets/sf-2410fp-t.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_J1">
+      <docs>https://www.molex.com/en-us/products/part-detail/43045-0600</docs>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">43045-0600 / BUS</field>
+        <field name="Footprint">Connector_Molex:Molex_Micro-Fit_3.0_43045-0600_2x03_P3.00mm_Horizontal</field>
+        <field name="Datasheet">https://www.molex.com/en-us/products/part-detail/43045-0600</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="CONTACT_1" type="passive"/>
+        <pin num="2" name="CONTACT_2" type="passive"/>
+        <pin num="3" name="CONTACT_3" type="passive"/>
+        <pin num="4" name="CONTACT_4" type="passive"/>
+        <pin num="5" name="CONTACT_5" type="passive"/>
+        <pin num="6" name="CONTACT_6" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_J2">
+      <docs>https://www.molex.com/en-us/products/part-detail/43045-0600</docs>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">43045-0600 / BUS</field>
+        <field name="Footprint">Connector_Molex:Molex_Micro-Fit_3.0_43045-0600_2x03_P3.00mm_Horizontal</field>
+        <field name="Datasheet">https://www.molex.com/en-us/products/part-detail/43045-0600</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="CONTACT_1" type="passive"/>
+        <pin num="2" name="CONTACT_2" type="passive"/>
+        <pin num="3" name="CONTACT_3" type="passive"/>
+        <pin num="4" name="CONTACT_4" type="passive"/>
+        <pin num="5" name="CONTACT_5" type="passive"/>
+        <pin num="6" name="CONTACT_6" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_J3">
+      <docs>https://www.jst-mfg.com/product/pdf/eng/eXH.pdf</docs>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">PN532 I2C</field>
+        <field name="Footprint">Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical</field>
+        <field name="Datasheet">https://www.jst-mfg.com/product/pdf/eng/eXH.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="passive"/>
+        <pin num="2" name="3V3_PERIPH" type="passive"/>
+        <pin num="3" name="SDA_PERIPH" type="passive"/>
+        <pin num="4" name="SCL_PERIPH" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_J4">
+      <docs>https://www.jst-mfg.com/product/pdf/eng/eXH.pdf</docs>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">OLED I2C</field>
+        <field name="Footprint">Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical</field>
+        <field name="Datasheet">https://www.jst-mfg.com/product/pdf/eng/eXH.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="passive"/>
+        <pin num="2" name="3V3_PERIPH" type="passive"/>
+        <pin num="3" name="SCL_PERIPH" type="passive"/>
+        <pin num="4" name="SDA_PERIPH" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_J5">
+      <docs>https://www.jst-mfg.com/product/pdf/eng/eXH.pdf</docs>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">EC11 ENCODER</field>
+        <field name="Footprint">Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical</field>
+        <field name="Datasheet">https://www.jst-mfg.com/product/pdf/eng/eXH.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="ENC_CLK" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+        <pin num="3" name="ENC_DT" type="passive"/>
+        <pin num="4" name="ENC_SW" type="passive"/>
+        <pin num="5" name="3V3_MCU" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_J6">
+      <docs>https://www.jst-mfg.com/product/pdf/eng/eXH.pdf</docs>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">BUZZER</field>
+        <field name="Footprint">Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</field>
+        <field name="Datasheet">https://www.jst-mfg.com/product/pdf/eng/eXH.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="BUS_5V" type="passive"/>
+        <pin num="2" name="BZ_MINUS" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_L1">
+      <docs>https://www.bourns.com/docs/Product-Datasheets/SRN1060.pdf</docs>
+      <fields>
+        <field name="Reference">L</field>
+        <field name="Value">22uH SRN1060-220M</field>
+        <field name="Footprint">Inductor_SMD:L_Bourns-SRN1060</field>
+        <field name="Datasheet">https://www.bourns.com/docs/Product-Datasheets/SRN1060.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_L2">
+      <docs>https://www.bourns.com/docs/product-datasheets/srn6045.pdf</docs>
+      <fields>
+        <field name="Reference">L</field>
+        <field name="Value">4.7uH SRN6045-4R7Y</field>
+        <field name="Footprint">bus-tag-reader:L_Bourns_SRN6045_6x6</field>
+        <field name="Datasheet">https://www.bourns.com/docs/product-datasheets/srn6045.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_Q1">
+      <docs>https://www.aosmd.com/sites/default/files/res/datasheets/AO3400A.pdf</docs>
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">AO3400A</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet">https://www.aosmd.com/sites/default/files/res/datasheets/AO3400A.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="G" type="input"/>
+        <pin num="2" name="S" type="passive"/>
+        <pin num="3" name="D" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_Q2">
+      <docs>https://www.onsemi.com/download/data-sheet/pdf/bss138lt1-d.pdf</docs>
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">BSS138LT1G</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet">https://www.onsemi.com/download/data-sheet/pdf/bss138lt1-d.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="G" type="input"/>
+        <pin num="2" name="S" type="passive"/>
+        <pin num="3" name="D" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_R1">
+      <docs>https://www.vishay.com/docs/20043/crcwhpe3.pdf</docs>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">0R / 10A jumper</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet">https://www.vishay.com/docs/20043/crcwhpe3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_R2">
+      <docs>https://www.vishay.com/docs/20035/dcrcwe3.pdf</docs>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">100k 1%</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet">https://www.vishay.com/docs/20035/dcrcwe3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_R20">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">33R</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_R25">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">220R</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_R26">
+      <docs>https://www.vishay.com/docs/20035/dcrcwe3.pdf</docs>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">100k</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet">https://www.vishay.com/docs/20035/dcrcwe3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_R27">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">4.7k / DNP if modules fitted</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_R28">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">4.7k / DNP if modules fitted</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_R3">
+      <docs>https://www.vishay.com/docs/20035/dcrcwe3.pdf</docs>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">24.9k 1%</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet">https://www.vishay.com/docs/20035/dcrcwe3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_R32">
+      <docs>https://www.vishay.com/docs/20035/dcrcwe3.pdf</docs>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">10k</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet">https://www.vishay.com/docs/20035/dcrcwe3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_R33">
+      <docs>https://www.vishay.com/docs/20035/dcrcwe3.pdf</docs>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">10k</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet">https://www.vishay.com/docs/20035/dcrcwe3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_R34">
+      <docs>https://www.vishay.com/docs/20035/dcrcwe3.pdf</docs>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">100k</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet">https://www.vishay.com/docs/20035/dcrcwe3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_R4">
+      <docs>https://www.vishay.com/docs/20035/dcrcwe3.pdf</docs>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">140k 1%</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet">https://www.vishay.com/docs/20035/dcrcwe3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_R40">
+      <docs>https://www.vishay.com/docs/20043/crcwhpe3.pdf</docs>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">0R QUALIFICATION / DNP</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet">https://www.vishay.com/docs/20043/crcwhpe3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_R41">
+      <docs>https://www.vishay.com/docs/20043/crcwhpe3.pdf</docs>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">0R QUALIFICATION / DNP</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet">https://www.vishay.com/docs/20043/crcwhpe3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_R42">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">10R QUALIFICATION / DNP</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_R43">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">10R QUALIFICATION / DNP</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_R5">
+      <docs>https://www.vishay.com/docs/20035/dcrcwe3.pdf</docs>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">10k 1%</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet">https://www.vishay.com/docs/20035/dcrcwe3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_R50">
+      <docs>https://www.vishay.com/docs/20035/dcrcwe3.pdf</docs>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">4.7k 1%</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet">https://www.vishay.com/docs/20035/dcrcwe3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_R51">
+      <docs>https://www.vishay.com/docs/20035/dcrcwe3.pdf</docs>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">4.7k 1%</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet">https://www.vishay.com/docs/20035/dcrcwe3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_U1">
+      <docs>https://wiki.nologo.tech/en/product/esp32/esp32c3SuperMini/esp32C3SuperMini.html</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">ESP32-C3 SuperMini socketed assembly / power-right</field>
+        <field name="Footprint">spoolwarden:ESP32-C3_SuperMini_Socket</field>
+        <field name="Datasheet">https://wiki.nologo.tech/en/product/esp32/esp32c3SuperMini/esp32C3SuperMini.html</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="GPIO5" type="bidirectional"/>
+        <pin num="2" name="GPIO6" type="bidirectional"/>
+        <pin num="3" name="GPIO7" type="input"/>
+        <pin num="4" name="GPIO8" type="no_connect"/>
+        <pin num="5" name="GPIO9" type="no_connect"/>
+        <pin num="6" name="GPIO10" type="no_connect"/>
+        <pin num="7" name="GPIO20" type="input"/>
+        <pin num="8" name="GPIO21" type="no_connect"/>
+        <pin num="9" name="5V_/_VBUS" type="passive"/>
+        <pin num="10" name="GND" type="power_in"/>
+        <pin num="11" name="3V3_OUT" type="power_out"/>
+        <pin num="12" name="GPIO4" type="input"/>
+        <pin num="13" name="GPIO3" type="input"/>
+        <pin num="14" name="GPIO2" type="no_connect"/>
+        <pin num="15" name="GPIO1" type="input"/>
+        <pin num="16" name="GPIO0" type="output"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_U2">
+      <docs>https://www.ti.com/lit/ds/symlink/lmr36510.pdf</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">LMR36510ADDAR</field>
+        <field name="Footprint">Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.71x3.4mm_ThermalVias</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/lmr36510.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="PGND" type="power_in"/>
+        <pin num="2" name="VIN" type="power_in"/>
+        <pin num="3" name="EN" type="input"/>
+        <pin num="4" name="PG" type="open_collector"/>
+        <pin num="5" name="FB" type="input"/>
+        <pin num="6" name="VCC" type="power_out"/>
+        <pin num="7" name="BOOT" type="input"/>
+        <pin num="8" name="SW" type="output"/>
+        <pin num="9" name="EP" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_U3">
+      <docs>https://www.diodes.com/datasheet/download/AP63200-AP63201-AP63203-AP63205.pdf</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">AP63203WU-7</field>
+        <field name="Footprint">Package_TO_SOT_SMD:TSOT-23-6</field>
+        <field name="Datasheet">https://www.diodes.com/datasheet/download/AP63200-AP63201-AP63203-AP63205.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="FB" type="input"/>
+        <pin num="2" name="EN" type="input"/>
+        <pin num="3" name="VIN" type="power_in"/>
+        <pin num="4" name="GND" type="power_in"/>
+        <pin num="5" name="SW" type="output"/>
+        <pin num="6" name="BST" type="input"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_U4">
+      <docs>https://www.ti.com/lit/ds/symlink/thvd1450.pdf</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">THVD1450DR / RX only</field>
+        <field name="Footprint">Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/thvd1450.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="R" type="output"/>
+        <pin num="2" name="~{RE}" type="input"/>
+        <pin num="3" name="DE" type="input"/>
+        <pin num="4" name="D" type="input"/>
+        <pin num="5" name="GND" type="power_in"/>
+        <pin num="6" name="A" type="bidirectional"/>
+        <pin num="7" name="B" type="bidirectional"/>
+        <pin num="8" name="VCC" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_U6">
+      <docs>https://www.ti.com/lit/ds/symlink/lm66100.pdf</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">LM66100DCKR</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-363_SC-70-6</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/lm66100.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VIN" type="power_in"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="CE" type="input"/>
+        <pin num="4" name="NC" type="no_connect"/>
+        <pin num="5" name="ST" type="open_collector"/>
+        <pin num="6" name="VOUT" type="power_out"/>
+      </pins>
+    </libpart>
+    <libpart lib="bus_tag_reader_revb" part="P_U7">
+      <docs>https://www.ti.com/lit/ds/symlink/tca9517.pdf</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TCA9517DR</field>
+        <field name="Footprint">Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tca9517.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VCCA" type="power_in"/>
+        <pin num="2" name="SCLA" type="bidirectional"/>
+        <pin num="3" name="SDAA" type="bidirectional"/>
+        <pin num="4" name="GND" type="power_in"/>
+        <pin num="5" name="EN" type="input"/>
+        <pin num="6" name="SDAB" type="bidirectional"/>
+        <pin num="7" name="SCLB" type="bidirectional"/>
+        <pin num="8" name="VCCB" type="power_in"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="bus_tag_reader_revb">
+      <uri>${KIPRJMOD}/bus_tag_reader_revb.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="3V3_MCU" class="LocalPower">
+      <node ref="C20" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C22" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C23" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C32" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="J5" pin="5" pinfunction="3V3_MCU_5" pintype="passive"/>
+      <node ref="R32" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R50" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R51" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U1" pin="11" pinfunction="3V3_OUT_11" pintype="power_out"/>
+      <node ref="U4" pin="8" pinfunction="VCC_8" pintype="power_in"/>
+      <node ref="U7" pin="1" pinfunction="VCCA_1" pintype="power_in"/>
+    </net>
+    <net code="2" name="3V3_PERIPH" class="LocalPower">
+      <node ref="C11" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C12" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C24" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C25" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C33" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="J3" pin="2" pinfunction="3V3_PERIPH_2" pintype="passive"/>
+      <node ref="J4" pin="2" pinfunction="3V3_PERIPH_2" pintype="passive"/>
+      <node ref="L2" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R27" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R28" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U3" pin="1" pinfunction="FB_1" pintype="input"/>
+      <node ref="U7" pin="5" pinfunction="EN_5" pintype="input"/>
+      <node ref="U7" pin="8" pinfunction="VCCB_8" pintype="power_in"/>
+    </net>
+    <net code="3" name="24V_CLAMPED" class="LocalPower">
+      <node ref="D1" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D2" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="R1" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="4" name="24V_FUSED" class="LocalPower">
+      <node ref="D1" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="F1" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="5" name="BOOT_5V" class="Default">
+      <node ref="C5" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U2" pin="7" pinfunction="BOOT_7" pintype="input"/>
+    </net>
+    <net code="6" name="BOOT_PERIPH" class="Default">
+      <node ref="C10" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U3" pin="6" pinfunction="BST_6" pintype="input"/>
+    </net>
+    <net code="7" name="BUS_5V" class="LocalPower">
+      <node ref="C30" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C6" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C7" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C8" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C9" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="D3" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="J6" pin="1" pinfunction="BUS_5V_1" pintype="passive"/>
+      <node ref="L1" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R2" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R33" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U3" pin="2" pinfunction="EN_2" pintype="input"/>
+      <node ref="U3" pin="3" pinfunction="VIN_3" pintype="power_in"/>
+      <node ref="U6" pin="1" pinfunction="VIN_1" pintype="power_in"/>
+    </net>
+    <net code="8" name="BUS_24V" class="LocalPower">
+      <node ref="F1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R40" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="9" name="BUS_A" class="BusSignal">
+      <node ref="R42" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U4" pin="6" pinfunction="A_6" pintype="bidirectional"/>
+    </net>
+    <net code="10" name="BUS_B" class="BusSignal">
+      <node ref="R43" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U4" pin="7" pinfunction="B_7" pintype="bidirectional"/>
+    </net>
+    <net code="11" name="BUS_RO" class="Default">
+      <node ref="R20" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U4" pin="1" pinfunction="R_1" pintype="output"/>
+    </net>
+    <net code="12" name="BUS_RX" class="Default">
+      <node ref="R20" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U1" pin="7" pinfunction="GPIO20_7" pintype="input"/>
+    </net>
+    <net code="13" name="BUS_SENSE_GATE" class="Default">
+      <node ref="Q2" pin="1" pinfunction="G_1" pintype="input"/>
+      <node ref="R33" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R34" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="14" name="BUS_SUPPLY_PRESENT_N" class="Default">
+      <node ref="Q2" pin="3" pinfunction="D_3" pintype="passive"/>
+      <node ref="R32" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U1" pin="3" pinfunction="GPIO7_3" pintype="input"/>
+    </net>
+    <net code="15" name="BUZZER" class="Default">
+      <node ref="R25" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U1" pin="16" pinfunction="GPIO0_16" pintype="output"/>
+    </net>
+    <net code="16" name="BZ_GATE" class="Default">
+      <node ref="Q1" pin="1" pinfunction="G_1" pintype="input"/>
+      <node ref="R25" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R26" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="17" name="BZ_MINUS" class="LocalPower">
+      <node ref="D3" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="J6" pin="2" pinfunction="BZ_MINUS_2" pintype="passive"/>
+      <node ref="Q1" pin="3" pinfunction="D_3" pintype="passive"/>
+    </net>
+    <net code="18" name="C3_5V" class="LocalPower">
+      <node ref="C31" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U1" pin="9" pinfunction="5V_/_VBUS_9" pintype="passive"/>
+      <node ref="U6" pin="3" pinfunction="CE_3" pintype="input"/>
+      <node ref="U6" pin="6" pinfunction="VOUT_6" pintype="power_out"/>
+    </net>
+    <net code="19" name="ENC_CLK" class="Default">
+      <node ref="J5" pin="1" pinfunction="ENC_CLK_1" pintype="passive"/>
+      <node ref="U1" pin="13" pinfunction="GPIO3_13" pintype="input"/>
+    </net>
+    <net code="20" name="ENC_DT" class="Default">
+      <node ref="J5" pin="3" pinfunction="ENC_DT_3" pintype="passive"/>
+      <node ref="U1" pin="12" pinfunction="GPIO4_12" pintype="input"/>
+    </net>
+    <net code="21" name="ENC_SW" class="Default">
+      <node ref="J5" pin="4" pinfunction="ENC_SW_4" pintype="passive"/>
+      <node ref="U1" pin="15" pinfunction="GPIO1_15" pintype="input"/>
+    </net>
+    <net code="22" name="EN_5V" class="Default">
+      <node ref="R4" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R5" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U2" pin="3" pinfunction="EN_3" pintype="input"/>
+    </net>
+    <net code="23" name="FB_5V" class="Default">
+      <node ref="R2" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R3" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U2" pin="5" pinfunction="FB_5" pintype="input"/>
+    </net>
+    <net code="24" name="GND" class="Default">
+      <node ref="C1" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C11" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C12" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C2" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C20" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C22" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C23" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C24" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C25" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C3" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C30" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C31" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C32" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C33" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C4" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C6" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C7" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C8" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C9" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="D2" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="J3" pin="1" pinfunction="GND_1" pintype="passive"/>
+      <node ref="J4" pin="1" pinfunction="GND_1" pintype="passive"/>
+      <node ref="J5" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="Q1" pin="2" pinfunction="S_2" pintype="passive"/>
+      <node ref="Q2" pin="2" pinfunction="S_2" pintype="passive"/>
+      <node ref="R26" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R3" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R34" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R41" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R5" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U1" pin="10" pinfunction="GND_10" pintype="power_in"/>
+      <node ref="U2" pin="1" pinfunction="PGND_1" pintype="power_in"/>
+      <node ref="U2" pin="9" pinfunction="EP_9" pintype="passive"/>
+      <node ref="U3" pin="4" pinfunction="GND_4" pintype="power_in"/>
+      <node ref="U4" pin="2" pinfunction="~{RE}_2" pintype="input"/>
+      <node ref="U4" pin="3" pinfunction="DE_3" pintype="input"/>
+      <node ref="U4" pin="4" pinfunction="D_4" pintype="input"/>
+      <node ref="U4" pin="5" pinfunction="GND_5" pintype="power_in"/>
+      <node ref="U6" pin="2" pinfunction="GND_2" pintype="power_in"/>
+      <node ref="U6" pin="5" pinfunction="ST_5" pintype="open_collector"/>
+      <node ref="U7" pin="4" pinfunction="GND_4" pintype="power_in"/>
+    </net>
+    <net code="25" name="RAW_BUS_1" class="BusSignal">
+      <node ref="J1" pin="1" pinfunction="CONTACT_1_1" pintype="passive"/>
+      <node ref="J2" pin="1" pinfunction="CONTACT_1_1" pintype="passive"/>
+      <node ref="R43" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="26" name="RAW_BUS_2" class="BusPower">
+      <node ref="J1" pin="2" pinfunction="CONTACT_2_2" pintype="passive"/>
+      <node ref="J2" pin="2" pinfunction="CONTACT_2_2" pintype="passive"/>
+      <node ref="R41" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="27" name="RAW_BUS_3" class="BusPower">
+      <node ref="J1" pin="3" pinfunction="CONTACT_3_3" pintype="passive"/>
+      <node ref="J2" pin="3" pinfunction="CONTACT_3_3" pintype="passive"/>
+      <node ref="R40" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="28" name="RAW_BUS_4" class="BusSignal">
+      <node ref="J1" pin="4" pinfunction="CONTACT_4_4" pintype="passive"/>
+      <node ref="J2" pin="4" pinfunction="CONTACT_4_4" pintype="passive"/>
+    </net>
+    <net code="29" name="RAW_BUS_5" class="BusSignal">
+      <node ref="J1" pin="5" pinfunction="CONTACT_5_5" pintype="passive"/>
+      <node ref="J2" pin="5" pinfunction="CONTACT_5_5" pintype="passive"/>
+    </net>
+    <net code="30" name="RAW_BUS_6" class="BusSignal">
+      <node ref="J1" pin="6" pinfunction="CONTACT_6_6" pintype="passive"/>
+      <node ref="J2" pin="6" pinfunction="CONTACT_6_6" pintype="passive"/>
+      <node ref="R42" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="31" name="SCL_MCU" class="Default">
+      <node ref="R51" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U1" pin="2" pinfunction="GPIO6_2" pintype="bidirectional"/>
+      <node ref="U7" pin="2" pinfunction="SCLA_2" pintype="bidirectional"/>
+    </net>
+    <net code="32" name="SCL_PERIPH" class="Default">
+      <node ref="J3" pin="4" pinfunction="SCL_PERIPH_4" pintype="passive"/>
+      <node ref="J4" pin="3" pinfunction="SCL_PERIPH_3" pintype="passive"/>
+      <node ref="R28" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U7" pin="7" pinfunction="SCLB_7" pintype="bidirectional"/>
+    </net>
+    <net code="33" name="SDA_MCU" class="Default">
+      <node ref="R50" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U1" pin="1" pinfunction="GPIO5_1" pintype="bidirectional"/>
+      <node ref="U7" pin="3" pinfunction="SDAA_3" pintype="bidirectional"/>
+    </net>
+    <net code="34" name="SDA_PERIPH" class="Default">
+      <node ref="J3" pin="3" pinfunction="SDA_PERIPH_3" pintype="passive"/>
+      <node ref="J4" pin="4" pinfunction="SDA_PERIPH_4" pintype="passive"/>
+      <node ref="R27" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U7" pin="6" pinfunction="SDAB_6" pintype="bidirectional"/>
+    </net>
+    <net code="35" name="SW_5V" class="Default">
+      <node ref="C5" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="L1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U2" pin="8" pinfunction="SW_8" pintype="output"/>
+    </net>
+    <net code="36" name="SW_PERIPH" class="Default">
+      <node ref="C10" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="L2" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U3" pin="5" pinfunction="SW_5" pintype="output"/>
+    </net>
+    <net code="37" name="VCC_5V" class="Default">
+      <node ref="C4" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U2" pin="6" pinfunction="VCC_6" pintype="power_out"/>
+    </net>
+    <net code="38" name="VIN_BUCK" class="LocalPower">
+      <node ref="C1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C2" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C3" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R1" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R4" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U2" pin="2" pinfunction="VIN_2" pintype="power_in"/>
+    </net>
+    <net code="39" name="unconnected-(U1-GPIO2-Pad14)" class="Default">
+      <node ref="U1" pin="14" pinfunction="GPIO2_14" pintype="no_connect"/>
+    </net>
+    <net code="40" name="unconnected-(U1-GPIO8-Pad4)" class="Default">
+      <node ref="U1" pin="4" pinfunction="GPIO8_4" pintype="no_connect"/>
+    </net>
+    <net code="41" name="unconnected-(U1-GPIO9-Pad5)" class="Default">
+      <node ref="U1" pin="5" pinfunction="GPIO9_5" pintype="no_connect"/>
+    </net>
+    <net code="42" name="unconnected-(U1-GPIO10-Pad6)" class="Default">
+      <node ref="U1" pin="6" pinfunction="GPIO10_6" pintype="no_connect"/>
+    </net>
+    <net code="43" name="unconnected-(U1-GPIO21-Pad8)" class="Default">
+      <node ref="U1" pin="8" pinfunction="GPIO21_8" pintype="no_connect"/>
+    </net>
+    <net code="44" name="unconnected-(U2-PG-Pad4)" class="Default">
+      <node ref="U2" pin="4" pinfunction="PG_4" pintype="open_collector+no_connect"/>
+    </net>
+    <net code="45" name="unconnected-(U6-NC-Pad4)" class="Default">
+      <node ref="U6" pin="4" pinfunction="NC_4" pintype="no_connect"/>
+    </net>
+  </nets>
+</export>

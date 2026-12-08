@@ -1,0 +1,85 @@
+{
+  "note": "Router-only barriers; actual feedback copper is preserved in PCB",
+  "edge_guard_width_mm": 0.5,
+  "omitted_already_routed_pins": [
+    "R2.1",
+    "U3.1"
+  ],
+  "protected_sense_paths": [
+    {
+      "net": "3V3_PERIPH",
+      "layer": "F.Cu",
+      "width_mm": 0.2,
+      "points_mm": [
+        [
+          65.825,
+          30.9
+        ],
+        [
+          65.825,
+          33.0
+        ]
+      ]
+    },
+    {
+      "net": "BUS_5V",
+      "layer": "F.Cu",
+      "width_mm": 0.25,
+      "points_mm": [
+        [
+          43.525,
+          45.3
+        ],
+        [
+          43.525,
+          42.5
+        ]
+      ]
+    },
+    {
+      "net": "BUS_5V",
+      "layer": "F.Cu",
+      "width_mm": 0.25,
+      "points_mm": [
+        [
+          28.475,
+          44.0
+        ],
+        [
+          28.475,
+          45.3
+        ]
+      ]
+    },
+    {
+      "net": "BUS_5V",
+      "layer": "F.Cu",
+      "width_mm": 0.25,
+      "points_mm": [
+        [
+          43.525,
+          42.5
+        ],
+        [
+          43.525,
+          38.6
+        ]
+      ]
+    },
+    {
+      "net": "BUS_5V",
+      "layer": "F.Cu",
+      "width_mm": 0.25,
+      "points_mm": [
+        [
+          28.475,
+          45.3
+        ],
+        [
+          43.525,
+          45.3
+        ]
+      ]
+    }
+  ]
+}

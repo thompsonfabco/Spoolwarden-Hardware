@@ -1,0 +1,55 @@
+OFFLINE ENFORCED: kernel denies IPv4, IPv6, Unix sockets and network operations.
+2026-12-08 16:37:37.835 INFO   Freerouting CLI v2.6.0 (build-date: 2026-11-25)
+2026-12-08 16:37:37.838 INFO   Hardware: 9 CPU cores, 7973 MB RAM
+2026-12-08 16:37:37.839 WARN   The '-mp' command-line flag is deprecated and will be removed in a future release; use '--router.autorouter.max_passes' instead.
+2026-12-08 16:37:37.839 WARN   The '-mt' command-line flag is deprecated and will be removed in a future release; use '--router.max_threads=<n>' instead.
+2026-12-08 16:37:38.109 INFO   [316F39\F9D851] Loading board file 'bus-tag-reader-rev-b.dsn'...
+2026-12-08 16:37:38.197 INFO   Layer 'F.Cu' contains a power plane / large copper pour covering >=30% of the board; associated net(s) configured for plane routing.
+2026-12-08 16:37:38.197 INFO   Layer 'B.Cu' contains a power plane / large copper pour covering >=30% of the board; associated net(s) configured for plane routing.
+2026-12-08 16:37:38.204 INFO   The board's own vias decide: router.autorouter.via_touching_pad = true.
+2026-12-08 16:37:38.206 INFO   1 multi-pin net-tie cluster(s) identified and indexed.
+2026-12-08 16:37:38.207 INFO   [316F39\F9D851] Job '316F39\F9D851' started at 2026-12-08T21:37:38.207408635Z.
+2026-12-08 16:37:38.234 WARN   Design Warning: Board has 11 pre-existing clearance violation(s) in the loaded design (before routing):
+  - 11 unfixable violation(s) (cannot be resolved by Freerouting):
+      * 11 fixed trace/via clearance violations (first 5 shown):
+          - FixedTrace#682 [net RAW_BUS_2] <-> ObstacleArea#260
+          - FixedTrace#681 [net RAW_BUS_2] <-> ObstacleArea#240
+          - FixedTrace#679 [net RAW_BUS_2] <-> ObstacleArea#260
+          - FixedTrace#678 [net RAW_BUS_2] <-> ObstacleArea#240
+          - FixedTrace#641 [net BUS_5V] <-> ObstacleArea#13
+          ... and 6 more
+  - 0 potentially fixable violations
+Notice: Freerouting does not modify component placement, board outlines, or fixed items.
+Resolving these 11 unfixable violation(s) is the responsibility of the board author in their EDA tool (e.g. KiCad).
+2026-12-08 16:37:38.246 INFO   [316F39\F9D851] Pipeline thread limits: autorouter pass is single-threaded, optimizer.max_threads=4.
+2026-12-08 16:37:38.299 INFO   [316F39\F9D851] Fanout stage started on board '46a75d332747c79b82cab3f57b7d538d' with 101 of 136 SMD pins needing fanout (33 already connected, 2 netless, 0 ignored).
+2026-12-08 16:37:38.299 INFO   BGA detector: evaluated 53 SMD component(s); none met the BGA area-array threshold (minPins=9).
+2026-12-08 16:37:38.299 INFO   [316F39\F9D851] BGA detector: evaluated 53 SMD component(s); none met the BGA area-array threshold (minPins=9).
+2026-12-08 16:37:38.983 INFO   [316F39\F9D851] Fanout pass #1 on board 'be49c2f08636fd26715e139dd4b70365' completed in 0.64 seconds with 56 SMD pins fanouted, 0 not routed, 0 insert errors, +25 extra vias (0 SMD pins still to check in pass, ripup costs=100).
+2026-12-08 16:37:39.542 INFO   [316F39\F9D851] Fanout pass #2 on board 'ad44926cd9e877be96442e91972cb935' completed in 0.55 seconds with 6 SMD pins fanouted, 0 not routed, 0 insert errors, +3 extra vias (0 SMD pins still to check in pass, ripup costs=200).
+2026-12-08 16:37:39.821 INFO   [316F39\F9D851] Fanout pass #3 on board 'ad44926cd9e877be96442e91972cb935' completed in 0.27 seconds with 3 SMD pins fanouted, 0 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=300).
+2026-12-08 16:37:39.830 INFO   [316F39\F9D851] Fanout stage completed: started with 134 total SMD pins, completed in 1.50 seconds, escaped pins: 108/134 (80.6%), using 1.56 total CPU seconds, 0.59 GB total allocated, and 92.1 MB peak heap usage.
+2026-12-08 16:37:39.880 INFO   [316F39\F9D851] Auto-routing stage started on board 'ad44926cd9e877be96442e91972cb935' with baseline score 652.58 for 37 unrouted items.
+2026-12-08 16:37:44.346 INFO   [316F39\F9D851] Auto-routing pass #1 on board 'ad44926cd9e877be96442e91972cb935' was completed in 4.44 seconds with score 915.49 (9 unrouted and 11 violations).
+2026-12-08 16:37:46.283 INFO   [316F39\F9D851] Auto-routing pass #2 on board '501b283229988b11a49d8a46a8b67675' was completed in 1.90 seconds with score 934.27 (7 unrouted and 11 violations).
+2026-12-08 16:37:48.201 INFO   [316F39\F9D851] Auto-routing pass #3 on board '8ca285a5cedb232bf9670da8d16f9ae5' was completed in 1.88 seconds with score 953.05 (5 unrouted and 11 violations).
+2026-12-08 16:37:49.670 INFO   [316F39\F9D851] Auto-routing pass #4 on board '87412ac37148a7d110c90c2e050e802c' was completed in 1.43 seconds with score 971.83 (3 unrouted and 11 violations).
+2026-12-08 16:37:50.858 INFO   [316F39\F9D851] Auto-routing pass #5 on board 'ae8db4d1b3f9f9d19d8019bea1abc604' was completed in 1.15 seconds with score 971.83 (3 unrouted and 11 violations).
+2026-12-08 16:37:51.548 INFO   [316F39\F9D851] Auto-routing pass #6 on board '94cc7f9f251bc2a1676b84103119c292' was completed in 0.64 seconds with score 990.61 (1 unrouted and 11 violations).
+2026-12-08 16:37:51.726 INFO   [316F39\F9D851] Auto-routing pass #7 on board 'd6001e7d57a707c3e0f251314cf01517' was completed in 0.14 seconds with score 990.61 (1 unrouted and 11 violations).
+2026-12-08 16:37:52.341 INFO   [316F39\F9D851] Auto-routing pass #8 on board '5fb1ca94fe033ce861f1d0fdaaf0bc01' was completed in 0.57 seconds with score 990.61 (1 unrouted and 11 violations).
+2026-12-08 16:37:52.512 INFO   [316F39\F9D851] Auto-routing pass #9 on board 'd6001e7d57a707c3e0f251314cf01517' was completed in 0.16 seconds with score 990.61 (1 unrouted and 11 violations).
+2026-12-08 16:37:53.365 INFO   [316F39\F9D851] Auto-routing pass #10 on board 'fff2d5ffe6d5f4d5a7e4c3842b780c12' was completed in 0.81 seconds with score 990.61 (1 unrouted and 11 violations).
+2026-12-08 16:37:53.526 INFO   [316F39\F9D851] Auto-routing pass #11 on board 'd6001e7d57a707c3e0f251314cf01517' was completed in 0.15 seconds with score 990.61 (1 unrouted and 11 violations).
+2026-12-08 16:37:54.538 INFO   [316F39\F9D851] Auto-routing pass #12 on board 'c6fb671d68d255b3ad5ab0ae68f6574e' was completed in 0.93 seconds with score 990.61 (1 unrouted and 11 violations).
+2026-12-08 16:37:54.714 INFO   [316F39\F9D851] Auto-routing pass #13 on board '3ef31f5cfccca592423b1c3575dc5896' was completed in 0.14 seconds with score 990.61 (1 unrouted and 11 violations).
+2026-12-08 16:37:55.913 INFO   [316F39\F9D851] Auto-routing pass #14 on board '10cbe4ee965cab947f4e268315266570' was completed in 1.16 seconds with score 990.61 (1 unrouted and 11 violations).
+2026-12-08 16:37:55.966 INFO   [316F39\F9D851] Last-mile rip-up removed 24 blocking trace(s) or via(s) around 1 remaining connection(s).
+2026-12-08 16:37:58.598 INFO   [316F39\F9D851] Auto-routing pass #15 on board 'ec7655c0617d08b50e0c8ca379eec915' was completed in 2.59 seconds with score 981.22 (2 unrouted and 11 violations).
+2026-12-08 16:37:59.977 INFO   [316F39\F9D851] Auto-routing pass #16 on board 'f596d11f96e1e6205c2348f8e8a2f992' was completed in 1.34 seconds with score 990.61 (1 unrouted and 11 violations).
+2026-12-08 16:38:00.211 INFO   [316F39\F9D851] Auto-routing pass #17 on board '931d18f991fa696b651bb14b7397a77d' was completed in 0.19 seconds with score 1000.00 (0 unrouted and 11 violations).
+2026-12-08 16:38:00.276 INFO   [316F39\F9D851] Auto-routing pass #18 on board '815a2fc8588ff207f3dd190b943f0757' was completed in 0.02 seconds with score 1000.00 (0 unrouted and 11 violations).
+2026-12-08 16:38:00.377 INFO   [316F39\F9D851] Auto-routing stage completed: started with 61 unrouted nets, completed in 22.11 seconds, final score: 1000.00 (0 unrouted and 11 violations), using 0.00 total CPU seconds, 0.00 GB total allocated, and 127.6 MB peak heap usage.
+2026-12-08 16:38:00.381 INFO   [316F39\F9D851] Job '316F39\F9D851' finished with state: COMPLETED (elapsed: 22.17 seconds, finished at UTC: 2026-12-08T21:38:00.381754235Z).
+2026-12-08 16:38:00.407 INFO   Saving output file '/workspace/scratch/96e6ac3a2804/Spoolwarden-Hardware/devices/bus-tag-reader/kicad-rev-b/routing/bus-tag-reader-rev-b.ses' (SES)...
+2026-12-08 16:38:00.407 INFO   Successfully saved output file '/workspace/scratch/96e6ac3a2804/Spoolwarden-Hardware/devices/bus-tag-reader/kicad-rev-b/routing/bus-tag-reader-rev-b.ses' (31446 bytes).

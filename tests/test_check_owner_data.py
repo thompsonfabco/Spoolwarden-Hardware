@@ -150,6 +150,56 @@ def make_pdf(path, stream_text=b"", raw_stream=None):
     return path
 
 
+PUBLIC_MPN = "TPD2EUSB30ADRTR"
+SYNTHETIC_SERIAL = "ABC123456" + "DEF789"
+
+
+@pytest.fixture(params=["text", "xml", "pdf-metadata", "pdf-stream"])
+def component_document(tmp_path, request):
+    """Exercise the same content through each format's existing scan path."""
+    def write(text):
+        if request.param == "pdf-stream":
+            p = make_pdf(tmp_path / "part.pdf", b"BT (" + text.encode() + b") Tj ET")
+            return p, "part.pdf!stream1:1"
+        if request.param == "pdf-metadata":
+            p = tmp_path / "part.pdf"
+            p.write_bytes(b"%PDF-1.4\n<< /Subject (" + text.encode() + b") >>\n%%EOF\n")
+            return p, "part.pdf:2"
+        p = tmp_path / ("part.xml" if request.param == "xml" else "part.txt")
+        if request.param == "xml":
+            text = "<part>" + text.replace("2", "&#50;").replace("@", "&#64;") + "</part>"
+        p.write_text(text, encoding="utf-8")
+        return p, f"{p.name}:1"
+    return write
+
+
+def test_vetted_component_mpn_is_not_a_printer_serial(component_document):
+    p, _ = component_document(PUBLIC_MPN)
+    assert cod.scan_file(p, p.name, []) == []
+
+
+def test_component_mpn_does_not_excuse_another_serial_on_the_same_line(component_document):
+    p, label = component_document(f"{PUBLIC_MPN} {SYNTHETIC_SERIAL}")
+    assert cod.scan_file(p, p.name, []) == [f"{label}: printer-serial-like string: {SYNTHETIC_SERIAL}"]
+
+
+def test_component_mpn_exception_requires_the_exact_part(component_document):
+    different_part = PUBLIC_MPN[:-1] + "S"
+    p, label = component_document(different_part)
+    assert cod.scan_file(p, p.name, []) == [f"{label}: printer-serial-like string: {different_part}"]
+
+
+def test_component_mpn_does_not_excuse_email_or_owner_terms(component_document):
+    # Even an email whose local part is the exact MPN remains an email finding.
+    email = PUBLIC_MPN + "@" + "mail.test"
+    p, label = component_document(f"{PUBLIC_MPN} {email} ZZQTerm")
+    assert cod.scan_file(p, p.name, [PUBLIC_MPN, "zzqterm"]) == [
+        f"{label}: email address: {email}",
+        f"{label}: owner term #1",
+        f"{label}: owner term #2",
+    ]
+
+
 def test_pdf_email_inside_compressed_stream_is_found(tmp_path):
     p = make_pdf(tmp_path / "a.pdf", b"BT (Contact " + EMAIL.encode() + b") Tj ET")
     assert EMAIL.encode() not in p.read_bytes()  # the old raw-byte scan could not see it

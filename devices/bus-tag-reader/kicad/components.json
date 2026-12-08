@@ -1,0 +1,2143 @@
+{
+  "device": "bus-tag-reader",
+  "revision": "A-prototype",
+  "root_uuid": "4b0e6386-888d-5769-8a6c-b09f8fd1e6dc",
+  "connector_pin_map_status": "UNVALIDATED",
+  "bus_pin_nets": {
+    "1": "RAW_BUS_1",
+    "2": "RAW_BUS_2",
+    "3": "RAW_BUS_3",
+    "4": "RAW_BUS_4",
+    "5": "RAW_BUS_5",
+    "6": "RAW_BUS_6"
+  },
+  "source": "tools/generate_bus_tag_reader.py",
+  "components": [
+    {
+      "ref": "J1",
+      "value": "43045-0600 / BUS",
+      "sheet": "bus-tag-reader",
+      "xy": [
+        64.77,
+        64.77
+      ],
+      "footprint": "Connector_Molex:Molex_Micro-Fit_3.0_43045-0600_2x03_P3.00mm_Horizontal",
+      "pins": {
+        "1": "RAW_BUS_1",
+        "2": "RAW_BUS_2",
+        "3": "RAW_BUS_3",
+        "4": "RAW_BUS_4",
+        "5": "RAW_BUS_5",
+        "6": "RAW_BUS_6"
+      },
+      "kind": "block",
+      "names": {
+        "1": "CONTACT_1",
+        "2": "CONTACT_2",
+        "3": "CONTACT_3",
+        "4": "CONTACT_4",
+        "5": "CONTACT_5",
+        "6": "CONTACT_6"
+      },
+      "types": {},
+      "right": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "datasheet": "",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "18104421-6f92-50d8-9fa0-aa009e15bc56"
+    },
+    {
+      "ref": "J2",
+      "value": "43045-0600 / BUS",
+      "sheet": "bus-tag-reader",
+      "xy": [
+        165.1,
+        64.77
+      ],
+      "footprint": "Connector_Molex:Molex_Micro-Fit_3.0_43045-0600_2x03_P3.00mm_Horizontal",
+      "pins": {
+        "1": "RAW_BUS_1",
+        "2": "RAW_BUS_2",
+        "3": "RAW_BUS_3",
+        "4": "RAW_BUS_4",
+        "5": "RAW_BUS_5",
+        "6": "RAW_BUS_6"
+      },
+      "kind": "block",
+      "names": {
+        "1": "CONTACT_1",
+        "2": "CONTACT_2",
+        "3": "CONTACT_3",
+        "4": "CONTACT_4",
+        "5": "CONTACT_5",
+        "6": "CONTACT_6"
+      },
+      "types": {},
+      "right": [],
+      "datasheet": "",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "e70e85d1-4ab5-597b-a6bd-9090e4cd584f"
+    },
+    {
+      "ref": "U4",
+      "value": "THVD1450DR / RX only",
+      "sheet": "bus-tag-reader",
+      "xy": [
+        95.25,
+        129.54
+      ],
+      "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "pins": {
+        "1": "BUS_RO",
+        "2": "GND",
+        "3": "GND",
+        "4": "GND",
+        "5": "GND",
+        "6": "BUS_A",
+        "7": "BUS_B",
+        "8": "3V3"
+      },
+      "kind": "block",
+      "names": {
+        "1": "R",
+        "2": "~{RE}",
+        "3": "DE",
+        "4": "D",
+        "5": "GND",
+        "6": "A",
+        "7": "B",
+        "8": "VCC"
+      },
+      "types": {
+        "1": "output",
+        "2": "input",
+        "3": "input",
+        "4": "input",
+        "5": "power_in",
+        "6": "bidirectional",
+        "7": "bidirectional",
+        "8": "power_in"
+      },
+      "right": [
+        "1"
+      ],
+      "datasheet": "https://www.ti.com/lit/ds/symlink/thvd1450.pdf",
+      "vmax": "5.5",
+      "imax": "UNCONFIRMED",
+      "note": "Receiver enabled and driver disabled by copper. No MCU transmit or DE connection.",
+      "dnp": false,
+      "uuid": "e386fb38-36fe-5b3e-b600-a854e8559cb8"
+    },
+    {
+      "ref": "R20",
+      "value": "33R",
+      "sheet": "bus-tag-reader",
+      "xy": [
+        160.02,
+        124.46000000000001
+      ],
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "BUS_RO",
+        "2": "BUS_RX"
+      },
+      "kind": "r",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "ce89fbca-2ada-5460-b3b2-d331d04edbb0"
+    },
+    {
+      "ref": "C20",
+      "value": "100nF 16V X7R",
+      "sheet": "bus-tag-reader",
+      "xy": [
+        160.02,
+        144.78
+      ],
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "kind": "c",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "c76e81b8-2761-5c91-adfa-96766e0303bb"
+    },
+    {
+      "ref": "R40",
+      "value": "0R QUALIFICATION / DNP",
+      "sheet": "bus-tag-reader",
+      "xy": [
+        260.35,
+        95.25
+      ],
+      "footprint": "Resistor_SMD:R_1206_3216Metric",
+      "pins": {
+        "1": "RAW_BUS_3",
+        "2": "BUS_24V"
+      },
+      "kind": "r",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "https://www.vishay.com/docs/20043/crcwhpe3.pdf",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": true,
+      "uuid": "e613a3cf-b19b-59a6-99ad-6aa864575542",
+      "mpn": "CRCW12060000Z0EAHP",
+      "manufacturer": "Vishay",
+      "rating_note": "10 A series jumper rating; R40/R41 remain DNP pending physical bus qualification."
+    },
+    {
+      "ref": "R41",
+      "value": "0R QUALIFICATION / DNP",
+      "sheet": "bus-tag-reader",
+      "xy": [
+        359.41,
+        95.25
+      ],
+      "footprint": "Resistor_SMD:R_1206_3216Metric",
+      "pins": {
+        "1": "RAW_BUS_2",
+        "2": "GND"
+      },
+      "kind": "r",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "https://www.vishay.com/docs/20043/crcwhpe3.pdf",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": true,
+      "uuid": "b19f8365-b3fa-51fc-8e94-92d75f5ff9ae",
+      "mpn": "CRCW12060000Z0EAHP",
+      "manufacturer": "Vishay",
+      "rating_note": "10 A series jumper rating; R40/R41 remain DNP pending physical bus qualification."
+    },
+    {
+      "ref": "R42",
+      "value": "10R QUALIFICATION / DNP",
+      "sheet": "bus-tag-reader",
+      "xy": [
+        260.35,
+        144.78
+      ],
+      "footprint": "Resistor_SMD:R_1206_3216Metric",
+      "pins": {
+        "1": "RAW_BUS_6",
+        "2": "BUS_A"
+      },
+      "kind": "r",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": true,
+      "uuid": "2017c5d4-7def-5114-b1ab-efefc4e81a6c"
+    },
+    {
+      "ref": "R43",
+      "value": "10R QUALIFICATION / DNP",
+      "sheet": "bus-tag-reader",
+      "xy": [
+        359.41,
+        144.78
+      ],
+      "footprint": "Resistor_SMD:R_1206_3216Metric",
+      "pins": {
+        "1": "RAW_BUS_1",
+        "2": "BUS_B"
+      },
+      "kind": "r",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": true,
+      "uuid": "a6b32710-7eab-5811-83e8-17c15b47c433"
+    },
+    {
+      "ref": "F1",
+      "value": "SF-2410FP050T-2 / 0.5A",
+      "sheet": "power",
+      "xy": [
+        54.61,
+        44.45
+      ],
+      "footprint": "bus-tag-reader:Fuse_2410_6125",
+      "pins": {
+        "1": "BUS_24V",
+        "2": "24V_FUSED"
+      },
+      "kind": "r",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "https://www.bourns.com/docs/product-datasheets/sf-2410fp-t.pdf",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "33a56896-1fc6-5d01-af60-647e78d2155a",
+      "mpn": "SF-2410FP050T-2",
+      "manufacturer": "Bourns",
+      "lcsc": "C1972607",
+      "rating_note": "Rated DC interruption voltage; Rated current; not instantaneous trip; 200 percent clears within 5 s at 25 C"
+    },
+    {
+      "ref": "D1",
+      "value": "PMEG10010ELRX",
+      "sheet": "power",
+      "xy": [
+        134.62,
+        44.45
+      ],
+      "footprint": "Diode_SMD:Nexperia_CFP3_SOD-123W",
+      "pins": {
+        "1": "24V_CLAMPED",
+        "2": "24V_FUSED"
+      },
+      "kind": "d",
+      "names": {
+        "1": "K",
+        "2": "A"
+      },
+      "types": {},
+      "right": [],
+      "datasheet": "https://assets.nexperia.com/documents/data-sheet/PMEG10010ELR.pdf",
+      "vmax": "100",
+      "imax": "1",
+      "note": "",
+      "dnp": false,
+      "uuid": "c67a6de2-54d0-5383-85b7-4fbf25364acd",
+      "mpn": "PMEG10010ELRX",
+      "manufacturer": "Nexperia",
+      "lcsc": "C179426",
+      "rating_note": "Reverse voltage VR; polarity and temperature conditions per datasheet; Average forward-current rating under specified waveform and solder-point temperature; not board load allowance"
+    },
+    {
+      "ref": "D2",
+      "value": "SMBJ33A-13-F",
+      "sheet": "power",
+      "xy": [
+        214.63,
+        44.45
+      ],
+      "footprint": "Diode_SMD:D_SMB",
+      "pins": {
+        "1": "24V_CLAMPED",
+        "2": "GND"
+      },
+      "kind": "d",
+      "names": {
+        "1": "K",
+        "2": "A"
+      },
+      "types": {},
+      "right": [],
+      "datasheet": "https://www.diodes.com/datasheet/download/SMBJ5.0(C)A-SMBJ170(C)A.pdf",
+      "vmax": "33",
+      "imax": "UNCONFIRMED",
+      "note": "",
+      "dnp": false,
+      "uuid": "12e20c3a-69f0-553a-95e5-38428cac0743",
+      "mpn": "SMBJ33A-13-F",
+      "manufacturer": "Diodes Incorporated",
+      "lcsc": "UNCONFIRMED",
+      "rating_note": "Reverse stand-off voltage VRWM; avalanche clamp is 53.3 V under specified pulse; No continuous avalanche-current limit asserted; 600 W is a pulse specification"
+    },
+    {
+      "ref": "R1",
+      "value": "0R / 10A jumper",
+      "sheet": "power",
+      "xy": [
+        304.8,
+        44.45
+      ],
+      "footprint": "Resistor_SMD:R_1206_3216Metric",
+      "pins": {
+        "1": "24V_CLAMPED",
+        "2": "VIN_BUCK"
+      },
+      "kind": "r",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "https://www.vishay.com/docs/20043/crcwhpe3.pdf",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "6eba1582-6963-5746-94e3-5ea5e4e228ca",
+      "mpn": "CRCW12060000Z0EAHP",
+      "manufacturer": "Vishay",
+      "lcsc": "UNCONFIRMED",
+      "rating_note": "10 A series jumper rating; R40/R41 remain DNP pending physical bus qualification."
+    },
+    {
+      "ref": "U2",
+      "value": "LMR36510ADDAR",
+      "sheet": "power",
+      "xy": [
+        100.33,
+        105.41
+      ],
+      "footprint": "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.71x3.4mm_ThermalVias",
+      "pins": {
+        "1": "GND",
+        "2": "VIN_BUCK",
+        "3": "EN_5V",
+        "4": null,
+        "5": "FB_5V",
+        "6": "VCC_5V",
+        "7": "BOOT_5V",
+        "8": "SW_5V",
+        "9": "GND"
+      },
+      "kind": "block",
+      "names": {
+        "1": "PGND",
+        "2": "VIN",
+        "3": "EN",
+        "4": "PG",
+        "5": "FB",
+        "6": "VCC",
+        "7": "BOOT",
+        "8": "SW",
+        "9": "EP"
+      },
+      "types": {
+        "1": "power_in",
+        "2": "power_in",
+        "3": "input",
+        "4": "open_collector",
+        "5": "input",
+        "6": "power_out",
+        "7": "input",
+        "8": "output",
+        "9": "passive"
+      },
+      "right": [
+        "4",
+        "5",
+        "7",
+        "8"
+      ],
+      "datasheet": "https://www.ti.com/lit/ds/symlink/lmr36510.pdf",
+      "vmax": "70",
+      "imax": "1",
+      "note": "",
+      "dnp": false,
+      "uuid": "b006efc6-483f-5a32-9098-778f9af260a4",
+      "mpn": "LMR36510ADDAR",
+      "manufacturer": "Texas Instruments",
+      "lcsc": "C1858393",
+      "rating_note": "VIN absolute maximum; recommended operating ceiling is 65 V; Specified maximum output load; not input-current limit; thermal/layout dependent"
+    },
+    {
+      "ref": "L1",
+      "value": "22uH SRN1060-220M",
+      "sheet": "power",
+      "xy": [
+        209.55,
+        90.17
+      ],
+      "footprint": "Inductor_SMD:L_Bourns-SRN1060",
+      "pins": {
+        "1": "SW_5V",
+        "2": "5V_LOCAL"
+      },
+      "kind": "l",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "https://www.bourns.com/docs/Product-Datasheets/SRN1060.pdf",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "e2fcd388-80ad-5ae4-8049-fbe2799464eb",
+      "mpn": "SRN1060-220M",
+      "manufacturer": "Bourns",
+      "lcsc": "C2041645",
+      "rating_note": "No voltage rating established; Irms at 40 C rise; Isat also 3.4 A at 30 percent inductance loss; ambient plus rise must remain within rating"
+    },
+    {
+      "ref": "R2",
+      "value": "100k 1%",
+      "sheet": "power",
+      "xy": [
+        209.55,
+        110.49
+      ],
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "5V_LOCAL",
+        "2": "FB_5V"
+      },
+      "kind": "r",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "1d55350b-f40b-5962-a3b9-69c2166bda19",
+      "mpn": "CRCW0603100KFKEA",
+      "manufacturer": "Vishay",
+      "lcsc": "UNCONFIRMED",
+      "rating_note": "Series working-voltage ceiling; also satisfy resistor power limit; No single continuous-current rating established"
+    },
+    {
+      "ref": "R3",
+      "value": "24.9k 1%",
+      "sheet": "power",
+      "xy": [
+        304.8,
+        110.49
+      ],
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "FB_5V",
+        "2": "GND"
+      },
+      "kind": "r",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "765b80fb-295e-5635-b6a6-f1297d85f80e",
+      "mpn": "CRCW060324K9FKEA",
+      "manufacturer": "Vishay",
+      "lcsc": "UNCONFIRMED",
+      "rating_note": "Series working-voltage ceiling; also satisfy resistor power limit; No single continuous-current rating established"
+    },
+    {
+      "ref": "R4",
+      "value": "140k 1%",
+      "sheet": "power",
+      "xy": [
+        64.77,
+        165.1
+      ],
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "VIN_BUCK",
+        "2": "EN_5V"
+      },
+      "kind": "r",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "94157786-e44e-5a8b-82f9-37d0fea8fa75",
+      "mpn": "CRCW0603140KFKEA",
+      "manufacturer": "Vishay",
+      "lcsc": "UNCONFIRMED",
+      "rating_note": "Series working-voltage ceiling; also satisfy resistor power limit; No single continuous-current rating established"
+    },
+    {
+      "ref": "R5",
+      "value": "10k 1%",
+      "sheet": "power",
+      "xy": [
+        165.1,
+        165.1
+      ],
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "EN_5V",
+        "2": "GND"
+      },
+      "kind": "r",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "1437eea1-3b57-510c-9921-8fb8d2c61c6f",
+      "mpn": "CRCW060310K0FKEA",
+      "manufacturer": "Vishay",
+      "lcsc": "UNCONFIRMED",
+      "rating_note": "Series working-voltage ceiling; also satisfy resistor power limit; No single continuous-current rating established"
+    },
+    {
+      "ref": "C1",
+      "value": "2.2uF 100V X7R",
+      "sheet": "power",
+      "xy": [
+        49.53,
+        209.55
+      ],
+      "footprint": "Capacitor_SMD:C_1210_3225Metric",
+      "pins": {
+        "1": "VIN_BUCK",
+        "2": "GND"
+      },
+      "kind": "c",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R2A225K230AB",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "90a035cb-3f7f-56b5-8da3-e90beba97e5b",
+      "mpn": "C3225X7R2A225K230AB",
+      "manufacturer": "TDK",
+      "lcsc": "UNCONFIRMED",
+      "rating_note": "Rated DC voltage; effective capacitance depends on DC bias and temperature; No single continuous-current rating established"
+    },
+    {
+      "ref": "C2",
+      "value": "2.2uF 100V X7R",
+      "sheet": "power",
+      "xy": [
+        144.78,
+        209.55
+      ],
+      "footprint": "Capacitor_SMD:C_1210_3225Metric",
+      "pins": {
+        "1": "VIN_BUCK",
+        "2": "GND"
+      },
+      "kind": "c",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R2A225K230AB",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "eb812685-41c4-5f35-ae64-13b03aeaf91d",
+      "mpn": "C3225X7R2A225K230AB",
+      "manufacturer": "TDK",
+      "lcsc": "UNCONFIRMED",
+      "rating_note": "Rated DC voltage; effective capacitance depends on DC bias and temperature; No single continuous-current rating established"
+    },
+    {
+      "ref": "C3",
+      "value": "220nF 100V X7R",
+      "sheet": "power",
+      "xy": [
+        240.03,
+        209.55
+      ],
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "pins": {
+        "1": "VIN_BUCK",
+        "2": "GND"
+      },
+      "kind": "c",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "https://search.kemet.com/component-documentation/download/specsheet/C0805C224K1RACTU",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "e01222a8-4668-5c95-a84d-62f3d3839556",
+      "mpn": "C0805C224K1RACTU",
+      "manufacturer": "KEMET",
+      "lcsc": "C2167405",
+      "rating_note": "Rated DC voltage; effective capacitance depends on DC bias and temperature; No single continuous-current rating established"
+    },
+    {
+      "ref": "C4",
+      "value": "1uF 16V X7R",
+      "sheet": "power",
+      "xy": [
+        335.28000000000003,
+        209.55
+      ],
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "VCC_5V",
+        "2": "GND"
+      },
+      "kind": "c",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1C105K080AC",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "85427858-9291-54db-8ec6-6e85b63037f5",
+      "mpn": "C1608X7R1C105K080AC",
+      "manufacturer": "TDK",
+      "lcsc": "UNCONFIRMED",
+      "rating_note": "Rated DC voltage; effective capacitance depends on DC bias and temperature; No single continuous-current rating established"
+    },
+    {
+      "ref": "C5",
+      "value": "100nF 50V X7R",
+      "sheet": "power",
+      "xy": [
+        304.8,
+        165.1
+      ],
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "BOOT_5V",
+        "2": "SW_5V"
+      },
+      "kind": "c",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "14975540-0489-55e6-be3b-8efef07e90d3",
+      "mpn": "C1608X7R1H104K080AA",
+      "manufacturer": "TDK",
+      "lcsc": "UNCONFIRMED",
+      "rating_note": "Rated DC voltage; effective capacitance depends on DC bias and temperature; No single continuous-current rating established"
+    },
+    {
+      "ref": "C6",
+      "value": "22uF 25V X7R",
+      "sheet": "power",
+      "xy": [
+        240.03,
+        240.03
+      ],
+      "footprint": "Capacitor_SMD:C_1210_3225Metric",
+      "pins": {
+        "1": "5V_LOCAL",
+        "2": "GND"
+      },
+      "kind": "c",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E226M250AB",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "fa63ee2c-0735-50da-a0aa-be034d61fda5",
+      "mpn": "C3225X7R1E226M250AB",
+      "manufacturer": "TDK",
+      "lcsc": "C2175584",
+      "rating_note": "Rated DC voltage; effective capacitance depends on DC bias and temperature; No single continuous-current rating established"
+    },
+    {
+      "ref": "C7",
+      "value": "22uF 25V X7R",
+      "sheet": "power",
+      "xy": [
+        335.28000000000003,
+        240.03
+      ],
+      "footprint": "Capacitor_SMD:C_1210_3225Metric",
+      "pins": {
+        "1": "5V_LOCAL",
+        "2": "GND"
+      },
+      "kind": "c",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E226M250AB",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "b98fdc83-ad1a-5edb-91a8-9d69577da42b",
+      "mpn": "C3225X7R1E226M250AB",
+      "manufacturer": "TDK",
+      "lcsc": "C2175584",
+      "rating_note": "Rated DC voltage; effective capacitance depends on DC bias and temperature; No single continuous-current rating established"
+    },
+    {
+      "ref": "U3",
+      "value": "AP63203WU-7",
+      "sheet": "logic-power",
+      "xy": [
+        90.17,
+        69.85
+      ],
+      "footprint": "Package_TO_SOT_SMD:TSOT-23-6",
+      "pins": {
+        "1": "3V3",
+        "2": "5V_LOCAL",
+        "3": "5V_LOCAL",
+        "4": "GND",
+        "5": "SW_3V3",
+        "6": "BOOT_3V3"
+      },
+      "kind": "block",
+      "names": {
+        "1": "FB",
+        "2": "EN",
+        "3": "VIN",
+        "4": "GND",
+        "5": "SW",
+        "6": "BST"
+      },
+      "types": {
+        "1": "input",
+        "2": "input",
+        "3": "power_in",
+        "4": "power_in",
+        "5": "output",
+        "6": "input"
+      },
+      "right": [
+        "1",
+        "5",
+        "6"
+      ],
+      "datasheet": "https://www.diodes.com/datasheet/download/AP63200-AP63201-AP63203-AP63205.pdf",
+      "vmax": "35",
+      "imax": "2",
+      "note": "",
+      "dnp": false,
+      "uuid": "a1b55030-ca42-56dc-b282-9bd3885b810d",
+      "mpn": "AP63203WU-7",
+      "manufacturer": "Diodes Incorporated",
+      "lcsc": "C780769",
+      "rating_note": "VIN DC absolute maximum; recommended operating ceiling is 32 V; used only from 5V_LOCAL; Specified continuous output capability under thermal conditions; board allocation is 0.8 A"
+    },
+    {
+      "ref": "L2",
+      "value": "4.7uH SRN6045-4R7Y",
+      "sheet": "logic-power",
+      "xy": [
+        204.47,
+        64.77
+      ],
+      "footprint": "bus-tag-reader:L_Bourns_SRN6045_6x6",
+      "pins": {
+        "1": "SW_3V3",
+        "2": "3V3"
+      },
+      "kind": "l",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "https://www.bourns.com/docs/product-datasheets/srn6045.pdf",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "4361fbbc-64f6-5e0d-a3cb-edf41272479c",
+      "mpn": "SRN6045-4R7Y",
+      "manufacturer": "Bourns",
+      "lcsc": "C780210",
+      "rating_note": "No voltage rating established; Irms at 40 C rise; Isat 4 A at 30 percent inductance loss; ambient plus rise must remain within rating"
+    },
+    {
+      "ref": "C8",
+      "value": "10uF 16V X7R",
+      "sheet": "logic-power",
+      "xy": [
+        64.77,
+        129.54
+      ],
+      "footprint": "Capacitor_SMD:C_1206_3216Metric",
+      "pins": {
+        "1": "5V_LOCAL",
+        "2": "GND"
+      },
+      "kind": "c",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3216X7R1C106K160AC",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "246455ce-4961-5ecd-822b-6dfe09f9fe1d",
+      "mpn": "C3216X7R1C106K160AC",
+      "manufacturer": "TDK",
+      "lcsc": "UNCONFIRMED",
+      "rating_note": "Rated DC voltage; effective capacitance depends on DC bias and temperature; No single continuous-current rating established"
+    },
+    {
+      "ref": "C9",
+      "value": "100nF 50V X7R",
+      "sheet": "logic-power",
+      "xy": [
+        165.1,
+        129.54
+      ],
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "5V_LOCAL",
+        "2": "GND"
+      },
+      "kind": "c",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "86f50cca-e832-5abf-ae9b-03707d5e35f3",
+      "mpn": "C1608X7R1H104K080AA",
+      "manufacturer": "TDK",
+      "lcsc": "UNCONFIRMED",
+      "rating_note": "Rated DC voltage; effective capacitance depends on DC bias and temperature; No single continuous-current rating established"
+    },
+    {
+      "ref": "C10",
+      "value": "100nF 50V X7R",
+      "sheet": "logic-power",
+      "xy": [
+        304.8,
+        64.77
+      ],
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "BOOT_3V3",
+        "2": "SW_3V3"
+      },
+      "kind": "c",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "483ccd79-41b9-52a8-884f-60a2c94e08bf",
+      "mpn": "C1608X7R1H104K080AA",
+      "manufacturer": "TDK",
+      "lcsc": "UNCONFIRMED",
+      "rating_note": "Rated DC voltage; effective capacitance depends on DC bias and temperature; No single continuous-current rating established"
+    },
+    {
+      "ref": "C11",
+      "value": "22uF 25V X7R",
+      "sheet": "logic-power",
+      "xy": [
+        265.43,
+        129.54
+      ],
+      "footprint": "Capacitor_SMD:C_1210_3225Metric",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "kind": "c",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E226M250AB",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "faa5e51d-f932-53c5-bc4b-2359bc7b1d27",
+      "mpn": "C3225X7R1E226M250AB",
+      "manufacturer": "TDK",
+      "lcsc": "C2175584",
+      "rating_note": "Rated DC voltage; effective capacitance depends on DC bias and temperature; No single continuous-current rating established"
+    },
+    {
+      "ref": "C12",
+      "value": "22uF 25V X7R",
+      "sheet": "logic-power",
+      "xy": [
+        364.49,
+        129.54
+      ],
+      "footprint": "Capacitor_SMD:C_1210_3225Metric",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "kind": "c",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E226M250AB",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "7daaca89-ae9e-5461-a8e2-a8ee1f29392c",
+      "mpn": "C3225X7R1E226M250AB",
+      "manufacturer": "TDK",
+      "lcsc": "C2175584",
+      "rating_note": "Rated DC voltage; effective capacitance depends on DC bias and temperature; No single continuous-current rating established"
+    },
+    {
+      "ref": "U1",
+      "value": "ESP32-C3-MINI-1-N4X",
+      "sheet": "controller",
+      "xy": [
+        115.57000000000001,
+        105.41
+      ],
+      "footprint": "bus-tag-reader:ESP32-C3-MINI-1_EdgeMount",
+      "pins": {
+        "1": "GND",
+        "2": "GND",
+        "11": "GND",
+        "14": "GND",
+        "36": "GND",
+        "37": "GND",
+        "38": "GND",
+        "39": "GND",
+        "40": "GND",
+        "41": "GND",
+        "42": "GND",
+        "43": "GND",
+        "44": "GND",
+        "45": "GND",
+        "46": "GND",
+        "47": "GND",
+        "48": "GND",
+        "49": "GND",
+        "50": "GND",
+        "51": "GND",
+        "52": "GND",
+        "53": "GND",
+        "4": null,
+        "7": null,
+        "9": null,
+        "10": null,
+        "15": null,
+        "17": null,
+        "24": null,
+        "25": null,
+        "28": null,
+        "29": null,
+        "32": null,
+        "33": null,
+        "34": null,
+        "35": null,
+        "3": "3V3",
+        "5": "STRAP_IO2",
+        "6": "ENC_CLK",
+        "8": "CHIP_EN",
+        "12": "BUZZER",
+        "13": "ENC_SW",
+        "16": null,
+        "18": "ENC_DT",
+        "19": "SDA",
+        "20": "SCL",
+        "21": null,
+        "22": "STRAP_IO8",
+        "23": "BOOT_IO9",
+        "26": "USB_DM_MCU",
+        "27": "USB_DP_MCU",
+        "30": "BUS_RX",
+        "31": null
+      },
+      "kind": "mcu",
+      "names": {
+        "1": "GND",
+        "2": "GND",
+        "11": "GND",
+        "14": "GND",
+        "36": "GND",
+        "37": "GND",
+        "38": "GND",
+        "39": "GND",
+        "40": "GND",
+        "41": "GND",
+        "42": "GND",
+        "43": "GND",
+        "44": "GND",
+        "45": "GND",
+        "46": "GND",
+        "47": "GND",
+        "48": "GND",
+        "49": "GND",
+        "50": "GND",
+        "51": "GND",
+        "52": "GND",
+        "53": "GND",
+        "4": "NC",
+        "7": "NC",
+        "9": "NC",
+        "10": "NC",
+        "15": "NC",
+        "17": "NC",
+        "24": "NC",
+        "25": "NC",
+        "28": "NC",
+        "29": "NC",
+        "32": "NC",
+        "33": "NC",
+        "34": "NC",
+        "35": "NC",
+        "3": "3V3",
+        "5": "IO2 / strap",
+        "6": "GPIO3",
+        "8": "EN",
+        "12": "GPIO0",
+        "13": "GPIO1",
+        "16": "IO10",
+        "18": "GPIO4",
+        "19": "GPIO5",
+        "20": "GPIO6",
+        "21": "IO7",
+        "22": "IO8 / strap",
+        "23": "IO9 / BOOT",
+        "26": "IO18 / USB D-",
+        "27": "IO19 / USB D+",
+        "30": "GPIO20",
+        "31": "IO21 / U0TXD"
+      },
+      "types": {
+        "1": "power_in",
+        "2": "power_in",
+        "11": "power_in",
+        "14": "power_in",
+        "36": "power_in",
+        "37": "power_in",
+        "38": "power_in",
+        "39": "power_in",
+        "40": "power_in",
+        "41": "power_in",
+        "42": "power_in",
+        "43": "power_in",
+        "44": "power_in",
+        "45": "power_in",
+        "46": "power_in",
+        "47": "power_in",
+        "48": "power_in",
+        "49": "power_in",
+        "50": "power_in",
+        "51": "power_in",
+        "52": "power_in",
+        "53": "power_in",
+        "4": "no_connect",
+        "7": "no_connect",
+        "9": "no_connect",
+        "10": "no_connect",
+        "15": "no_connect",
+        "17": "no_connect",
+        "24": "no_connect",
+        "25": "no_connect",
+        "28": "no_connect",
+        "29": "no_connect",
+        "32": "no_connect",
+        "33": "no_connect",
+        "34": "no_connect",
+        "35": "no_connect",
+        "3": "power_in",
+        "8": "input",
+        "5": "bidirectional",
+        "6": "bidirectional",
+        "12": "bidirectional",
+        "13": "bidirectional",
+        "16": "bidirectional",
+        "18": "bidirectional",
+        "19": "bidirectional",
+        "20": "bidirectional",
+        "21": "bidirectional",
+        "22": "bidirectional",
+        "23": "bidirectional",
+        "26": "bidirectional",
+        "27": "bidirectional",
+        "30": "bidirectional",
+        "31": "bidirectional"
+      },
+      "right": [
+        "6",
+        "12",
+        "13",
+        "18",
+        "19",
+        "20",
+        "26",
+        "27",
+        "30",
+        "31",
+        "16",
+        "21"
+      ],
+      "datasheet": "https://documentation.espressif.com/esp32-c3-mini-1_datasheet_en.pdf",
+      "vmax": "3.6",
+      "imax": "UNCONFIRMED",
+      "note": "",
+      "dnp": false,
+      "uuid": "aef2dcf8-8f08-5c28-9998-69ca79c8a831"
+    },
+    {
+      "ref": "R21",
+      "value": "10k",
+      "sheet": "controller",
+      "xy": [
+        64.77,
+        199.39000000000001
+      ],
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "3V3",
+        "2": "CHIP_EN"
+      },
+      "kind": "r",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "ca09fd6b-b047-50b7-9a3e-b079b668b65f"
+    },
+    {
+      "ref": "C21",
+      "value": "1uF 16V X7R",
+      "sheet": "controller",
+      "xy": [
+        165.1,
+        199.39000000000001
+      ],
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "CHIP_EN",
+        "2": "GND"
+      },
+      "kind": "c",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "5349e051-98eb-5da0-9e67-d90945bf250e"
+    },
+    {
+      "ref": "SW1",
+      "value": "RESET",
+      "sheet": "controller",
+      "xy": [
+        265.43,
+        199.39000000000001
+      ],
+      "footprint": "Button_Switch_SMD:SW_SPST_TL3342",
+      "pins": {
+        "1": "CHIP_EN",
+        "2": "GND"
+      },
+      "kind": "switch",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "4f0a6554-1b2c-5638-9eb2-9231073e536c"
+    },
+    {
+      "ref": "R22",
+      "value": "10k",
+      "sheet": "controller",
+      "xy": [
+        64.77,
+        240.03
+      ],
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "3V3",
+        "2": "BOOT_IO9"
+      },
+      "kind": "r",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "ef02ef28-d855-52be-8376-2b4542d8ec19"
+    },
+    {
+      "ref": "SW2",
+      "value": "BOOT",
+      "sheet": "controller",
+      "xy": [
+        165.1,
+        240.03
+      ],
+      "footprint": "Button_Switch_SMD:SW_SPST_TL3342",
+      "pins": {
+        "1": "BOOT_IO9",
+        "2": "GND"
+      },
+      "kind": "switch",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "05c1593c-614f-5295-9faf-ac9ffdce276d"
+    },
+    {
+      "ref": "R23",
+      "value": "10k",
+      "sheet": "controller",
+      "xy": [
+        265.43,
+        240.03
+      ],
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "3V3",
+        "2": "STRAP_IO8"
+      },
+      "kind": "r",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "167f077c-7b9b-5732-9730-35c8a4db93a3"
+    },
+    {
+      "ref": "R24",
+      "value": "10k",
+      "sheet": "controller",
+      "xy": [
+        364.49,
+        240.03
+      ],
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "3V3",
+        "2": "STRAP_IO2"
+      },
+      "kind": "r",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "3007a765-9e61-5645-b18c-b98119ec897b"
+    },
+    {
+      "ref": "C22",
+      "value": "10uF 16V X7R",
+      "sheet": "controller",
+      "xy": [
+        245.11,
+        64.77
+      ],
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "kind": "c",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "16e20b8f-89e5-58e0-a096-b6214ea36682"
+    },
+    {
+      "ref": "C23",
+      "value": "100nF 16V X7R",
+      "sheet": "controller",
+      "xy": [
+        345.44,
+        64.77
+      ],
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "kind": "c",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "0fe24700-9760-53d7-be15-b3307a3ebd73"
+    },
+    {
+      "ref": "J3",
+      "value": "PN532 I2C",
+      "sheet": "user-interface",
+      "xy": [
+        64.77,
+        49.53
+      ],
+      "footprint": "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
+      "pins": {
+        "1": "GND",
+        "2": "3V3",
+        "3": "SDA",
+        "4": "SCL"
+      },
+      "kind": "block",
+      "names": {
+        "1": "GND",
+        "2": "3V3",
+        "3": "SDA",
+        "4": "SCL"
+      },
+      "types": {},
+      "right": [],
+      "datasheet": "",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "7763d360-14f1-5814-82c1-eb20c8f8c468"
+    },
+    {
+      "ref": "J4",
+      "value": "OLED I2C",
+      "sheet": "user-interface",
+      "xy": [
+        165.1,
+        49.53
+      ],
+      "footprint": "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
+      "pins": {
+        "1": "GND",
+        "2": "3V3",
+        "3": "SCL",
+        "4": "SDA"
+      },
+      "kind": "block",
+      "names": {
+        "1": "GND",
+        "2": "3V3",
+        "3": "SCL",
+        "4": "SDA"
+      },
+      "types": {},
+      "right": [],
+      "datasheet": "",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "c6023d8c-1edf-51c3-8492-791a7f0f2747"
+    },
+    {
+      "ref": "J5",
+      "value": "EC11 ENCODER",
+      "sheet": "user-interface",
+      "xy": [
+        265.43,
+        49.53
+      ],
+      "footprint": "Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical",
+      "pins": {
+        "1": "ENC_CLK",
+        "2": "GND",
+        "3": "ENC_DT",
+        "4": "ENC_SW",
+        "5": "3V3"
+      },
+      "kind": "block",
+      "names": {
+        "1": "ENC_CLK",
+        "2": "GND",
+        "3": "ENC_DT",
+        "4": "ENC_SW",
+        "5": "3V3"
+      },
+      "types": {},
+      "right": [],
+      "datasheet": "",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "bf97b2f9-bfc9-52de-a080-f0e9edebb4bc"
+    },
+    {
+      "ref": "J6",
+      "value": "BUZZER",
+      "sheet": "user-interface",
+      "xy": [
+        364.49,
+        49.53
+      ],
+      "footprint": "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
+      "pins": {
+        "1": "5V_LOCAL",
+        "2": "BZ_MINUS"
+      },
+      "kind": "block",
+      "names": {
+        "1": "5V_LOCAL",
+        "2": "BZ_MINUS"
+      },
+      "types": {},
+      "right": [],
+      "datasheet": "",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "795a730a-b68e-50e6-a9a5-404bf7015537"
+    },
+    {
+      "ref": "R25",
+      "value": "220R",
+      "sheet": "user-interface",
+      "xy": [
+        64.77,
+        124.46000000000001
+      ],
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "BUZZER",
+        "2": "BZ_GATE"
+      },
+      "kind": "r",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "25ccfc10-ed14-54de-9b5d-1a9725b20204"
+    },
+    {
+      "ref": "R26",
+      "value": "100k",
+      "sheet": "user-interface",
+      "xy": [
+        64.77,
+        165.1
+      ],
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "BZ_GATE",
+        "2": "GND"
+      },
+      "kind": "r",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "636d5318-7f50-5633-8b70-66683ed645a8"
+    },
+    {
+      "ref": "Q1",
+      "value": "AO3400A",
+      "sheet": "user-interface",
+      "xy": [
+        165.1,
+        129.54
+      ],
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
+      "pins": {
+        "1": "BZ_GATE",
+        "2": "GND",
+        "3": "BZ_MINUS"
+      },
+      "kind": "block",
+      "names": {
+        "1": "G",
+        "2": "S",
+        "3": "D"
+      },
+      "types": {
+        "1": "input",
+        "2": "passive",
+        "3": "passive"
+      },
+      "right": [
+        "3"
+      ],
+      "datasheet": "https://aosmd.com/sites/default/files/res/datasheets/AO3400A.pdf",
+      "vmax": "30",
+      "imax": "5.7",
+      "note": "",
+      "dnp": false,
+      "uuid": "27a3e69e-f5c4-5307-a580-12f5ef1ac156"
+    },
+    {
+      "ref": "D3",
+      "value": "M7",
+      "sheet": "user-interface",
+      "xy": [
+        265.43,
+        124.46000000000001
+      ],
+      "footprint": "Diode_SMD:D_SMA",
+      "pins": {
+        "1": "5V_LOCAL",
+        "2": "BZ_MINUS"
+      },
+      "kind": "d",
+      "names": {
+        "1": "K",
+        "2": "A"
+      },
+      "types": {},
+      "right": [],
+      "datasheet": "https://diotec.com/en/product/M7.html",
+      "vmax": "1000",
+      "imax": "1",
+      "note": "",
+      "dnp": false,
+      "uuid": "77d2aeba-d9b2-5700-834a-fec83cfeba59"
+    },
+    {
+      "ref": "R27",
+      "value": "4.7k / DNP if modules fitted",
+      "sheet": "user-interface",
+      "xy": [
+        265.43,
+        165.1
+      ],
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "3V3",
+        "2": "SDA"
+      },
+      "kind": "r",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": true,
+      "uuid": "14458000-77b5-5789-be21-8ea902804b39"
+    },
+    {
+      "ref": "R28",
+      "value": "4.7k / DNP if modules fitted",
+      "sheet": "user-interface",
+      "xy": [
+        364.49,
+        165.1
+      ],
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "3V3",
+        "2": "SCL"
+      },
+      "kind": "r",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": true,
+      "uuid": "549b50b5-f4bb-558f-af00-50a75f9d7491"
+    },
+    {
+      "ref": "C24",
+      "value": "10uF 16V X7R",
+      "sheet": "user-interface",
+      "xy": [
+        64.77,
+        224.79
+      ],
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "kind": "c",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "3a322e5c-b147-55f0-8b34-92828481ea72"
+    },
+    {
+      "ref": "C25",
+      "value": "100nF 16V X7R",
+      "sheet": "user-interface",
+      "xy": [
+        165.1,
+        224.79
+      ],
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "kind": "c",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "8ecb723f-f317-57e8-b18c-555225cc1a87"
+    },
+    {
+      "ref": "J7",
+      "value": "GCT USB4105-GF-A",
+      "sheet": "usb-service",
+      "xy": [
+        59.69,
+        74.93
+      ],
+      "footprint": "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
+      "pins": {
+        "A1": "GND",
+        "A4": "USB_VBUS",
+        "A5": "USB_CC1",
+        "A6": "USB_DP_HOST",
+        "A7": "USB_DM_HOST",
+        "A8": null,
+        "A9": "USB_VBUS",
+        "A12": "GND",
+        "B1": "GND",
+        "B4": "USB_VBUS",
+        "B5": "USB_CC2",
+        "B6": "USB_DP_HOST",
+        "B7": "USB_DM_HOST",
+        "B8": null,
+        "B9": "USB_VBUS",
+        "B12": "GND",
+        "SH": "GND"
+      },
+      "kind": "block",
+      "names": {
+        "A1": "GND",
+        "A4": "USB_VBUS",
+        "A5": "USB_CC1",
+        "A6": "USB_DP_HOST",
+        "A7": "USB_DM_HOST",
+        "A8": "SBU / NC",
+        "A9": "USB_VBUS",
+        "A12": "GND",
+        "B1": "GND",
+        "B4": "USB_VBUS",
+        "B5": "USB_CC2",
+        "B6": "USB_DP_HOST",
+        "B7": "USB_DM_HOST",
+        "B8": "SBU / NC",
+        "B9": "USB_VBUS",
+        "B12": "GND",
+        "SH": "GND"
+      },
+      "types": {},
+      "right": [],
+      "datasheet": "",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "d3f8346b-1422-593a-a016-69f6a2760ec6"
+    },
+    {
+      "ref": "U5",
+      "value": "TS3USB221DRCR",
+      "sheet": "usb-service",
+      "xy": [
+        180.34,
+        74.93
+      ],
+      "footprint": "Package_SON:Texas_DRC0010J",
+      "pins": {
+        "1": "USB_DP_SWITCH",
+        "2": "USB_DM_SWITCH",
+        "3": null,
+        "4": null,
+        "5": "GND",
+        "6": "USB_OE_N",
+        "7": "USB_DM_HOST",
+        "8": "USB_DP_HOST",
+        "9": "GND",
+        "10": "3V3",
+        "11": "GND"
+      },
+      "kind": "block",
+      "names": {
+        "1": "1D+",
+        "2": "1D-",
+        "3": "2D+",
+        "4": "2D-",
+        "5": "GND",
+        "6": "~{OE}",
+        "7": "D-",
+        "8": "D+",
+        "9": "S",
+        "10": "VCC",
+        "11": "EP"
+      },
+      "types": {
+        "1": "bidirectional",
+        "2": "bidirectional",
+        "3": "bidirectional",
+        "4": "bidirectional",
+        "5": "power_in",
+        "6": "input",
+        "7": "bidirectional",
+        "8": "bidirectional",
+        "9": "input",
+        "10": "power_in",
+        "11": "passive"
+      },
+      "right": [
+        "1",
+        "2"
+      ],
+      "datasheet": "https://www.ti.com/lit/ds/symlink/ts3usb221.pdf",
+      "vmax": "3.6",
+      "imax": "UNCONFIRMED",
+      "note": "EP11 is soldered to GND copper; GND pin5 remains separately connected.",
+      "dnp": false,
+      "uuid": "7ed51f7e-7e77-5c41-8ea8-d31dc7e884ca"
+    },
+    {
+      "ref": "R30",
+      "value": "22R",
+      "sheet": "usb-service",
+      "xy": [
+        304.8,
+        54.61
+      ],
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "USB_DP_SWITCH",
+        "2": "USB_DP_MCU"
+      },
+      "kind": "r",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "5d423ae5-441a-52c0-aefd-d4930b06fa60"
+    },
+    {
+      "ref": "R31",
+      "value": "22R",
+      "sheet": "usb-service",
+      "xy": [
+        304.8,
+        90.17
+      ],
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "USB_DM_SWITCH",
+        "2": "USB_DM_MCU"
+      },
+      "kind": "r",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "490e9849-5257-55fe-8cff-34b6e875e194"
+    },
+    {
+      "ref": "C26",
+      "value": "100nF 16V X7R",
+      "sheet": "usb-service",
+      "xy": [
+        304.8,
+        124.46000000000001
+      ],
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "kind": "c",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "d2c802f5-d3f2-5f85-8009-b2abd98c8c36"
+    },
+    {
+      "ref": "R32",
+      "value": "10k",
+      "sheet": "usb-service",
+      "xy": [
+        59.69,
+        154.94
+      ],
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "3V3",
+        "2": "USB_OE_N"
+      },
+      "kind": "r",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "97f35294-8532-573a-bde2-f6670886d2d6"
+    },
+    {
+      "ref": "Q2",
+      "value": "BSS138LT1G",
+      "sheet": "usb-service",
+      "xy": [
+        180.34,
+        160.02
+      ],
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
+      "pins": {
+        "1": "USB_VBUS_GATE",
+        "2": "GND",
+        "3": "USB_OE_N"
+      },
+      "kind": "block",
+      "names": {
+        "1": "G",
+        "2": "S",
+        "3": "D"
+      },
+      "types": {
+        "1": "input",
+        "2": "passive",
+        "3": "passive"
+      },
+      "right": [
+        "3"
+      ],
+      "datasheet": "https://www.onsemi.com/download/data-sheet/pdf/bss138lt1-d.pdf",
+      "vmax": "50",
+      "imax": "UNCONFIRMED",
+      "note": "",
+      "dnp": false,
+      "uuid": "c6c71506-b41c-5aee-a6d2-eab160d90555"
+    },
+    {
+      "ref": "R33",
+      "value": "10k",
+      "sheet": "usb-service",
+      "xy": [
+        59.69,
+        195.58
+      ],
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "USB_VBUS",
+        "2": "USB_VBUS_GATE"
+      },
+      "kind": "r",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "1516b20b-2485-5b7b-bea9-248aa4aa5541"
+    },
+    {
+      "ref": "R34",
+      "value": "100k",
+      "sheet": "usb-service",
+      "xy": [
+        180.34,
+        219.71
+      ],
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "USB_VBUS_GATE",
+        "2": "GND"
+      },
+      "kind": "r",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "de2957f6-1049-5f5c-9ad7-ab1669e17aaa"
+    },
+    {
+      "ref": "R35",
+      "value": "5.1k 1%",
+      "sheet": "usb-service",
+      "xy": [
+        304.8,
+        170.18
+      ],
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "USB_CC1",
+        "2": "GND"
+      },
+      "kind": "r",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "52a73fbc-499a-568a-8833-8430979256f4"
+    },
+    {
+      "ref": "R36",
+      "value": "5.1k 1%",
+      "sheet": "usb-service",
+      "xy": [
+        304.8,
+        204.47
+      ],
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "USB_CC2",
+        "2": "GND"
+      },
+      "kind": "r",
+      "names": {},
+      "types": {},
+      "right": [],
+      "datasheet": "",
+      "vmax": "",
+      "imax": "",
+      "note": "",
+      "dnp": false,
+      "uuid": "46f71ea1-1248-559a-9721-b4a546ac8a19"
+    },
+    {
+      "ref": "D4",
+      "value": "TPD2EUSB30ADRTR",
+      "sheet": "usb-service",
+      "xy": [
+        364.49,
+        129.54
+      ],
+      "footprint": "Package_TO_SOT_SMD:Texas_DRT-3",
+      "pins": {
+        "1": "USB_DP_HOST",
+        "2": "USB_DM_HOST",
+        "3": "GND"
+      },
+      "kind": "block",
+      "names": {
+        "1": "D+",
+        "2": "D-",
+        "3": "GND"
+      },
+      "types": {
+        "1": "passive",
+        "2": "passive",
+        "3": "passive"
+      },
+      "right": [],
+      "datasheet": "https://www.ti.com/lit/ds/symlink/tpd2eusb30.pdf",
+      "vmax": "3.6",
+      "imax": "UNCONFIRMED",
+      "note": "Rail-less USB ESD array at the connector side, before U5.",
+      "dnp": false,
+      "uuid": "4e850509-9445-56e6-9afe-3fe3ee2f87d2"
+    }
+  ]
+}

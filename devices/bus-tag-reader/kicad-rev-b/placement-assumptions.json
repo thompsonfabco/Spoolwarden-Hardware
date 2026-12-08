@@ -1,0 +1,46 @@
+{
+  "revision": "B prototype CAD",
+  "units": "mm",
+  "physical_qualification_complete": false,
+  "board_outline": [
+    89,
+    52
+  ],
+  "finished_thickness_target": 1.6,
+  "copper_layers": 2,
+  "outer_copper_oz": 2,
+  "U1_socket_origin": [
+    36.88,
+    2.37
+  ],
+  "U1_rotation_degrees": 0,
+  "nominal_U1_body_front_y": 0,
+  "native_USB_mating_face_y_measured": null,
+  "native_USB_mating_axis_z_measured": null,
+  "module_stack_height_measured": null,
+  "J1_pad1_origin": [
+    17,
+    8.92
+  ],
+  "J2_pad1_origin": [
+    66,
+    8.92
+  ],
+  "bus_header_rotation_degrees": 0,
+  "bus_header_front_y_candidate": 0,
+  "bus_header_axes_x": [
+    20,
+    69
+  ],
+  "usb_axis_x_candidate": 44.5,
+  "header_stock_fab_width": 13.15,
+  "header_primary_nominal_width": 12.65,
+  "manufacturer_footprint_difference_reconciled": false,
+  "antenna_keepout_preserved": true,
+  "through_power_trace_width": 1.5,
+  "through_return_trace_width": 1.5,
+  "through_power_layer": "B.Cu",
+  "through_return_layer": "B.Cu",
+  "mounting_exclusion_polygon": "72-sided circumscribed annulus; inner cutout inside NPTH clearance",
+  "through_current_5A_qualified": false
+}
