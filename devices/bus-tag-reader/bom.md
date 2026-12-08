@@ -1,3 +1,5 @@
+> **Superseded — rev A reference only.** The current design is the [rev B packet](rev-b-packet/README.md): standard board layout, socketed Super Mini and mechanical USB/Bambu interlock. The specifications, CAD links and test results below describe rev A and do not validate rev B.
+
 # Bus Tag Reader — rev A prototype bill of materials
 
 This BOM describes the separate **bus-tag-reader rev A prototype** in `kicad/components.json`. [bom.csv](bom.csv) contains **67 individual PCB-component rows**, each with its exact footprint, population state, pin nets, specification, source and procurement status. **61 placements are populated initially; six are DNP.** The 24 selected power components are incorporated from [power-bom.csv](power-bom.csv), including the current **R1 = 0 ohm** selection.

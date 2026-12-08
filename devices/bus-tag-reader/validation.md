@@ -1,3 +1,5 @@
+> **Superseded — rev A reference only.** The current design is the [rev B packet](rev-b-packet/README.md): standard board layout, socketed Super Mini and mechanical USB/Bambu interlock. The specifications, CAD links and test results below describe rev A and do not validate rev B.
+
 # Prototype validation plan
 
 **Status: not built or bench-qualified. Every unchecked item below is an

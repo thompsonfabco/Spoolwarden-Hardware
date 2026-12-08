@@ -1,3 +1,5 @@
+> **Superseded — rev A reference only.** The current design is the [rev B packet](rev-b-packet/README.md): standard board layout, socketed Super Mini and mechanical USB/Bambu interlock. The specifications, CAD links and test results below describe rev A and do not validate rev B.
+
 # USB service interface
 
 The bus tag reader runs from its bus-derived power rails. USB provides a service

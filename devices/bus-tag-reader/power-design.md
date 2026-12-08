@@ -1,3 +1,5 @@
+> **Superseded — rev A reference only.** The current design is the [rev B packet](rev-b-packet/README.md): standard board layout, socketed Super Mini and mechanical USB/Bambu interlock. The specifications, CAD links and test results below describe rev A and do not validate rev B.
+
 # Bus tag reader power design
 
 **Status: schematic prototype; not built or qualified.** This is the power subsystem for the separate

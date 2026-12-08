@@ -1,3 +1,5 @@
+> **Superseded — rev A reference only.** The current design is the [rev B packet](rev-b-packet/README.md): standard board layout, socketed Super Mini and mechanical USB/Bambu interlock. The specifications, CAD links and test results below describe rev A and do not validate rev B.
+
 # Bus Tag Reader — rev A prototype
 
 Bus Tag Reader is a **new device** in the Spoolwarden hardware family. It combines the Tag Reader's

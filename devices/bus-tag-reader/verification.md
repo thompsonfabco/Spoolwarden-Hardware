@@ -1,3 +1,5 @@
+> **Superseded — rev A reference only.** The current design is the [rev B packet](rev-b-packet/README.md): standard board layout, socketed Super Mini and mechanical USB/Bambu interlock. The specifications, CAD links and test results below describe rev A and do not validate rev B.
+
 # Rev A prototype verification record
 
 Date: **2026-12-07**. Tools: **KiCad 10.0.8**, Python 3.12 for repository tests and the installed

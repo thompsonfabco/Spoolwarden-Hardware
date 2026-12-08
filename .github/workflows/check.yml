@@ -30,6 +30,10 @@ jobs:
 
       - run: python -m pytest tests -q
 
+      # Proposed Rev B data/BOM/standard geometry only. This is not a CAD,
+      # firmware or physical qualification of the socketed bus reader.
+      - run: python -I tools/check_bus_tag_reader_packet.py
+
       # CI has no tools/owner-terms.local, so the scan prints its note and
       # checks only the generic patterns. That is expected.
       - run: python -I tools/check_owner_data.py
@@ -68,8 +72,11 @@ jobs:
 
       - run: python3 tools/paper_check.py --kit kit
 
-      # The separate bus-powered prototype must preserve its passive through
-      # paths, hardware-disabled transmitter, USB supply isolation and DNP taps.
+      # These three Bus Tag Reader checks verify the retained, superseded rev A
+      # CAD only. Their results do not qualify the rev B packet, socketed module
+      # power paths or mechanical USB/Bambu interlock.
+      # Rev A must preserve its passive through paths, hardware-disabled
+      # transmitter, USB supply isolation and DNP taps.
       - run: python3 devices/bus-tag-reader/check_design.py --self-test
 
       # DRC alone permits narrower tracks than the bus-current paths require.
