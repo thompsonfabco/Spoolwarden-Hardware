@@ -41,4 +41,4 @@ The model files in `enclosures/` are licensed under CC BY-NC-SA 4.0 ([enclosures
 
 ## Project website
 
-Visit [Spoolwarden — Thompson FabCo](https://thompsonfabco.com/) for feature overviews, documentation and project architecture.
+Visit [Spoolwarden — ThompsonFabco](https://thompsonfabco.com/) for feature overviews, documentation and project architecture.
